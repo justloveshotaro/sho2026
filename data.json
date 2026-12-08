@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T14:59:41.880Z",
+  "updatedAt": "2026-12-08T15:16:01.836Z",
   "wvs": [
     {
       "id": "wvs_261115",
@@ -128,6 +128,115 @@
           "type": "image",
           "url": "images/uploads/1796741477368_weverse_4-340056277.jpg",
           "fallback": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22320%22%20viewBox%3D%220%200%20480%20320%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffd6ee%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffeef8%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpattern%20id%3D%22dots%22%20width%3D%2216%22%20height%3D%2216%22%20patternUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%224%22%20cy%3D%224%22%20r%3D%221.5%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpattern%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23dots)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%22440%22%20height%3D%22280%22%20rx%3D%2214%22%20fill%3D%22rgba(255%2C255%2C255%2C0.42)%22%20stroke%3D%22%23b34280%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22145%22%20text-anchor%3D%22middle%22%20font-size%3D%2264%22%3E%F0%9F%92%8C%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22205%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20fill%3D%22%2363244b%22%3EWVS%20%236%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22236%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20fill%3D%22%238c4a73%22%3E2026.10.31%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"
+        }
+      ]
+    },
+    {
+      "id": "wvs_1796742269267",
+      "date": "2026.10.23",
+      "title": "少爷晚安",
+      "titleEn": "",
+      "fullText": "도련님 おやすみなさい✨🌙",
+      "url": "https://weverse.io/riize/fanpost/1-181163432",
+      "media": []
+    },
+    {
+      "id": "wvs_1796742460328",
+      "date": "2026.10.12",
+      "title": "辛苦啦～🫰🧥🍁",
+      "titleEn": "",
+      "fullText": "고생띠~🫰🧥🍁",
+      "url": "https://weverse.io/riize/fanpost/1-180933376",
+      "media": [
+        {
+          "type": "image",
+          "url": "images/uploads/1796742886562_weverse_3-338866815.jpg",
+          "name": "weverse_3-338866815.jpg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796742892037_weverse_3-338866816.jpg",
+          "name": "weverse_3-338866816.jpg"
+        }
+      ]
+    },
+    {
+      "id": "wvs_1796742657474",
+      "date": "2026.09.19",
+      "title": "时隔好久参加的TMA..",
+      "titleEn": "",
+      "fullText": "TMA 오랜만에 나왔는데..  이렇게 큰 상을 받게 될 줄이야.. ㅜ\n브리즈 너무 고마워~🥹 \n3년 전에 next leader 상을 받았던 게 엊그제 같은데,지금 대상을 받게 되다니..\n장말 3년동안 함께해준 브리즈한테 감사할 뿐이야ㅏㅏㅏ\n앞으로도 계속 함께해줘🧡진짜 고마워! \n\n时隔好久参加的TMA..   没想到居然能拿到这么大的奖.. ㅜ\nbriize太感谢你们了~🥹 \n感觉3年前拿到 next leader 奖（新人奖）好像还在昨天一样，现在居然拿到了大赏..\n真的只有满心感谢这3年里一直陪伴在身边的 BRIIZE 呀啊啊啊\n以后也一直和我在一起吧🧡真的谢谢你！ ​​​",
+      "url": "https://weverse.io/",
+      "media": [
+        {
+          "type": "image",
+          "url": "images/uploads/1796742896132_weverse_4-338559060.jpg",
+          "name": "weverse_4-338559060.jpg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796742900189_weverse_3-338086229.jpg",
+          "name": "weverse_3-338086229.jpg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796742905942_weverse_4-338559061.jpg",
+          "name": "weverse_4-338559061.jpg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796742911363_weverse_3-338086231.jpg",
+          "name": "weverse_3-338086231.jpg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796742916982_weverse_3-338086230.jpg",
+          "name": "weverse_3-338086230.jpg"
+        }
+      ]
+    },
+    {
+      "id": "wvs_1796742822089",
+      "date": "2026.09.15",
+      "title": "3周年fanmeeting！",
+      "titleEn": "",
+      "fullText": "3주년 팬미팅! \n긴장도 했지만, 많이 준비한 만큼 재밌는 3주년을 브리즈랑 함께 보낼 수 있어서 좋았어~!! \n늘 옆에 있어줘서 고맙고 사랑해 브리즈~🧡\n앞으로도 내 페이스대로 좋은 모습 많이 보여줄 수 있게 이것저것 연구하면서 열심히 해볼게ㅎㅎ\n서로 건강하게 오래오래 보자고!!\n\n3周年fanmeeting！\n虽然也有过紧张，但正因为准备了很多，能和 BRIIZE 一起度过这么有趣的3周年真的太好啦～！！\n谢谢你们一直陪伴在身边，爱你们呀 BRIIZE～🧡\n今后为了能按我自己的步调展现出更多优秀的面貌，我也会钻研尝试各种各样的新东西、继续努力加油的ㅎㅎ\n我们都要健健康康地长长久久见面下去哦！！",
+      "url": "https://weverse.io/riize/fanpost/3-241345148",
+      "media": [
+        {
+          "type": "image",
+          "url": "images/uploads/1796742921864_weverse_0-306885463.jpg",
+          "name": "weverse_0-306885463.jpg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796742933948_weverse_0-306885464.jpg",
+          "name": "weverse_0-306885464.jpg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796742938643_weverse_2-306195362.jpg",
+          "name": "weverse_2-306195362.jpg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796742942789_weverse_3-337943845.jpg",
+          "name": "weverse_3-337943845.jpg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796742947293_weverse_3-337943846.jpg",
+          "name": "weverse_3-337943846.jpg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796742951388_weverse_4-338415910.jpg",
+          "name": "weverse_4-338415910.jpg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796742958301_weverse_4-338415911.jpg",
+          "name": "weverse_4-338415911.jpg"
         }
       ]
     }
