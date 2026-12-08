@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T15:20:10.590Z",
+  "updatedAt": "2026-12-08T15:47:26.060Z",
   "wvs": [
     {
       "id": "wvs_261115",
@@ -101,33 +101,27 @@
       "media": [
         {
           "type": "image",
-          "url": "images/uploads/1796741457006_weverse_0-307705121.jpg",
-          "fallback": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22320%22%20viewBox%3D%220%200%20480%20320%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffd6ee%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffeef8%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpattern%20id%3D%22dots%22%20width%3D%2216%22%20height%3D%2216%22%20patternUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%224%22%20cy%3D%224%22%20r%3D%221.5%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpattern%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23dots)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%22440%22%20height%3D%22280%22%20rx%3D%2214%22%20fill%3D%22rgba(255%2C255%2C255%2C0.42)%22%20stroke%3D%22%23b34280%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22145%22%20text-anchor%3D%22middle%22%20font-size%3D%2264%22%3E%F0%9F%92%8C%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22205%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20fill%3D%22%2363244b%22%3EWVS%20%231%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22236%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20fill%3D%22%238c4a73%22%3E2026.10.31%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"
+          "url": "images/uploads/1796741457006_weverse_0-307705121.jpg"
         },
         {
           "type": "image",
-          "url": "images/uploads/1796741461611_weverse_0-307705122.jpg",
-          "fallback": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22320%22%20viewBox%3D%220%200%20480%20320%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffd6ee%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffeef8%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpattern%20id%3D%22dots%22%20width%3D%2216%22%20height%3D%2216%22%20patternUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%224%22%20cy%3D%224%22%20r%3D%221.5%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpattern%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23dots)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%22440%22%20height%3D%22280%22%20rx%3D%2214%22%20fill%3D%22rgba(255%2C255%2C255%2C0.42)%22%20stroke%3D%22%23b34280%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22145%22%20text-anchor%3D%22middle%22%20font-size%3D%2264%22%3E%F0%9F%92%8C%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22205%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20fill%3D%22%2363244b%22%3EWVS%20%232%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22236%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20fill%3D%22%238c4a73%22%3E2026.10.31%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"
+          "url": "images/uploads/1796741461611_weverse_0-307705122.jpg"
         },
         {
           "type": "image",
-          "url": "images/uploads/1796741466705_weverse_2-307013949.jpg",
-          "fallback": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22320%22%20viewBox%3D%220%200%20480%20320%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffd6ee%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffeef8%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpattern%20id%3D%22dots%22%20width%3D%2216%22%20height%3D%2216%22%20patternUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%224%22%20cy%3D%224%22%20r%3D%221.5%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpattern%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23dots)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%22440%22%20height%3D%22280%22%20rx%3D%2214%22%20fill%3D%22rgba(255%2C255%2C255%2C0.42)%22%20stroke%3D%22%23b34280%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22145%22%20text-anchor%3D%22middle%22%20font-size%3D%2264%22%3E%F0%9F%92%8C%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22205%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20fill%3D%22%2363244b%22%3EWVS%20%233%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22236%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20fill%3D%22%238c4a73%22%3E2026.10.31%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"
+          "url": "images/uploads/1796741466705_weverse_2-307013949.jpg"
         },
         {
           "type": "image",
-          "url": "images/uploads/1796741469982_weverse_4-340056275.jpg",
-          "fallback": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22320%22%20viewBox%3D%220%200%20480%20320%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffd6ee%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffeef8%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpattern%20id%3D%22dots%22%20width%3D%2216%22%20height%3D%2216%22%20patternUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%224%22%20cy%3D%224%22%20r%3D%221.5%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpattern%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23dots)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%22440%22%20height%3D%22280%22%20rx%3D%2214%22%20fill%3D%22rgba(255%2C255%2C255%2C0.42)%22%20stroke%3D%22%23b34280%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22145%22%20text-anchor%3D%22middle%22%20font-size%3D%2264%22%3E%F0%9F%92%8C%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22205%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20fill%3D%22%2363244b%22%3EWVS%20%234%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22236%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20fill%3D%22%238c4a73%22%3E2026.10.31%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"
+          "url": "images/uploads/1796741469982_weverse_4-340056275.jpg"
         },
         {
           "type": "image",
-          "url": "images/uploads/1796741473639_weverse_4-340056276.jpg",
-          "fallback": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22320%22%20viewBox%3D%220%200%20480%20320%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffd6ee%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffeef8%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpattern%20id%3D%22dots%22%20width%3D%2216%22%20height%3D%2216%22%20patternUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%224%22%20cy%3D%224%22%20r%3D%221.5%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpattern%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23dots)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%22440%22%20height%3D%22280%22%20rx%3D%2214%22%20fill%3D%22rgba(255%2C255%2C255%2C0.42)%22%20stroke%3D%22%23b34280%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22145%22%20text-anchor%3D%22middle%22%20font-size%3D%2264%22%3E%F0%9F%92%8C%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22205%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20fill%3D%22%2363244b%22%3EWVS%20%235%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22236%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20fill%3D%22%238c4a73%22%3E2026.10.31%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"
+          "url": "images/uploads/1796741473639_weverse_4-340056276.jpg"
         },
         {
           "type": "image",
-          "url": "images/uploads/1796741477368_weverse_4-340056277.jpg",
-          "fallback": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22320%22%20viewBox%3D%220%200%20480%20320%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffd6ee%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffeef8%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpattern%20id%3D%22dots%22%20width%3D%2216%22%20height%3D%2216%22%20patternUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%224%22%20cy%3D%224%22%20r%3D%221.5%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpattern%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23dots)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%22440%22%20height%3D%22280%22%20rx%3D%2214%22%20fill%3D%22rgba(255%2C255%2C255%2C0.42)%22%20stroke%3D%22%23b34280%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22145%22%20text-anchor%3D%22middle%22%20font-size%3D%2264%22%3E%F0%9F%92%8C%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22205%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20fill%3D%22%2363244b%22%3EWVS%20%236%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22236%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20fill%3D%22%238c4a73%22%3E2026.10.31%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"
+          "url": "images/uploads/1796741477368_weverse_4-340056277.jpg"
         }
       ]
     },
@@ -253,6 +247,147 @@
           "type": "image",
           "url": "images/uploads/1796742958301_weverse_4-338415911.jpg",
           "name": "weverse_4-338415911.jpg"
+        }
+      ]
+    },
+    {
+      "id": "wvs_1796744408750",
+      "date": "2026.09.02",
+      "title": "🧡🏃‍♂️💨💫",
+      "titleEn": "",
+      "fullText": "🧡🏃‍♂️💨💫",
+      "url": "https://weverse.io/",
+      "media": [
+        {
+          "type": "image",
+          "url": "images/uploads/1796744767538_weverse_1-306508037.jpg",
+          "name": "weverse_1-306508037.jpg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796744772839_weverse_1-306508038.jpg",
+          "name": "weverse_1-306508038.jpg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796744778163_weverse_1-306508039.jpg",
+          "name": "weverse_1-306508039.jpg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796744783490_weverse_1-306508040.jpg",
+          "name": "weverse_1-306508040.jpg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796744787074_weverse_2-305934812.jpg",
+          "name": "weverse_2-305934812.jpg"
+        },
+        {
+          "type": "video",
+          "url": "images/uploads/1796744791889_weverse_3-2983075.mp4",
+          "name": "weverse_3-2983075.mp4"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796744795780_weverse_3-337421652.jpg",
+          "name": "weverse_3-337421652.jpg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796744806153_weverse_3-337421653.jpg",
+          "name": "weverse_3-337421653.jpg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796744811242_weverse_3-337421654.jpg",
+          "name": "weverse_3-337421654.jpg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796744815575_weverse_3-337421655.jpg",
+          "name": "weverse_3-337421655.jpg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796744822220_weverse_4-337894439.jpg",
+          "name": "weverse_4-337894439.jpg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796744826624_weverse_4-337894440.jpg",
+          "name": "weverse_4-337894440.jpg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796744831302_weverse_0-306624369.jpg",
+          "name": "weverse_0-306624369.jpg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796744836021_weverse_0-306624370.jpg",
+          "name": "weverse_0-306624370.jpg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796744840360_weverse_0-306624371.jpg",
+          "name": "weverse_0-306624371.jpg"
+        }
+      ]
+    },
+    {
+      "id": "wvs_1796744522543",
+      "date": "2026.08.26",
+      "title": "OSAKA🗼🛩️🐙",
+      "titleEn": "",
+      "fullText": "OSAKA🗼🛩️🐙",
+      "url": "https://weverse.io/riize/fanpost/2-179703854",
+      "media": [
+        {
+          "type": "image",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22320%22%20viewBox%3D%220%200%20480%20320%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffd6ee%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffeef8%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpattern%20id%3D%22dots%22%20width%3D%2216%22%20height%3D%2216%22%20patternUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%224%22%20cy%3D%224%22%20r%3D%221.5%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpattern%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23dots)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%22440%22%20height%3D%22280%22%20rx%3D%2214%22%20fill%3D%22rgba(255%2C255%2C255%2C0.42)%22%20stroke%3D%22%23b34280%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22145%22%20text-anchor%3D%22middle%22%20font-size%3D%2264%22%3E%F0%9F%92%8C%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22205%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20fill%3D%22%2363244b%22%3EOSAKA%F0%9F%97%BC%F0%9F%9B%A9%EF%B8%8F%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22236%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20fill%3D%22%238c4a73%22%3E2026.08.26%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"
+        }
+      ]
+    },
+    {
+      "id": "wvs_1796744583860",
+      "date": "2026.08.23",
+      "title": "TIMA~🌃",
+      "titleEn": "",
+      "fullText": "TIMA~🌃 고마워 브리즈🫶",
+      "url": "https://weverse.io/riize/fanpost/2-179525191",
+      "media": [
+        {
+          "type": "image",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22320%22%20viewBox%3D%220%200%20480%20320%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffd6ee%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffeef8%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpattern%20id%3D%22dots%22%20width%3D%2216%22%20height%3D%2216%22%20patternUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%224%22%20cy%3D%224%22%20r%3D%221.5%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpattern%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23dots)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%22440%22%20height%3D%22280%22%20rx%3D%2214%22%20fill%3D%22rgba(255%2C255%2C255%2C0.42)%22%20stroke%3D%22%23b34280%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22145%22%20text-anchor%3D%22middle%22%20font-size%3D%2264%22%3E%F0%9F%92%8C%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22205%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20fill%3D%22%2363244b%22%3ETIMA~%F0%9F%8C%83%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22236%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20fill%3D%22%238c4a73%22%3E2026.12.08%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"
+        }
+      ]
+    },
+    {
+      "id": "wvs_1796744642828",
+      "date": "2026.08.21",
+      "title": "New name ((:ShotRaro",
+      "titleEn": "",
+      "fullText": "New name ((:ShotRaro",
+      "url": "https://weverse.io/riize/fanpost/4-239588613",
+      "media": [
+        {
+          "type": "image",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22320%22%20viewBox%3D%220%200%20480%20320%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffd6ee%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffeef8%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpattern%20id%3D%22dots%22%20width%3D%2216%22%20height%3D%2216%22%20patternUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%224%22%20cy%3D%224%22%20r%3D%221.5%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpattern%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23dots)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%22440%22%20height%3D%22280%22%20rx%3D%2214%22%20fill%3D%22rgba(255%2C255%2C255%2C0.42)%22%20stroke%3D%22%23b34280%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22145%22%20text-anchor%3D%22middle%22%20font-size%3D%2264%22%3E%F0%9F%92%8C%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22205%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20fill%3D%22%2363244b%22%3ENew%20name%20(%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22236%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20fill%3D%22%238c4a73%22%3E2026.08.21%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"
+        }
+      ]
+    },
+    {
+      "id": "wvs_1796744687340",
+      "date": "2026.08.09",
+      "title": "🧡🤯😳",
+      "titleEn": "",
+      "fullText": "🧡🤯😳",
+      "url": "https://weverse.io/riize/fanpost/2-178943924",
+      "media": [
+        {
+          "type": "image",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22320%22%20viewBox%3D%220%200%20480%20320%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffd6ee%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffeef8%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpattern%20id%3D%22dots%22%20width%3D%2216%22%20height%3D%2216%22%20patternUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%224%22%20cy%3D%224%22%20r%3D%221.5%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpattern%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23dots)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%22440%22%20height%3D%22280%22%20rx%3D%2214%22%20fill%3D%22rgba(255%2C255%2C255%2C0.42)%22%20stroke%3D%22%23b34280%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22145%22%20text-anchor%3D%22middle%22%20font-size%3D%2264%22%3E%F0%9F%92%8C%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22205%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20fill%3D%22%2363244b%22%3E%F0%9F%A7%A1%F0%9F%A4%AF%F0%9F%98%B3%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22236%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20fill%3D%22%238c4a73%22%3E2026.08.09%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"
         }
       ]
     }
@@ -390,9 +525,8 @@
       "song": "while you do it with no hands",
       "songEn": "",
       "cover": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22320%22%20viewBox%3D%220%200%20480%20320%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffd6ee%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23dff4ff%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpattern%20id%3D%22dots%22%20width%3D%2216%22%20height%3D%2216%22%20patternUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%224%22%20cy%3D%224%22%20r%3D%221.5%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpattern%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23dots)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%22440%22%20height%3D%22280%22%20rx%3D%2214%22%20fill%3D%22rgba(255%2C255%2C255%2C0.42)%22%20stroke%3D%22%23b34280%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22145%22%20text-anchor%3D%22middle%22%20font-size%3D%2264%22%3E%F0%9F%95%BA%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22205%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20fill%3D%22%2363244b%22%3Ewhile%20you%20do%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22236%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20fill%3D%22%238c4a73%22%3E2026.11.15%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E",
-      "localVideoUrl": "",
-      "biliBv": "BV1CrsE6WESA",
-      "originalUrl": "https://www.bilibili.com/video/BV1CrsE6WESA/?spm_id_from=333.1387.upload.video_card.click&vd_source=459c7eab32b4d02feecae90673870653"
+      "localVideoUrl": "videos/uploads/1796744763291_while_you_do_it_with_no_hands___RIIZE__SHOTARO__RISEandREALIZE_-___.mp4",
+      "originalUrl": "videos/uploads/1796744763291_while_you_do_it_with_no_hands___RIIZE__SHOTARO__RISEandREALIZE_-___.mp4"
     }
   ],
   "wishes": [
