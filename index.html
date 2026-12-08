@@ -275,6 +275,20 @@
       image-rendering: pixelated;
     }
 
+    /* Admin-only controls: hidden from normal fans until unlocked by the blogger */
+    .admin-only {
+      display: none !important;
+    }
+    body.admin-unlocked .admin-only {
+      display: inline-flex !important;
+    }
+    body.admin-unlocked .admin-only-block {
+      display: block !important;
+    }
+    .admin-only-block {
+      display: none !important;
+    }
+
     /* Custom pastel scrollbar */
     ::-webkit-scrollbar {
       width: 10px;
@@ -347,6 +361,12 @@
         </button>
         <button id="musicDrawerBtn" type="button" class="pixel-btn bg-[#ffe3f4] px-2.5 py-1.5 text-xs sm:text-sm text-[#8f3b88]" title="Open Playlist">
           Playlist
+        </button>
+        <button id="openPublishModalBtn" type="button" class="admin-only pixel-btn bg-[#c2fae5] px-2.5 py-1.5 text-xs text-[#2b6b56]" title="保存并发布到 GitHub">
+          ☁️ 发布
+        </button>
+        <button id="lockAdminBtn" type="button" class="admin-only pixel-btn bg-white px-2 py-1.5 text-xs text-[#9c326d]" title="退出博主编辑模式">
+          🔒
         </button>
         <button id="mobileMenuBtn" type="button" class="md:hidden pixel-btn bg-white px-2.5 py-1.5 text-xs text-[#9c326d]">
           MENU
@@ -485,9 +505,9 @@
     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
       <h2 class="text-2xl sm:text-3xl text-[#63244b] font-arcade">WVS</h2>
       <div class="flex flex-wrap items-center gap-2">
-        <button type="button" data-open-editor="wvs" class="pixel-btn bg-[#fff2a6] text-[#63244b] px-3 py-1.5 text-xs">＋ 新增帖子 <span class="en-sub">New</span></button>
-        <button type="button" data-toggle-manage="wvs" class="manage-toggle-btn pixel-btn bg-white text-[#9c326d] px-3 py-1.5 text-xs">✏️ 编辑/删除 <span class="en-sub">Manage</span></button>
-        <label class="pixel-btn bg-[#dff4ff] text-[#63244b] px-3 py-1.5 text-xs inline-flex items-center gap-1.5">
+        <button type="button" data-open-editor="wvs" class="admin-only pixel-btn bg-[#fff2a6] text-[#63244b] px-3 py-1.5 text-xs">＋ 新增帖子 <span class="en-sub">New</span></button>
+        <button type="button" data-toggle-manage="wvs" class="admin-only manage-toggle-btn pixel-btn bg-white text-[#9c326d] px-3 py-1.5 text-xs">✏️ 编辑/删除 <span class="en-sub">Manage</span></button>
+        <label class="admin-only pixel-btn bg-[#dff4ff] text-[#63244b] px-3 py-1.5 text-xs items-center gap-1.5">
           <span>＋ 流动图 <span class="en-sub">Photos</span></span>
           <input id="wvsMarqueeUpload" type="file" accept="image/*" multiple class="hidden" />
         </label>
@@ -518,9 +538,9 @@
           <button type="button" data-filter="video" class="bubble-tab pixel-btn bg-white text-[#63244b] px-3 py-1.5 text-sm" title="Video" aria-label="视频">🎬</button>
           <button type="button" data-filter="audio" class="bubble-tab pixel-btn bg-white text-[#63244b] px-3 py-1.5 text-sm" title="Audio" aria-label="语音">🎧</button>
         </div>
-        <button type="button" data-open-editor="bubble" class="pixel-btn bg-[#fff2a6] text-[#63244b] px-3 py-1.5 text-xs">＋ 新增 <span class="en-sub">New</span></button>
-        <button type="button" data-toggle-manage="bubble" class="manage-toggle-btn pixel-btn bg-white text-[#9c326d] px-3 py-1.5 text-xs">✏️ 编辑/删除 <span class="en-sub">Manage</span></button>
-        <label class="pixel-btn bg-[#ffe3f4] text-[#63244b] px-3 py-1.5 text-xs inline-flex items-center gap-1.5">
+        <button type="button" data-open-editor="bubble" class="admin-only pixel-btn bg-[#fff2a6] text-[#63244b] px-3 py-1.5 text-xs">＋ 新增 <span class="en-sub">New</span></button>
+        <button type="button" data-toggle-manage="bubble" class="admin-only manage-toggle-btn pixel-btn bg-white text-[#9c326d] px-3 py-1.5 text-xs">✏️ 编辑/删除 <span class="en-sub">Manage</span></button>
+        <label class="admin-only pixel-btn bg-[#ffe3f4] text-[#63244b] px-3 py-1.5 text-xs items-center gap-1.5">
           <span>＋ 流动图 <span class="en-sub">Upload</span></span>
           <input id="bubbleMarqueeUpload" type="file" accept="image/*" multiple class="hidden" />
         </label>
@@ -543,10 +563,10 @@
     <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
       <h2 class="text-2xl sm:text-3xl text-[#63244b] font-arcade">TikTok</h2>
       <div class="flex flex-wrap items-center gap-2">
-        <button id="openAddTikTokBtn" type="button" class="pixel-btn bg-[#e8d6ff] text-[#63244b] px-3.5 py-1.5 text-xs">
+        <button id="openAddTikTokBtn" type="button" class="admin-only pixel-btn bg-[#e8d6ff] text-[#63244b] px-3.5 py-1.5 text-xs">
           ＋ 添加抖音链接 / 上传视频 <span class="en-sub">Add Video</span>
         </button>
-        <button type="button" data-toggle-manage="tiktok" class="manage-toggle-btn pixel-btn bg-white text-[#9c326d] px-3 py-1.5 text-xs">✏️ 编辑/删除 <span class="en-sub">Manage</span></button>
+        <button type="button" data-toggle-manage="tiktok" class="admin-only manage-toggle-btn pixel-btn bg-white text-[#9c326d] px-3 py-1.5 text-xs">✏️ 编辑/删除 <span class="en-sub">Manage</span></button>
       </div>
     </div>
 
@@ -609,9 +629,14 @@
         所有文字、图片、视频、音乐与链接均可继续自由替换定制
         <span class="en-sub block">All texts, media, music, and links are customizable.</span>
       </p>
-      <a href="#hero" class="inline-block mt-4 pixel-btn bg-white px-4 py-1.5 text-xs text-[#b34280]">
-        ↑ 回到顶部 <span class="en-sub">Back to Top</span>
-      </a>
+      <div class="mt-4 flex items-center justify-center gap-3">
+        <a href="#hero" class="inline-block pixel-btn bg-white px-4 py-1.5 text-xs text-[#b34280]">
+          ↑ 回到顶部 <span class="en-sub">Back to Top</span>
+        </a>
+        <button id="openAdminLoginBtn" type="button" class="pixel-btn bg-[#fff5fa] px-3 py-1.5 text-xs text-[#8c4a73]" title="仅限博主本人登录编辑">
+          🔐 博主入口 <span class="en-sub">Admin</span>
+        </button>
+      </div>
     </div>
   </footer>
 
@@ -662,7 +687,7 @@
     <div class="text-xs text-[#63244b] mb-1.5">播放列表 <span class="en-sub">Tracklist</span></div>
     <ul id="playlistEl" class="space-y-1.5 max-h-36 overflow-y-auto pr-1 text-xs"></ul>
 
-    <div class="mt-3 pt-3 border-t-2 border-dashed border-[#f2c4df] flex flex-col gap-2">
+    <div class="admin-only-block mt-3 pt-3 border-t-2 border-dashed border-[#f2c4df] space-y-2">
       <label class="pixel-btn bg-[#dff4ff] text-[#63244b] px-3 py-2 text-xs text-center block">
         ＋ 上传音乐 <span class="en-sub">Upload MP3 / M4A</span>
         <input id="audioUploadInput" type="file" accept="audio/*" multiple class="hidden" />
@@ -714,7 +739,7 @@
         <div id="detailMediaWrap" class="space-y-3">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs text-[#63244b]">全部图频 <span class="en-sub">All Media</span></span>
-            <label id="detailUploadLabel" class="pixel-btn bg-[#dff4ff] text-[#63244b] px-3 py-1 text-xs inline-flex items-center gap-1">
+            <label id="detailUploadLabel" class="admin-only pixel-btn bg-[#dff4ff] text-[#63244b] px-3 py-1 text-xs inline-flex items-center gap-1">
               <span>＋ 上传图/视/音 <span class="en-sub">Upload Media</span></span>
               <input id="detailMediaUploadInput" type="file" accept="image/*,video/*,audio/*" multiple class="hidden" />
             </label>
@@ -858,6 +883,67 @@
           <button id="confirmDeleteBtn" type="button" class="pixel-btn bg-[#e11d74] text-white px-3.5 py-1.5 text-xs">确认删除 <span class="en-sub">Delete</span></button>
         </div>
       </div>
+    </div>
+  </div>
+
+    <!-- ==================== 弹窗 7：一键保存并发布到 GitHub ==================== -->
+  <div id="publishModal" class="hidden fixed inset-0 z-50 bg-[#4a1a38]/55 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="pixel-box bg-[#fffcff] w-full max-w-md overflow-hidden animate-pop">
+      <div class="bg-gradient-to-r from-[#c2fae5] to-[#dff4ff] border-b-[3px] border-[#b34280] px-5 py-3 flex items-center justify-between">
+        <span class="text-sm text-[#63244b]">☁️ 保存并自动更新网站 <span class="en-sub">Publish to GitHub</span></span>
+        <button id="closePublishModalBtn" type="button" class="pixel-btn bg-white px-2.5 py-0.5 text-xs text-[#9c326d]">✕</button>
+      </div>
+      <form id="publishForm" class="p-5 space-y-3 text-xs sm:text-sm">
+        <p class="bg-[#fff7d6] p-2.5 pixel-tag text-xs text-[#63244b] leading-relaxed">
+          只需填写一次你的 GitHub 密钥（仅保存在你自己的浏览器里，粉丝看不到）。以后每次在网页上增删改完，点下方「立即发布」即可自动更新给所有粉丝！
+        </p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs text-[#63244b] mb-1">GitHub 用户名</label>
+            <input id="ghOwnerInput" type="text" required value="justloveshotaro" class="w-full px-2.5 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs text-[#63244b] mb-1">仓库名</label>
+            <input id="ghRepoInput" type="text" required value="sho2026" class="w-full px-2.5 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-[#63244b] mb-1">GitHub 个人密钥 (Token)</label>
+          <input id="ghTokenInput" type="password" required placeholder="ghp_xxxxxxxxxxxx 或 github_pat_xxxx" class="w-full px-3 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs" />
+        </div>
+        <div id="publishStatusMsg" class="hidden text-xs p-2.5 rounded-lg border-2 border-[#b34280] bg-[#fff5fb] text-[#63244b]"></div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button id="cancelPublishBtn" type="button" class="pixel-btn bg-white px-4 py-1.5 text-xs text-[#9c326d]">关闭 <span class="en-sub">Close</span></button>
+          <button id="submitPublishBtn" type="submit" class="pixel-btn bg-gradient-to-r from-[#5fb865] to-[#38b2ac] text-white px-4 py-1.5 text-xs">☁️ 立即保存并更新网站</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 顶部轻提示 Toast -->
+  <div id="toastBanner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 pixel-box bg-[#fffcff] px-4 py-2 text-xs sm:text-sm text-[#63244b] shadow-lg animate-pop"></div>
+
+    <!-- ==================== 弹窗 8：博主专属解锁弹窗 ==================== -->
+  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-[#4a1a38]/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="pixel-box bg-[#fffcff] w-full max-w-sm overflow-hidden animate-pop">
+      <div class="bg-gradient-to-r from-[#ffc8eb] to-[#fff2a6] border-b-[3px] border-[#b34280] px-4 py-3 flex items-center justify-between">
+        <span class="text-sm text-[#63244b]">🔐 博主编辑模式 <span class="en-sub">Owner Only</span></span>
+        <button id="closeAdminLoginBtn" type="button" class="pixel-btn bg-white px-2 py-0.5 text-xs text-[#9c326d]">✕</button>
+      </div>
+      <form id="adminLoginForm" class="p-4 space-y-3 text-xs sm:text-sm">
+        <p id="adminLoginHint" class="text-xs text-[#8c4a73] leading-relaxed">
+          输入你的 GitHub 密钥（或首次设置一个专属密码），即可解锁全站增删改和一键发布按钮。普通粉丝看不到这些按钮。
+        </p>
+        <div>
+          <label class="block text-xs text-[#63244b] mb-1">博主密钥 / 专属密码 <span class="en-sub">Token or Passcode</span></label>
+          <input id="adminSecretInput" type="password" required placeholder="输入 ghp_... 或你的专属密码" class="w-full px-3 py-2 bg-white border-2 border-[#b34280] rounded-lg text-xs" />
+        </div>
+        <div id="adminLoginErr" class="hidden text-xs text-[#c92a6a]">密码不正确，请重试</div>
+        <div class="flex justify-end gap-2">
+          <button id="cancelAdminLoginBtn" type="button" class="pixel-btn bg-white px-3.5 py-1.5 text-xs text-[#9c326d]">取消</button>
+          <button type="submit" class="pixel-btn bg-gradient-to-r from-[#ff77be] to-[#ff9ee2] text-white px-4 py-1.5 text-xs">解锁编辑 🔓</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1715,7 +1801,7 @@ global top10,베스트 퍼포먼스 상까지! 밤새 울 라이즈 생각해준
         return;
       }
       grid.innerHTML = mediaList.map((m, idx) => {
-        const delBtn = `<button type="button" data-delete-media-idx="${idx}" class="absolute top-1.5 right-1.5 bg-white/95 border-2 border-[#b34280] rounded px-1.5 py-0.5 text-[10px] text-[#c92a6a] hover:bg-[#ffe3f4]" title="删除此媒体">✕</button>`;
+        const delBtn = `<button type="button" data-delete-media-idx="${idx}" class="admin-only absolute top-1.5 right-1.5 bg-white/95 border-2 border-[#b34280] rounded px-1.5 py-0.5 text-[10px] text-[#c92a6a] hover:bg-[#ffe3f4]" title="删除此媒体">✕</button>`;
         if (m.type === 'video') {
           return `<div class="relative rounded-lg overflow-hidden border-2 border-[#b34280] bg-black">${delBtn}<video src="${m.url}" controls playsinline class="w-full max-h-56 object-contain"></video></div>`;
         }
@@ -1904,10 +1990,11 @@ global top10,베스트 퍼포먼스 상까지! 밤새 울 라이즈 생각해준
         if (file.type.startsWith('video/')) type = 'video';
         else if (file.type.startsWith('audio/')) type = 'audio';
         // 如果是图片且当前第一张是占位SVG，直接把用户上传的新图放最前面作为封面！
+        const newMediaObj = { type, url: objUrl, name: file.name, fileObj: file };
         if (type === 'image' && post.media[0] && post.media[0].url.startsWith('data:image/svg+xml')) {
-          post.media.unshift({ type, url: objUrl, name: file.name });
+          post.media.unshift(newMediaObj);
         } else {
-          post.media.push({ type, url: objUrl, name: file.name });
+          post.media.push(newMediaObj);
         }
       });
 
@@ -2280,6 +2367,167 @@ global top10,베스트 퍼포먼스 상까지! 밤새 울 라이즈 생각해준
       }
     });
 
+    // ==================== GitHub 自动保存发布 & 云端 data.json 读取 ====================
+    const GH_CFG_KEY = 'sho2026_gh_cfg_v1';
+    const publishModal = document.getElementById('publishModal');
+    const publishStatusMsg = document.getElementById('publishStatusMsg');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3600);
+    }
+
+    function loadGhConfig() {
+      try {
+        const raw = localStorage.getItem(GH_CFG_KEY);
+        if (!raw) return;
+        const cfg = JSON.parse(raw);
+        if (cfg.owner) document.getElementById('ghOwnerInput').value = cfg.owner;
+        if (cfg.repo) document.getElementById('ghRepoInput').value = cfg.repo;
+        if (cfg.token) document.getElementById('ghTokenInput').value = cfg.token;
+      } catch (e) {}
+    }
+    loadGhConfig();
+
+    document.getElementById('openPublishModalBtn').addEventListener('click', () => {
+      publishStatusMsg.classList.add('hidden');
+      publishModal.classList.remove('hidden');
+    });
+    function closePublishModal() { publishModal.classList.add('hidden'); }
+    document.getElementById('closePublishModalBtn').addEventListener('click', closePublishModal);
+    document.getElementById('cancelPublishBtn').addEventListener('click', closePublishModal);
+    publishModal.addEventListener('click', e => { if (e.target === publishModal) closePublishModal(); });
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = String(reader.result || '');
+          resolve(res.split(',')[1] || '');
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function ghPutFile(owner, repo, token, path, base64Content, commitMsg) {
+      const apiBase = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+      const headers = {
+        'Authorization': `Bearer ${token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+      let sha = undefined;
+      try {
+        const checkRes = await fetch(apiBase + '?t=' + Date.now(), { headers });
+        if (checkRes.ok) {
+          const checkJson = await checkRes.json();
+          sha = checkJson.sha;
+        }
+      } catch (e) {}
+
+      const body = { message: commitMsg, content: base64Content };
+      if (sha) body.sha = sha;
+      const putRes = await fetch(apiBase, { method: 'PUT', headers, body: JSON.stringify(body) });
+      if (!putRes.ok) {
+        const errData = await putRes.json().catch(() => ({}));
+        throw new Error(errData.message || `HTTP ${putRes.status}`);
+      }
+      return putRes.json();
+    }
+
+    document.getElementById('publishForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const owner = document.getElementById('ghOwnerInput').value.trim();
+      const repo = document.getElementById('ghRepoInput').value.trim();
+      const token = document.getElementById('ghTokenInput').value.trim();
+      if (!owner || !repo || !token) return;
+
+      try {
+        localStorage.setItem(GH_CFG_KEY, JSON.stringify({ owner, repo, token }));
+      } catch (err) {}
+
+      const btn = document.getElementById('submitPublishBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ 正在同步到 GitHub...';
+      publishStatusMsg.classList.remove('hidden');
+      publishStatusMsg.textContent = '正在上传新增媒体与数据，请稍候...';
+
+      try {
+        // 1. Upload any newly uploaded local media files in WVS & Bubble
+        for (const list of [WVS_POSTS, BUBBLE_ITEMS]) {
+          for (const item of list) {
+            if (!Array.isArray(item.media)) continue;
+            for (const m of item.media) {
+              if (m.fileObj) {
+                const safeName = (m.name || 'media.bin').replace(/[^a-zA-Z0-9._-]/g, '_');
+                const targetPath = `images/uploads/${Date.now()}_${safeName}`;
+                const b64 = await fileToBase64(m.fileObj);
+                await ghPutFile(owner, repo, token, targetPath, b64, `Upload ${safeName}`);
+                m.url = targetPath;
+                delete m.fileObj;
+              }
+            }
+          }
+        }
+
+        // 2. Save data.json to GitHub
+        const cleanMedia = list => list.map(item => ({
+          ...item,
+          media: (item.media || []).filter(m => !String(m.url || '').startsWith('blob:')).map(({ fileObj, ...rest }) => rest)
+        }));
+        const cleanTikTok = TIKTOK_VIDEOS.map(t => ({
+          ...t,
+          localVideoUrl: String(t.localVideoUrl || '').startsWith('blob:') ? '' : (t.localVideoUrl || '')
+        }));
+
+        const payload = {
+          updatedAt: new Date().toISOString(),
+          wvs: cleanMedia(WVS_POSTS),
+          bubble: cleanMedia(BUBBLE_ITEMS),
+          tiktok: cleanTikTok,
+          wishes: FAN_WISHES
+        };
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const jsonB64 = btoa(unescape(encodeURIComponent(jsonStr)));
+        await ghPutFile(owner, repo, token, 'data.json', jsonB64, 'Update SHO·2026 site data');
+
+        saveArchiveState();
+        renderWvs();
+        renderBubble();
+        renderTikTok();
+        publishStatusMsg.textContent = '✅ 发布成功！约 20 秒后 Cloudflare 自动更新，所有粉丝刷新都能看到最新版。';
+        showToast('✅ 已同步到 GitHub，约 20 秒后全网生效！');
+      } catch (err) {
+        publishStatusMsg.textContent = '❌ 保存失败：' + (err.message || '请检查用户名、仓库名和 Token 权限是否包含 Contents: Read & Write');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '☁️ 立即保存并更新网站';
+      }
+    });
+
+    async function loadRemoteArchiveData() {
+      try {
+        const res = await fetch('./data.json?t=' + Date.now());
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data.wvs)) { WVS_POSTS.length = 0; WVS_POSTS.push(...data.wvs); }
+        if (Array.isArray(data.bubble)) { BUBBLE_ITEMS.length = 0; BUBBLE_ITEMS.push(...data.bubble); }
+        if (Array.isArray(data.tiktok)) { TIKTOK_VIDEOS.length = 0; TIKTOK_VIDEOS.push(...data.tiktok); }
+        if (Array.isArray(data.wishes)) { FAN_WISHES.length = 0; FAN_WISHES.push(...data.wishes); }
+        renderWvs();
+        renderBubble();
+        renderTikTok();
+        renderWishes();
+      } catch (e) {
+        // Fallback silently to built-in data if data.json is not yet published
+      }
+    }
+
     // 初始化渲染
     renderStorySlide();
     startStoryTicker();
@@ -2290,6 +2538,99 @@ global top10,베스트 퍼포먼스 상까지! 밤새 울 라이즈 생각해준
     renderWordCloud();
     renderWishes();
     renderPlaylist();
+    // ==================== 博主专属权限控制 ====================
+    const ADMIN_KEY = 'sho2026_admin_unlocked_v1';
+    const ADMIN_PASS_KEY = 'sho2026_admin_pass_v1';
+    const adminLoginModal = document.getElementById('adminLoginModal');
+
+    function setAdminUnlocked(unlocked) {
+      document.body.classList.toggle('admin-unlocked', unlocked);
+      try {
+        if (unlocked) localStorage.setItem(ADMIN_KEY, '1');
+        else localStorage.removeItem(ADMIN_KEY);
+      } catch (e) {}
+      if (!unlocked) {
+        manageModes = { wvs: false, bubble: false, tiktok: false };
+        document.querySelectorAll('[data-toggle-manage]').forEach(btn => {
+          btn.classList.remove('bg-[#c94a8b]', 'text-white');
+          btn.classList.add('bg-white', 'text-[#9c326d]');
+          btn.innerHTML = '✏️ 编辑/删除 <span class="en-sub">Manage</span>';
+        });
+        renderWvs();
+        renderBubble();
+        renderTikTok();
+      }
+    }
+
+    try {
+      if (localStorage.getItem(ADMIN_KEY) === '1') {
+        setAdminUnlocked(true);
+      }
+    } catch (e) {}
+
+    document.getElementById('openAdminLoginBtn').addEventListener('click', () => {
+      try {
+        if (localStorage.getItem(ADMIN_KEY) === '1') {
+          showToast('当前已处于博主编辑模式 ✨');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+      } catch (e) {}
+      document.getElementById('adminLoginErr').classList.add('hidden');
+      adminLoginModal.classList.remove('hidden');
+    });
+
+    function closeAdminLogin() { adminLoginModal.classList.add('hidden'); }
+    document.getElementById('closeAdminLoginBtn').addEventListener('click', closeAdminLogin);
+    document.getElementById('cancelAdminLoginBtn').addEventListener('click', closeAdminLogin);
+    adminLoginModal.addEventListener('click', e => { if (e.target === adminLoginModal) closeAdminLogin(); });
+
+    document.getElementById('lockAdminBtn').addEventListener('click', () => {
+      setAdminUnlocked(false);
+      showToast('🔒 已退出编辑模式，当前为粉丝浏览视角');
+    });
+
+    document.getElementById('adminLoginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const val = document.getElementById('adminSecretInput').value.trim();
+      if (!val) return;
+      try {
+        const savedPass = localStorage.getItem(ADMIN_PASS_KEY);
+        const savedGh = JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}');
+        if (val.startsWith('ghp_') || val.startsWith('github_pat_')) {
+          localStorage.setItem(GH_CFG_KEY, JSON.stringify({
+            owner: savedGh.owner || 'justloveshotaro',
+            repo: savedGh.repo || 'sho2026',
+            token: val
+          }));
+          document.getElementById('ghTokenInput').value = val;
+          setAdminUnlocked(true);
+          closeAdminLogin();
+          showToast('🔓 已解锁博主编辑模式！');
+          return;
+        }
+        if (!savedPass) {
+          localStorage.setItem(ADMIN_PASS_KEY, val);
+          setAdminUnlocked(true);
+          closeAdminLogin();
+          showToast('🔓 专属密码已设置并解锁编辑模式！');
+          return;
+        }
+        if (val === savedPass || (savedGh.token && val === savedGh.token)) {
+          setAdminUnlocked(true);
+          closeAdminLogin();
+          showToast('🔓 已解锁博主编辑模式！');
+        } else {
+          document.getElementById('adminLoginErr').classList.remove('hidden');
+        }
+      } catch (err) {
+        setAdminUnlocked(true);
+        closeAdminLogin();
+      }
+      document.getElementById('adminSecretInput').value = '';
+    });
+
+    loadRemoteArchiveData();
   </script>
 </body>
 </html>
