@@ -684,8 +684,11 @@
       </div>
     </div>
 
-    <div class="text-xs text-[#63244b] mb-1.5">播放列表 <span class="en-sub">Tracklist</span></div>
-    <ul id="playlistEl" class="space-y-1.5 max-h-36 overflow-y-auto pr-1 text-xs"></ul>
+    <div class="flex items-center justify-between mb-1.5">
+      <div class="text-xs text-[#63244b]">播放列表 <span class="en-sub">Tracklist</span></div>
+      <button id="openAddTrackBtn" type="button" class="admin-only pixel-btn bg-[#fff2a6] text-[#63244b] px-2 py-0.5 text-[10px]">＋ 新增歌曲</button>
+    </div>
+    <ul id="playlistEl" class="space-y-1.5 max-h-40 overflow-y-auto pr-1 text-xs"></ul>
 
     <div class="admin-only-block mt-3 pt-3 border-t-2 border-dashed border-[#f2c4df] space-y-2">
       <label class="pixel-btn bg-[#dff4ff] text-[#63244b] px-3 py-2 text-xs text-center block">
@@ -851,7 +854,7 @@
         </div>
         <div id="edBodyWrap">
           <label class="block text-xs text-[#63244b] mb-1">完整正文 / 翻译 <span class="en-sub">Full Text</span></label>
-          <textarea id="edBody" rows="4" placeholder="粘贴原文或翻译..." class="w-full px-3 py-1.5 bg-white border-2 border-[#b34280] rounded-lg"></textarea>
+          <textarea id="edBody" rows="4" placeholder="【原文 Original】&#10;...&#10;&#10;【中文翻译】&#10;...&#10;&#10;【English】&#10;..." class="w-full px-3 py-1.5 bg-white border-2 border-[#b34280] rounded-lg"></textarea>
         </div>
         <div id="edUrlWrap">
           <label class="block text-xs text-[#63244b] mb-1">原文 / 视频链接 <span class="en-sub">Original URL</span></label>
@@ -942,6 +945,34 @@
         <div class="flex justify-end gap-2">
           <button id="cancelAdminLoginBtn" type="button" class="pixel-btn bg-white px-3.5 py-1.5 text-xs text-[#9c326d]">取消</button>
           <button type="submit" class="pixel-btn bg-gradient-to-r from-[#ff77be] to-[#ff9ee2] text-white px-4 py-1.5 text-xs">解锁编辑 🔓</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+    <!-- ==================== 弹窗 9：Playlist 歌曲编辑与新增弹窗 ==================== -->
+  <div id="trackEditorModal" class="hidden fixed inset-0 z-50 bg-[#4a1a38]/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="pixel-box bg-[#fffcff] w-full max-w-sm overflow-hidden animate-pop">
+      <div class="bg-gradient-to-r from-[#ffe3f4] to-[#fff2a6] border-b-[3px] border-[#b34280] px-4 py-3 flex items-center justify-between">
+        <span id="trackEditorTitle" class="text-sm text-[#63244b]">🎵 编辑歌曲 <span class="en-sub">Edit Track</span></span>
+        <button id="closeTrackEditorBtn" type="button" class="pixel-btn bg-white px-2 py-0.5 text-xs text-[#9c326d]">✕</button>
+      </div>
+      <form id="trackEditorForm" class="p-4 space-y-3 text-xs sm:text-sm">
+        <div>
+          <label class="block text-xs text-[#63244b] mb-1">歌名 <span class="en-sub">Song Title</span></label>
+          <input id="trTitleInput" type="text" required placeholder="例如：Overdose" class="w-full px-3 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#63244b] mb-1">音频路径（如 music/bgm1.mp3） <span class="en-sub">File Path or URL</span></label>
+          <input id="trUrlInput" type="text" placeholder="music/bgm1.mp3" class="w-full px-3 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#63244b] mb-1">或直接上传 MP3 文件（点发布后自动同步） <span class="en-sub block">Or Upload MP3</span></label>
+          <input id="trFileInput" type="file" accept="audio/*" class="w-full text-xs text-[#63244b]" />
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button id="cancelTrackEditorBtn" type="button" class="pixel-btn bg-white px-3.5 py-1.5 text-xs text-[#9c326d]">取消</button>
+          <button type="submit" class="pixel-btn bg-gradient-to-r from-[#ff77be] to-[#ff9ee2] text-white px-4 py-1.5 text-xs">保存歌曲</button>
         </div>
       </form>
     </div>
@@ -1099,7 +1130,15 @@
         date: '2026.11.15',
         title: 'MMA 获奖感言与舞台纪念',
         titleEn: 'MMA Awards & Stage Memories',
-        fullText: `【中文翻译】
+        fullText: `【原文 Original】
+MMA 고생했어!!
+global top10,베스트 퍼포먼스 상까지! 밤새 울 라이즈 생각해준 브리즈 고마워🫶덕분에 받을 수 있었다🙂‍↕️
+매번 그렇지만..특히나 이번만큼 잘하고 싶어서, 자기 스스로도 고민 많이 하고 준비했던 것 같아
+오늘 조금 아쉬운부분은 있었는데,ㅎㅎ 그 현장 분위기랑 다같이 즐기면서 하는게 너무 좋았어!!
+늘 새로운 모습 보여줄 수 있게, 앞으로도 더 멋있는거 많이 보여줄 수 있게 열심히 할겡!!
+みなみちゃんのチームの皆とも一緒にできて楽しかった！🔥💥(お土産あざます🙏)
+
+【中文翻译】
 MMA 辛苦啦！！
 还有 Global Top 10 和 Best Performance 奖！谢谢熬夜为我们 RIIZE 着想的 BRIIZE🫶 多亏了大家才能拿到这个奖🙂‍↕️
 虽然每次都是这样…但这次特别想表现得更好，自己也思考和准备了很久。今天虽然有一点点小遗憾，哈哈，但能和大家一起享受现场氛围真的太好了！！
@@ -1109,15 +1148,7 @@ MMA 辛苦啦！！
 【English】
 Great job at MMA!! Global Top 10 and even Best Performance! Thank you BRIIZE for thinking of RIIZE all night🫶 We won thanks to you🙂‍↕️
 Every time is like this, but I especially wanted to do well this time, so I thought a lot and prepared hard. There were a few small regrets today haha, but enjoying the live atmosphere together was so great!!
-I'll keep working hard to always show new sides of myself and even cooler stages ahead!! Also had so much fun performing with Minami-chan's team! 🔥💥 (Thanks for the souvenirs🙏)
-
-【原文 Original】
-MMA 고생했어!!
-global top10,베스트 퍼포먼스 상까지! 밤새 울 라이즈 생각해준 브리즈 고마워🫶덕분에 받을 수 있었다🙂‍↕️
-매번 그렇지만..특히나 이번만큼 잘하고 싶어서, 자기 스스로도 고민 많이 하고 준비했던 것 같아
-오늘 조금 아쉬운부분은 있었는데,ㅎㅎ 그 현장 분위기랑 다같이 즐기면서 하는게 너무 좋았어!!
-늘 새로운 모습 보여줄 수 있게, 앞으로도 더 멋있는거 많이 보여줄 수 있게 열심히 할겡!!
-みなみちゃんのチームの皆とも一緒にできて楽しかった！🔥💥(お土産あざます🙏)`,
+I'll keep working hard to always show new sides of myself and even cooler stages ahead!! Also had so much fun performing with Minami-chan's team! 🔥💥 (Thanks for the souvenirs🙏)`,
         url: 'https://weverse.io/riize/fanpost/4-243799780',
         media: [
           { type: 'image', url: 'images/wvs_261115/01.jpg', fallback: makePixelCover('#ffd6ee', '#ffeef8', '🏆', 'wvs_261115 / 01', '2026.11.15') },
@@ -1330,10 +1361,15 @@ global top10,베스트 퍼포먼스 상까지! 밤새 울 라이즈 생각해준
           ...t,
           localVideoUrl: String(t.localVideoUrl || '').startsWith('blob:') ? '' : (t.localVideoUrl || '')
         }));
+        const cleanTracks = tracks.map(({ fileObj, ...rest }) => ({
+          ...rest,
+          url: String(rest.url || '').startsWith('blob:') ? '' : (rest.url || '')
+        })).filter(t => t.url || t.type === 'synth');
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           wvs: cleanMedia(WVS_POSTS),
           bubble: cleanMedia(BUBBLE_ITEMS),
-          tiktok: cleanTikTok
+          tiktok: cleanTikTok,
+          tracks: cleanTracks
         }));
       } catch (e) {}
     }
@@ -1346,6 +1382,7 @@ global top10,베스트 퍼포먼스 상까지! 밤새 울 라이즈 생각해준
         if (Array.isArray(parsed.wvs)) { WVS_POSTS.length = 0; WVS_POSTS.push(...parsed.wvs); }
         if (Array.isArray(parsed.bubble)) { BUBBLE_ITEMS.length = 0; BUBBLE_ITEMS.push(...parsed.bubble); }
         if (Array.isArray(parsed.tiktok)) { TIKTOK_VIDEOS.length = 0; TIKTOK_VIDEOS.push(...parsed.tiktok); }
+        if (Array.isArray(parsed.tracks) && parsed.tracks.length) { tracks.length = 0; tracks.push(...parsed.tracks); }
       } catch (e) {}
     }
     loadArchiveState();
@@ -1671,14 +1708,22 @@ global top10,베스트 퍼포먼스 상까지! 밤새 울 라이즈 생각해준
 
     function renderPlaylist() {
       const list = document.getElementById('playlistEl');
+      if (!tracks.length) {
+        list.innerHTML = '<li class="text-[11px] text-[#8c4a73] py-2 text-center">暂无歌曲，请点击上方「＋ 新增歌曲」</li>';
+        document.getElementById('nowPlayingTitle').textContent = '暂无歌曲 / Empty';
+        return;
+      }
+      if (currentTrackIdx >= tracks.length) currentTrackIdx = 0;
       list.innerHTML = tracks.map((t, idx) => {
         const active = idx === currentTrackIdx;
         return `
-          <li>
-            <button type="button" data-track-idx="${idx}" class="w-full text-left px-2.5 py-1.5 rounded-lg border-2 ${active ? 'border-[#b34280] bg-[#ffe3f4]' : 'border-transparent hover:bg-[#fff0f8]'} flex items-center justify-between gap-2 text-[#63244b]">
+          <li class="flex items-center gap-1">
+            <button type="button" data-track-idx="${idx}" class="flex-1 min-w-0 text-left px-2.5 py-1.5 rounded-lg border-2 ${active ? 'border-[#b34280] bg-[#ffe3f4]' : 'border-transparent hover:bg-[#fff0f8]'} flex items-center justify-between gap-1.5 text-[#63244b]">
               <span class="truncate">${active && isPlaying ? '▶ ' : ''}${idx + 1}. ${t.title}</span>
               <span class="text-[10px] opacity-70 shrink-0">${t.type === 'upload' ? 'Uploaded' : 'MP3'}</span>
             </button>
+            <button type="button" data-edit-track="${idx}" class="admin-only px-1.5 py-1 rounded border-2 border-[#b34280] bg-[#fff2a6] text-[10px]" title="编辑歌曲">✏️</button>
+            <button type="button" data-delete-track="${idx}" class="admin-only px-1.5 py-1 rounded border-2 border-[#b34280] bg-[#ffe3f4] text-[10px] text-[#c92a6a]" title="删除歌曲">🗑️</button>
           </li>
         `;
       }).join('');
@@ -1740,9 +1785,30 @@ global top10,베스트 퍼포먼스 상까지! 밤새 울 라이즈 생각해준
       }, 460);
     }
 
+    let autoplayUnlockAttached = false;
+    function attachAutoplayUnlock() {
+      if (autoplayUnlockAttached) return;
+      autoplayUnlockAttached = true;
+      const resumeOnGesture = () => {
+        autoplayUnlockAttached = false;
+        if (isPlaying && tracks.length) {
+          const t = tracks[currentTrackIdx];
+          if (t && (t.type === 'upload' || t.type === 'file')) {
+            customAudioEl.play().catch(() => {});
+          } else if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+        }
+      };
+      window.addEventListener('pointerdown', resumeOnGesture, { once: true });
+      window.addEventListener('touchstart', resumeOnGesture, { once: true });
+      window.addEventListener('keydown', resumeOnGesture, { once: true });
+    }
+
     function playCurrentTrack() {
       stopAllAudio();
-      const track = tracks[currentTrackIdx];
+      if (!tracks.length) { isPlaying = false; renderPlaylist(); return; }
+      const track = tracks[currentTrackIdx] || tracks[0];
       isPlaying = true;
       if (track.type === 'upload' || track.type === 'file') {
         customAudioEl.onerror = () => {
@@ -1751,15 +1817,24 @@ global top10,베스트 퍼포먼스 상까지! 밤새 울 라이즈 생각해준
           }
         };
         customAudioEl.src = track.url;
-        customAudioEl.play().catch(() => {
-          if (isPlaying && track.type === 'file') {
-            startFallbackSynth(track.fallbackNotes);
-          }
-        });
+        const p = customAudioEl.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(err => {
+            if (err && err.name === 'NotAllowedError') {
+              attachAutoplayUnlock();
+            } else if (isPlaying && track.type === 'file') {
+              startFallbackSynth(track.fallbackNotes);
+            }
+          });
+        }
       } else {
         startFallbackSynth(track.notes);
+        if (audioCtx && audioCtx.state === 'suspended') {
+          attachAutoplayUnlock();
+        }
       }
       renderPlaylist();
+    playCurrentTrack();
     }
 
     function pauseMusic() {
@@ -1937,12 +2012,90 @@ global top10,베스트 퍼포먼스 상까지! 밤새 울 라이즈 생각해준
           id: 'upload-' + Date.now() + '-' + Math.random().toString(16).slice(2),
           title: file.name.replace(/\.[^/.]+$/, ''),
           type: 'upload',
-          url: URL.createObjectURL(file)
+          url: URL.createObjectURL(file),
+          fileObj: file
         });
       });
       currentTrackIdx = startIndex;
+      saveArchiveState();
       playCurrentTrack();
       e.target.value = '';
+    });
+
+    // Playlist 歌曲新增 / 编辑 / 删除
+    const trackEditorModal = document.getElementById('trackEditorModal');
+    let editingTrackIdx = null;
+
+    function openTrackEditor(idx = null) {
+      editingTrackIdx = idx;
+      const isNew = idx === null;
+      document.getElementById('trackEditorTitle').innerHTML = isNew
+        ? '＋ 新增歌曲 <span class="en-sub">Add Track</span>'
+        : '✏️ 编辑歌曲 <span class="en-sub">Edit Track</span>';
+      const item = !isNew ? tracks[idx] : null;
+      document.getElementById('trTitleInput').value = item ? item.title : '';
+      document.getElementById('trUrlInput').value = item && !String(item.url || '').startsWith('blob:') ? (item.url || '') : 'music/bgm' + (tracks.length + 1) + '.mp3';
+      document.getElementById('trFileInput').value = '';
+      trackEditorModal.classList.remove('hidden');
+    }
+
+    function closeTrackEditor() {
+      trackEditorModal.classList.add('hidden');
+      editingTrackIdx = null;
+    }
+
+    document.getElementById('openAddTrackBtn').addEventListener('click', () => openTrackEditor(null));
+    document.getElementById('closeTrackEditorBtn').addEventListener('click', closeTrackEditor);
+    document.getElementById('cancelTrackEditorBtn').addEventListener('click', closeTrackEditor);
+    trackEditorModal.addEventListener('click', e => { if (e.target === trackEditorModal) closeTrackEditor(); });
+
+    document.getElementById('trackEditorForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const title = document.getElementById('trTitleInput').value.trim();
+      const urlVal = document.getElementById('trUrlInput').value.trim();
+      const file = (document.getElementById('trFileInput').files || [])[0];
+      if (!title) return;
+
+      if (editingTrackIdx !== null && tracks[editingTrackIdx]) {
+        const t = tracks[editingTrackIdx];
+        t.title = title;
+        if (file) {
+          t.type = 'upload';
+          t.url = URL.createObjectURL(file);
+          t.fileObj = file;
+        } else if (urlVal) {
+          t.type = 'file';
+          t.url = urlVal;
+          delete t.fileObj;
+        }
+      } else {
+        tracks.push({
+          id: 'bgm-' + Date.now(),
+          title,
+          type: file ? 'upload' : 'file',
+          url: file ? URL.createObjectURL(file) : (urlVal || 'music/bgm1.mp3'),
+          fileObj: file || undefined,
+          fallbackNotes: [523.25, 659.25, 783.99, 659.25]
+        });
+      }
+      saveArchiveState();
+      renderPlaylist();
+      closeTrackEditor();
+    });
+
+    document.getElementById('playlistEl').addEventListener('click', e => {
+      const editBtn = e.target.closest('[data-edit-track]');
+      if (editBtn) {
+        e.stopPropagation();
+        openTrackEditor(Number(editBtn.getAttribute('data-edit-track')));
+        return;
+      }
+      const delBtn = e.target.closest('[data-delete-track]');
+      if (delBtn) {
+        e.stopPropagation();
+        openDeleteConfirm('track', String(delBtn.getAttribute('data-delete-track')), null);
+        return;
+      }
     });
 
     // 替换小人图片
@@ -2314,10 +2467,19 @@ global top10,베스트 퍼포먼스 상까지! 밤새 울 라이즈 생각해준
         const i = TIKTOK_VIDEOS.findIndex(x => x.id === id);
         if (i !== -1) TIKTOK_VIDEOS.splice(i, 1);
         if (playingTikTokId === id) playingTikTokId = null;
+      } else if (category === 'track') {
+        const idx = Number(id);
+        if (!Number.isNaN(idx) && tracks[idx]) {
+          const wasCurrent = idx === currentTrackIdx;
+          tracks.splice(idx, 1);
+          if (currentTrackIdx >= tracks.length) currentTrackIdx = 0;
+          if (wasCurrent && isPlaying) playCurrentTrack();
+        }
       }
       if (category === 'wvs') renderWvs();
       if (category === 'bubble') renderBubble();
       if (category === 'tiktok') renderTikTok();
+      if (category === 'track') renderPlaylist();
       saveArchiveState();
       closeDeleteConfirm();
     });
@@ -2458,7 +2620,20 @@ global top10,베스트 퍼포먼스 상까지! 밤새 울 라이즈 생각해준
       publishStatusMsg.textContent = '正在上传新增媒体与数据，请稍候...';
 
       try {
-        // 1. Upload any newly uploaded local media files in WVS & Bubble
+        // 1. Upload any newly uploaded MP3 tracks
+        for (const t of tracks) {
+          if (t.fileObj) {
+            const safeAudio = (t.fileObj.name || 'bgm.mp3').replace(/[^a-zA-Z0-9._-]/g, '_');
+            const audioPath = `music/uploads/${Date.now()}_${safeAudio}`;
+            const b64Audio = await fileToBase64(t.fileObj);
+            await ghPutFile(owner, repo, token, audioPath, b64Audio, `Upload ${safeAudio}`);
+            t.url = audioPath;
+            t.type = 'file';
+            delete t.fileObj;
+          }
+        }
+
+        // 1b. Upload any newly uploaded local media files in WVS & Bubble
         for (const list of [WVS_POSTS, BUBBLE_ITEMS]) {
           for (const item of list) {
             if (!Array.isArray(item.media)) continue;
@@ -2485,12 +2660,14 @@ global top10,베스트 퍼포먼스 상까지! 밤새 울 라이즈 생각해준
           localVideoUrl: String(t.localVideoUrl || '').startsWith('blob:') ? '' : (t.localVideoUrl || '')
         }));
 
+        const cleanTracks = tracks.map(({ fileObj, ...rest }) => rest).filter(t => !String(t.url || '').startsWith('blob:'));
         const payload = {
           updatedAt: new Date().toISOString(),
           wvs: cleanMedia(WVS_POSTS),
           bubble: cleanMedia(BUBBLE_ITEMS),
           tiktok: cleanTikTok,
-          wishes: FAN_WISHES
+          wishes: FAN_WISHES,
+          tracks: cleanTracks
         };
         const jsonStr = JSON.stringify(payload, null, 2);
         const jsonB64 = btoa(unescape(encodeURIComponent(jsonStr)));
@@ -2519,6 +2696,12 @@ global top10,베스트 퍼포먼스 상까지! 밤새 울 라이즈 생각해준
         if (Array.isArray(data.bubble)) { BUBBLE_ITEMS.length = 0; BUBBLE_ITEMS.push(...data.bubble); }
         if (Array.isArray(data.tiktok)) { TIKTOK_VIDEOS.length = 0; TIKTOK_VIDEOS.push(...data.tiktok); }
         if (Array.isArray(data.wishes)) { FAN_WISHES.length = 0; FAN_WISHES.push(...data.wishes); }
+        if (Array.isArray(data.tracks) && data.tracks.length) {
+          tracks.length = 0;
+          tracks.push(...data.tracks);
+          renderPlaylist();
+          if (isPlaying) playCurrentTrack();
+        }
         renderWvs();
         renderBubble();
         renderTikTok();
