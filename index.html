@@ -231,6 +231,18 @@
       animation: popIn 0.25s ease-out forwards;
     }
 
+    @keyframes cloudFloatA {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      33% { transform: translate(3px, -6px) rotate(1.2deg); }
+      66% { transform: translate(-3px, -2px) rotate(-1deg); }
+    }
+
+    @keyframes cloudFloatB {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      40% { transform: translate(-4px, -5px) rotate(-1.3deg); }
+      75% { transform: translate(3px, -3px) rotate(1deg); }
+    }
+
     /* Word cloud interactive pastel pills */
     .cloud-word {
       display: inline-flex;
@@ -242,11 +254,22 @@
       cursor: pointer;
       transition: transform 0.14s ease, box-shadow 0.14s ease;
       line-height: 1.2;
+      animation: cloudFloatA 4.4s ease-in-out infinite;
+    }
+
+    .cloud-word.float-b {
+      animation-name: cloudFloatB;
+      animation-duration: 5.2s;
     }
 
     .cloud-word:hover {
-      transform: translate(-2px, -3px) rotate(-1deg);
+      animation-play-state: paused;
+      transform: translate(-2px, -4px) scale(1.06) rotate(-1deg);
       box-shadow: 5px 5px 0 0 var(--shadow-pink);
+    }
+
+    .cloud-paused .cloud-word {
+      animation: none;
     }
 
     /* Kawaii pastel speech bubble */
@@ -618,6 +641,9 @@
         </h2>
       </div>
       <div class="flex flex-wrap items-center gap-2">
+        <button id="shuffleWishesBtn" type="button" class="pixel-btn bg-[#fff2a6] text-[#63244b] px-3 py-2 text-xs" title="立即换下一批随机留言">
+          🔀 换一批 <span id="wishCountdownBadge" class="en-sub">20s</span>
+        </button>
         <button id="openWishFormBtn" type="button" class="pixel-btn bg-gradient-to-r from-[#87d9ff] to-[#a79bff] text-white px-4 py-2 text-xs sm:text-sm">
           ✍️ 写下我的祝福 <span class="en-sub">Write a Wish</span>
         </button>
@@ -1783,9 +1809,12 @@ I'll keep working hard to always show new sides of myself and even cooler stages
             `;
           }
         } else {
+          const previewMedia = item.localVideoUrl
+            ? `<video src="${item.localVideoUrl}#t=0.1" muted playsinline preload="metadata" class="w-full h-full object-cover bg-black group-hover:scale-105 transition"></video>`
+            : `<img src="${item.cover}" alt="${item.song}" class="w-full h-full object-cover group-hover:scale-105 transition" />`;
           playerHtml = `
-            <button type="button" data-play-tiktok="${item.id}" class="group relative aspect-[4/3] w-full bg-[#faf5ff] border-b-[3px] border-[#b34280] overflow-hidden block text-left">
-              <img src="${item.cover}" alt="${item.song}" class="w-full h-full object-cover group-hover:scale-105 transition" />
+            <button type="button" data-play-tiktok="${item.id}" class="group relative aspect-[9/14] max-h-[340px] w-full bg-[#faf5ff] border-b-[3px] border-[#b34280] overflow-hidden block text-left">
+              ${previewMedia}
               <span class="absolute top-2 left-2 bg-white/95 pixel-tag px-2 py-0.5 text-[11px] text-[#9c326d]">${item.date}</span>
               <span class="absolute inset-0 flex items-center justify-center bg-black/10 group-hover:bg-black/20 transition">
                 <span class="w-12 h-12 rounded-full bg-[#ff77be]/95 border-[3px] border-white shadow-[0_4px_0_#b34280] flex items-center justify-center text-white text-lg pl-1">▶</span>
@@ -1829,12 +1858,15 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         document.getElementById('selectedWordVotes').textContent = '0';
         return;
       }
-      container.innerHTML = WORD_CLOUD_DATA.map(w => {
+      container.classList.toggle('cloud-paused', manageModes.keywords);
+      container.innerHTML = WORD_CLOUD_DATA.map((w, idx) => {
         const isSelected = w.id === selectedWordId;
         const ring = isSelected ? 'ring-4 ring-[#ff8ed4] scale-105' : '';
+        const floatCls = idx % 2 === 1 ? 'float-b' : '';
+        const delay = (idx * 0.35).toFixed(2) + 's';
         return `
           <div class="inline-flex items-center gap-1">
-            <button type="button" data-word-id="${w.id}" class="cloud-word ${w.color} ${w.size} ${ring} text-[#63244b]">
+            <button type="button" data-word-id="${w.id}" style="animation-delay:${delay}" class="cloud-word ${floatCls} ${w.color} ${w.size} ${ring} text-[#63244b]">
               <span>${w.word}</span>
               <span class="en-sub">${w.en || ''}</span>
               <span class="text-[11px] opacity-75">♥${w.votes}</span>
@@ -1854,11 +1886,66 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       document.getElementById('selectedWordVotes').textContent = active.votes;
     }
 
-    function renderWishes() {
+    let wishBatch = [];
+    let wishRotateSec = 20;
+    let wishRotateTimer = null;
+
+    function pickRandomWishesBatch(forceFirstId = null) {
+      if (FAN_WISHES.length <= 6) {
+        wishBatch = [...FAN_WISHES];
+      } else {
+        const pool = [...FAN_WISHES];
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        if (forceFirstId) {
+          const idx = pool.findIndex(x => x.id === forceFirstId);
+          if (idx > 0) {
+            const [picked] = pool.splice(idx, 1);
+            pool.unshift(picked);
+          }
+        }
+        wishBatch = pool.slice(0, 6);
+      }
+      wishRotateSec = 20;
+    }
+
+    function startWishRotation() {
+      if (wishRotateTimer) clearInterval(wishRotateTimer);
+      wishRotateTimer = setInterval(() => {
+        if (manageModes.wishes || FAN_WISHES.length <= 6) return;
+        wishRotateSec -= 1;
+        if (wishRotateSec <= 0) {
+          pickRandomWishesBatch();
+          document.getElementById('shuffleWishesBtn').addEventListener('click', () => {
+      pickRandomWishesBatch();
+      renderWishes(true);
+    });
+    pickRandomWishesBatch();
+    renderWishes(true);
+    startWishRotation();
+        } else {
+          const badge = document.getElementById('wishCountdownBadge');
+          if (badge) badge.textContent = wishRotateSec + 's';
+        }
+      }, 1000);
+    }
+
+    function renderWishes(forceKeepBatch = false) {
       const container = document.getElementById('wishesGrid');
       const cardColors = ['bg-[#fffcff]', 'bg-[#f0f9ff]', 'bg-[#fff2fb]', 'bg-[#f5efff]', 'bg-[#edfdf6]'];
-      container.innerHTML = FAN_WISHES.map((w, idx) => `
-        <article class="pixel-card p-4 ${cardColors[idx % cardColors.length]} flex flex-col justify-between cursor-pointer" data-open-detail="wish" data-id="${w.id}">
+      if (!forceKeepBatch || !wishBatch.length) {
+        if (!wishBatch.length) pickRandomWishesBatch();
+      }
+      const displayList = manageModes.wishes ? FAN_WISHES : wishBatch;
+      const badge = document.getElementById('wishCountdownBadge');
+      if (badge) {
+        badge.textContent = manageModes.wishes ? '全部' : (FAN_WISHES.length <= 6 ? `${FAN_WISHES.length}条` : `${wishRotateSec}s`);
+      }
+
+      container.innerHTML = displayList.map((w, idx) => `
+        <article style="animation-delay:${(idx * 0.06).toFixed(2)}s" class="pixel-card animate-pop p-4 ${cardColors[idx % cardColors.length]} flex flex-col justify-between cursor-pointer" data-open-detail="wish" data-id="${w.id}">
           <div>
             <p class="text-sm text-[#5e2748] leading-relaxed">“${w.text}”</p>
             ${w.textEn ? `<p class="en-sub text-[#8c4a73] mt-1">“${w.textEn}”</p>` : ''}
@@ -2474,8 +2561,11 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       const author = document.getElementById('wishAuthorInput').value.trim();
       const text = document.getElementById('wishTextInput').value.trim();
       if (!author || !text) return;
-      FAN_WISHES.unshift({ id: 'f-' + Date.now(), author, date: '2026.12.08', text, textEn: '' });
-      renderWishes();
+      const newWishId = 'f-' + Date.now();
+      FAN_WISHES.unshift({ id: newWishId, author, date: '2026.12.08', text, textEn: '' });
+      pickRandomWishesBatch(newWishId);
+      saveArchiveState();
+      renderWishes(true);
       document.getElementById('wishAuthorInput').value = '';
       document.getElementById('wishTextInput').value = '';
       closeWishForm();
@@ -2945,7 +3035,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         if (Array.isArray(data.wvs)) { WVS_POSTS.length = 0; WVS_POSTS.push(...data.wvs); }
         if (Array.isArray(data.bubble)) { BUBBLE_ITEMS.length = 0; BUBBLE_ITEMS.push(...data.bubble); }
         if (Array.isArray(data.tiktok)) { TIKTOK_VIDEOS.length = 0; TIKTOK_VIDEOS.push(...data.tiktok); }
-        if (Array.isArray(data.wishes)) { FAN_WISHES.length = 0; FAN_WISHES.push(...data.wishes); }
+        if (Array.isArray(data.wishes)) { FAN_WISHES.length = 0; FAN_WISHES.push(...data.wishes); pickRandomWishesBatch(); }
         if (Array.isArray(data.keywords)) { WORD_CLOUD_DATA.length = 0; WORD_CLOUD_DATA.push(...data.keywords); renderWordCloud(); }
         if (Array.isArray(data.tracks) && data.tracks.length) {
           tracks.length = 0;
