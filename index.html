@@ -790,12 +790,15 @@
           <input id="ttTitleInput" type="text" required placeholder="例如：冬日舞蹈 Challenge" class="w-full px-3 py-1.5 text-sm bg-white border-2 border-[#b34280] rounded-lg" />
         </div>
         <div>
-          <label class="block text-xs text-[#63244b] mb-1">粘贴 B站链接(推荐稳播) / 抖音长链接 / TikTok链接 <span class="en-sub block">Bilibili BV / Douyin Long URL / TikTok URL</span></label>
-          <input id="ttUrlInput" type="text" placeholder="https://www.bilibili.com/video/BV1... 或 https://www.douyin.com/video/74..." class="w-full px-3 py-1.5 text-xs bg-white border-2 border-[#b34280] rounded-lg" />
+          <label class="block text-xs text-[#63244b] mb-1">上传原视频 MP4 / MOV（单文件 ≤ 24MB 可点发布直接同步） <span class="en-sub block">Upload Video (≤ 24MB for direct publish)</span></label>
+          <input id="ttFileInput" type="file" accept="video/*" class="w-full text-xs text-[#63244b]" />
+          <p id="ttSizeWarn" class="hidden mt-1 text-[11px] text-[#c92a6a] bg-[#ffe3f4] p-2 rounded border border-[#b34280]">
+            ⚠️ 该视频超过 24MB：Cloudflare 免费版限制单文件不超过 25MB。为保持原画质不压缩，建议将该视频传到 Cloudflare R2 或 B站，再把链接贴到下方输入框即可流畅播放！
+          </p>
         </div>
         <div>
-          <label class="block text-xs text-[#63244b] mb-1">或直接上传本地 MP4 视频（点一下即可直接内嵌播放） <span class="en-sub block">Or upload local MP4</span></label>
-          <input id="ttFileInput" type="file" accept="video/*" class="w-full text-xs text-[#63244b]" />
+          <label class="block text-xs text-[#63244b] mb-1">或填写视频直链 (.mp4 URL) / B站链接 <span class="en-sub block">Direct MP4 URL / Bilibili Link</span></label>
+          <input id="ttUrlInput" type="text" placeholder="videos/dance01.mp4 或 https://...mp4 或 B站BV链接" class="w-full px-3 py-1.5 text-xs bg-white border-2 border-[#b34280] rounded-lg" />
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button id="cancelAddTikTokBtn" type="button" class="pixel-btn bg-white px-4 py-1.5 text-xs text-[#9c326d]">取消 <span class="en-sub">Cancel</span></button>
@@ -853,7 +856,7 @@
         </div>
         <div>
           <label class="block text-xs text-[#63244b] mb-1">中文标题 <span class="en-sub">Title (ZH)</span></label>
-          <input id="edTitle" type="text" required placeholder="输入标题..." class="w-full px-3 py-1.5 bg-white border-2 border-[#b34280] rounded-lg" />
+          <input id="edTitle" type="text" placeholder="输入标题..." class="w-full px-3 py-1.5 bg-white border-2 border-[#b34280] rounded-lg" />
         </div>
         <div>
           <label class="block text-xs text-[#63244b] mb-1">英文副标题 <span class="en-sub">Title (EN)</span></label>
@@ -864,12 +867,22 @@
           <textarea id="edBody" rows="4" placeholder="【原文 Original】&#10;...&#10;&#10;【中文翻译】&#10;...&#10;&#10;【English】&#10;..." class="w-full px-3 py-1.5 bg-white border-2 border-[#b34280] rounded-lg"></textarea>
         </div>
         <div id="edUrlWrap">
-          <label class="block text-xs text-[#63244b] mb-1">原文 / 视频链接 <span class="en-sub">Original URL</span></label>
-          <input id="edUrl" type="text" placeholder="https://..." class="w-full px-3 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs" />
+          <label class="block text-xs text-[#63244b] mb-1">原文 / 视频路径或链接 <span class="en-sub">Original URL / Video Path</span></label>
+          <input id="edUrl" type="text" placeholder="https://... 或 videos/dance01.mp4" class="w-full px-3 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs" />
         </div>
-        <div id="edMediaPathsWrap">
-          <label class="block text-xs text-[#63244b] mb-1">图片/媒体路径（每行一个，如 images/wvs_261115/01.jpg） <span class="en-sub block">Media Paths (1 per line)</span></label>
-          <textarea id="edMediaPaths" rows="3" placeholder="images/wvs_261115/01.jpg&#10;images/wvs_261115/02.jpg" class="w-full px-3 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs"></textarea>
+        <div id="edTikTokFileWrap" class="hidden">
+          <label class="block text-xs text-[#63244b] mb-1">直接上传新视频 MP4（≤ 24MB，保留原画质） <span class="en-sub block">Upload Video MP4</span></label>
+          <input id="edTikTokFile" type="file" accept="video/*" class="w-full text-xs text-[#63244b]" />
+        </div>
+        <div id="edMediaPathsWrap" class="space-y-2">
+          <div>
+            <label class="block text-xs text-[#63244b] mb-1">直接上传图/视/音（可多选，点发布后自动同步） <span class="en-sub block">Upload Media (Multi-select)</span></label>
+            <input id="edMediaFiles" type="file" accept="image/*,video/*,audio/*" multiple class="w-full text-xs text-[#63244b]" />
+          </div>
+          <div>
+            <label class="block text-xs text-[#63244b] mb-1">或填写路径（每行一个，如 images/wvs_261115/01.jpg） <span class="en-sub block">Or Media Paths (1 per line)</span></label>
+            <textarea id="edMediaPaths" rows="2" placeholder="images/wvs_261115/01.jpg&#10;images/wvs_261115/02.jpg" class="w-full px-3 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs"></textarea>
+          </div>
         </div>
         <div class="pt-2 flex justify-end gap-2">
           <button id="cancelPostEditorBtn" type="button" class="pixel-btn bg-white px-4 py-1.5 text-xs text-[#9c326d]">取消 <span class="en-sub">Cancel</span></button>
@@ -1447,11 +1460,13 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       try {
         const cleanMedia = list => list.map(item => ({
           ...item,
-          media: (item.media || []).filter(m => !String(m.url || '').startsWith('blob:'))
+          media: (item.media || [])
+            .filter(m => !String(m.url || '').startsWith('blob:'))
+            .map(({ fileObj, fallback, ...rest }) => rest)
         }));
-        const cleanTikTok = TIKTOK_VIDEOS.map(t => ({
-          ...t,
-          localVideoUrl: String(t.localVideoUrl || '').startsWith('blob:') ? '' : (t.localVideoUrl || '')
+        const cleanTikTok = TIKTOK_VIDEOS.map(({ fileObj, ...rest }) => ({
+          ...rest,
+          localVideoUrl: String(rest.localVideoUrl || '').startsWith('blob:') ? '' : (rest.localVideoUrl || '')
         }));
         const cleanTracks = tracks.map(({ fileObj, ...rest }) => ({
           ...rest,
@@ -1697,6 +1712,9 @@ I'll keep working hard to always show new sides of myself and even cooler stages
     function parseEmbedVideo(rawUrl) {
       const u = String(rawUrl || '').trim();
       if (!u) return {};
+      if (/\.(mp4|mov|webm|m4v)(\?.*)?$/i.test(u) || u.startsWith('videos/')) {
+        return { localVideoUrl: u, originalUrl: u };
+      }
       const bvMatch = u.match(/(BV[0-9A-Za-z]{8,14})/);
       if (bvMatch) {
         return { biliBv: bvMatch[1], originalUrl: u };
@@ -1723,7 +1741,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
           if (item.localVideoUrl) {
             playerHtml = `
               <div class="relative aspect-[9/14] max-h-[340px] w-full bg-black border-b-[3px] border-[#b34280]">
-                <video src="${item.localVideoUrl}" autoplay controls playsinline class="w-full h-full object-contain"></video>
+                <video src="${item.localVideoUrl}" autoplay controls playsinline preload="metadata" class="w-full h-full object-contain"></video>
               </div>
             `;
           } else if (item.biliBv) {
@@ -1966,17 +1984,17 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       if (track.type === 'upload' || track.type === 'file') {
         customAudioEl.onerror = () => {
           if (isPlaying && track.type === 'file') {
+            showToast(`⚠️ 未找到 ${track.url}，请确认音乐文件已放入 music/ 或在歌单重新上传`);
             startFallbackSynth(track.fallbackNotes);
           }
         };
         customAudioEl.src = track.url;
+        customAudioEl.currentTime = 0;
         const p = customAudioEl.play();
         if (p && typeof p.catch === 'function') {
           p.catch(err => {
             if (err && err.name === 'NotAllowedError') {
               attachAutoplayUnlock();
-            } else if (isPlaying && track.type === 'file') {
-              startFallbackSynth(track.fallbackNotes);
             }
           });
         }
@@ -1987,7 +2005,6 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         }
       }
       renderPlaylist();
-    playCurrentTrack();
     }
 
     function pauseMusic() {
@@ -2312,12 +2329,30 @@ I'll keep working hard to always show new sides of myself and even cooler stages
     });
 
     // TikTok 点击直接内嵌播放 & 单卡片快速导入本地视频
+    let bgmWasPlayingBeforeVideo = false;
     document.getElementById('douyinGrid').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-play-tiktok]');
       if (!btn) return;
       const id = btn.getAttribute('data-play-tiktok');
-      playingTikTokId = (playingTikTokId === id) ? null : id;
+      if (playingTikTokId === id) {
+        playingTikTokId = null;
+        if (bgmWasPlayingBeforeVideo && !isPlaying) {
+          bgmWasPlayingBeforeVideo = false;
+          playCurrentTrack();
+        }
+      } else {
+        playingTikTokId = id;
+        if (isPlaying) {
+          bgmWasPlayingBeforeVideo = true;
+          pauseMusic();
+        }
+      }
       renderTikTok();
+    });
+
+    document.getElementById('ttFileInput').addEventListener('change', (e) => {
+      const file = (e.target.files || [])[0];
+      document.getElementById('ttSizeWarn').classList.toggle('hidden', !(file && file.size > 24 * 1024 * 1024));
     });
 
     document.getElementById('douyinGrid').addEventListener('change', (e) => {
@@ -2329,6 +2364,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       const item = TIKTOK_VIDEOS.find(x => x.id === id);
       if (!item) return;
       item.localVideoUrl = URL.createObjectURL(file);
+      item.fileObj = file;
       playingTikTokId = id;
       renderTikTok();
     });
@@ -2359,11 +2395,13 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         songEn: 'TikTok Dance Clip',
         cover: makePixelCover('#ffd6ee', '#dff4ff', '🕺', song.slice(0, 12), date),
         ...parsedVid,
-        localVideoUrl: file ? URL.createObjectURL(file) : ''
+        localVideoUrl: file ? URL.createObjectURL(file) : (parsedVid.localVideoUrl || ''),
+        fileObj: file || undefined
       });
       playingTikTokId = newId;
       saveArchiveState();
       renderTikTok();
+      showToast('✅ 视频已添加！点击右上角「☁️ 发布」即可永久保存');
       document.getElementById('ttTitleInput').value = '';
       document.getElementById('ttUrlInput').value = '';
       document.getElementById('ttFileInput').value = '';
@@ -2483,6 +2521,9 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       typeWrap.classList.toggle('hidden', category !== 'bubble');
       bodyWrap.classList.toggle('hidden', category === 'tiktok');
       mediaPathsWrap.classList.toggle('hidden', category === 'tiktok');
+      document.getElementById('edTikTokFileWrap').classList.toggle('hidden', category !== 'tiktok');
+      const edTtFileEl = document.getElementById('edTikTokFile');
+      if (edTtFileEl) edTtFileEl.value = '';
 
       if (category === 'wvs') {
         document.getElementById('editorModalTitle').textContent = isNew ? '＋ 新增 WVS 帖子' : '✏️ 编辑 WVS 帖子';
@@ -2511,6 +2552,8 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         document.getElementById('edTitleEn').value = item ? (item.songEn || '') : '';
         document.getElementById('edUrl').value = item ? (item.originalUrl || (item.biliBv ? `https://www.bilibili.com/video/${item.biliBv}` : (item.douyinVid ? `https://www.douyin.com/video/${item.douyinVid}` : ''))) : '';
       }
+      const edFilesEl = document.getElementById('edMediaFiles');
+      if (edFilesEl) edFilesEl.value = '';
       postEditorModal.classList.remove('hidden');
     }
 
@@ -2528,20 +2571,28 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       if (!editorContext) return;
       const { category, id } = editorContext;
       const date = document.getElementById('edDate').value.trim() || '2026.12.08';
-      const title = document.getElementById('edTitle').value.trim();
+      const title = document.getElementById('edTitle').value.trim() || date;
       const titleEn = document.getElementById('edTitleEn').value.trim();
       const body = document.getElementById('edBody').value.trim();
       const url = document.getElementById('edUrl').value.trim();
       const pathLines = document.getElementById('edMediaPaths').value.split(/\n+/).map(x => x.trim()).filter(Boolean);
 
+      const uploadedEdFiles = Array.from((document.getElementById('edMediaFiles') && document.getElementById('edMediaFiles').files) || []).map(file => ({
+        type: file.type.startsWith('video/') ? 'video' : (file.type.startsWith('audio/') ? 'audio' : 'image'),
+        url: URL.createObjectURL(file),
+        name: file.name,
+        fileObj: file
+      }));
+
       if (category === 'wvs') {
         const existing = id ? WVS_POSTS.find(x => x.id === id) : null;
-        const media = pathLines.length
-          ? pathLines.map((p, idx) => ({
-              type: /\.(mp4|mov|webm)$/i.test(p) ? 'video' : (/\.(mp3|m4a|wav)$/i.test(p) ? 'audio' : 'image'),
-              url: p,
-              fallback: makePixelCover('#ffd6ee', '#ffeef8', '💌', `WVS #${idx + 1}`, date)
-            }))
+        const pathMedia = pathLines.map((p, idx) => ({
+          type: /\.(mp4|mov|webm)$/i.test(p) ? 'video' : (/\.(mp3|m4a|wav)$/i.test(p) ? 'audio' : 'image'),
+          url: p
+        }));
+        const combined = [...pathMedia, ...uploadedEdFiles];
+        const media = combined.length
+          ? combined
           : (existing ? existing.media : [{ type: 'image', url: makePixelCover('#ffd6ee', '#ffeef8', '💌', title.slice(0, 10) || 'WVS', date) }]);
         if (existing) {
           existing.date = date; existing.title = title; existing.titleEn = titleEn; existing.fullText = body; existing.url = url || 'https://weverse.io/'; existing.media = media;
@@ -2553,12 +2604,13 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         const type = document.getElementById('edType').value;
         const iconMap = { photo: '📷', video: '🎬', audio: '🎧' };
         const existing = id ? BUBBLE_ITEMS.find(x => x.id === id) : null;
-        const media = pathLines.length
-          ? pathLines.map((p, idx) => ({
-              type: /\.(mp4|mov|webm)$/i.test(p) ? 'video' : (/\.(mp3|m4a|wav)$/i.test(p) ? 'audio' : 'image'),
-              url: p,
-              fallback: makePixelCover('#ffe3f4', '#fff5fc', iconMap[type], `BUBBLE #${idx + 1}`, date)
-            }))
+        const pathMedia = pathLines.map((p, idx) => ({
+          type: /\.(mp4|mov|webm)$/i.test(p) ? 'video' : (/\.(mp3|m4a|wav)$/i.test(p) ? 'audio' : 'image'),
+          url: p
+        }));
+        const combined = [...pathMedia, ...uploadedEdFiles];
+        const media = combined.length
+          ? combined
           : (existing ? existing.media : [{ type: 'image', url: makePixelCover('#ffe3f4', '#fff5fc', iconMap[type], title.slice(0, 10) || 'BUBBLE', date) }]);
         if (existing) {
           existing.date = date; existing.type = type; existing.icon = iconMap[type]; existing.title = title; existing.titleEn = titleEn; existing.fullText = body; existing.url = url || '#bubble'; existing.media = media;
@@ -2569,19 +2621,32 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       } else if (category === 'tiktok') {
         const existing = id ? TIKTOK_VIDEOS.find(x => x.id === id) : null;
         const parsedVid = parseEmbedVideo(url);
+        const ttFile = (document.getElementById('edTikTokFile') && document.getElementById('edTikTokFile').files || [])[0];
         if (existing) {
           existing.date = date; existing.song = title; existing.songEn = titleEn;
           delete existing.biliBv; delete existing.tiktokId; delete existing.douyinVid; delete existing.originalUrl;
           Object.assign(existing, parsedVid);
+          if (ttFile) {
+            existing.localVideoUrl = URL.createObjectURL(ttFile);
+            existing.fileObj = ttFile;
+          }
         } else {
-          TIKTOK_VIDEOS.push({ id: 'tt_' + Date.now(), date, song: title, songEn: titleEn || 'TikTok Dance', cover: makePixelCover('#ffd6ee', '#e2d4ff', '🕺', title.slice(0, 10), date), ...parsedVid, localVideoUrl: '' });
+          TIKTOK_VIDEOS.push({
+            id: 'tt_' + Date.now(),
+            date,
+            song: title,
+            songEn: titleEn || 'TikTok Dance',
+            cover: makePixelCover('#ffd6ee', '#e2d4ff', '🕺', title.slice(0, 10), date),
+            ...parsedVid,
+            localVideoUrl: ttFile ? URL.createObjectURL(ttFile) : (parsedVid.localVideoUrl || ''),
+            fileObj: ttFile || undefined
+          });
         }
         renderTikTok();
-        renderWordCloud();
-        renderWishes();
       }
       saveArchiveState();
       closePostEditor();
+      showToast('✅ 已保存！记得点右上角「☁️ 发布」同步到网站');
     });
 
     function openDeleteConfirm(category, id, mediaIdx = null) {
@@ -2801,7 +2866,23 @@ I'll keep working hard to always show new sides of myself and even cooler stages
           }
         }
 
-        // 1b. Upload any newly uploaded local media files in WVS & Bubble
+        // 1b. Upload any newly uploaded TikTok MP4 videos (<= 24MB)
+        for (const t of TIKTOK_VIDEOS) {
+          if (t.fileObj) {
+            if (t.fileObj.size > 24 * 1024 * 1024) {
+              throw new Error(`视频「${t.fileObj.name}」超过 24MB，请改用外部直链或先放到 Cloudflare R2 后贴入链接`);
+            }
+            const safeVid = (t.fileObj.name || 'dance.mp4').replace(/[^a-zA-Z0-9._-]/g, '_');
+            const vidPath = `videos/uploads/${Date.now()}_${safeVid}`;
+            const b64Vid = await fileToBase64(t.fileObj);
+            await ghPutFile(owner, repo, token, vidPath, b64Vid, `Upload ${safeVid}`);
+            t.localVideoUrl = vidPath;
+            t.originalUrl = vidPath;
+            delete t.fileObj;
+          }
+        }
+
+        // 1c. Upload any newly uploaded local media files in WVS & Bubble
         for (const list of [WVS_POSTS, BUBBLE_ITEMS]) {
           for (const item of list) {
             if (!Array.isArray(item.media)) continue;
@@ -2821,7 +2902,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         // 2. Save data.json to GitHub
         const cleanMedia = list => list.map(item => ({
           ...item,
-          media: (item.media || []).filter(m => !String(m.url || '').startsWith('blob:')).map(({ fileObj, ...rest }) => rest)
+          media: (item.media || []).filter(m => !String(m.url || '').startsWith('blob:')).map(({ fileObj, fallback, ...rest }) => rest)
         }));
         const cleanTikTok = TIKTOK_VIDEOS.map(t => ({
           ...t,
@@ -3065,6 +3146,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       document.getElementById('adminSecretInput').value = '';
     });
 
+    playCurrentTrack();
     loadRemoteArchiveData();
   </script>
 </body>
