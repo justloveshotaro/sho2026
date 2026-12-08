@@ -585,6 +585,10 @@
         点击任意关键词查看印象说明并点亮 ♥
         <span class="en-sub block">Tap any keyword to read details & send a heart</span>
       </p>
+      <div class="mt-3 flex items-center justify-center gap-2">
+        <button id="openAddKeywordBtn" type="button" class="admin-only pixel-btn bg-[#fff2a6] text-[#63244b] px-3 py-1 text-xs">＋ 新增关键词 <span class="en-sub">New</span></button>
+        <button type="button" data-toggle-manage="keywords" class="admin-only manage-toggle-btn pixel-btn bg-white text-[#9c326d] px-3 py-1 text-xs">✏️ 编辑/删除 <span class="en-sub">Manage</span></button>
+      </div>
     </div>
 
     <div class="pixel-box bg-gradient-to-b from-[#ffffff] to-[#fff2f9] p-6 sm:p-9">
@@ -613,9 +617,12 @@
           <span class="en-sub block text-[#8c4a73]">Fan Messages & Wishes for SHOTARO</span>
         </h2>
       </div>
-      <button id="openWishFormBtn" type="button" class="pixel-btn bg-gradient-to-r from-[#87d9ff] to-[#a79bff] text-white px-4 py-2 text-xs sm:text-sm">
-        ✍️ 写下我的祝福 <span class="en-sub">Write a Wish</span>
-      </button>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="openWishFormBtn" type="button" class="pixel-btn bg-gradient-to-r from-[#87d9ff] to-[#a79bff] text-white px-4 py-2 text-xs sm:text-sm">
+          ✍️ 写下我的祝福 <span class="en-sub">Write a Wish</span>
+        </button>
+        <button type="button" data-toggle-manage="wishes" class="admin-only manage-toggle-btn pixel-btn bg-white text-[#9c326d] px-3 py-2 text-xs">✏️ 编辑/删除 <span class="en-sub">Manage</span></button>
+      </div>
     </div>
 
     <div id="wishesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -783,8 +790,8 @@
           <input id="ttTitleInput" type="text" required placeholder="例如：冬日舞蹈 Challenge" class="w-full px-3 py-1.5 text-sm bg-white border-2 border-[#b34280] rounded-lg" />
         </div>
         <div>
-          <label class="block text-xs text-[#63244b] mb-1">粘贴抖音链接或视频ID <span class="en-sub">Douyin URL / Video ID</span></label>
-          <input id="ttUrlInput" type="text" placeholder="https://www.douyin.com/video/7400000000000000000" class="w-full px-3 py-1.5 text-xs bg-white border-2 border-[#b34280] rounded-lg" />
+          <label class="block text-xs text-[#63244b] mb-1">粘贴 B站链接(推荐稳播) / 抖音长链接 / TikTok链接 <span class="en-sub block">Bilibili BV / Douyin Long URL / TikTok URL</span></label>
+          <input id="ttUrlInput" type="text" placeholder="https://www.bilibili.com/video/BV1... 或 https://www.douyin.com/video/74..." class="w-full px-3 py-1.5 text-xs bg-white border-2 border-[#b34280] rounded-lg" />
         </div>
         <div>
           <label class="block text-xs text-[#63244b] mb-1">或直接上传本地 MP4 视频（点一下即可直接内嵌播放） <span class="en-sub block">Or upload local MP4</span></label>
@@ -973,6 +980,91 @@
         <div class="flex justify-end gap-2 pt-1">
           <button id="cancelTrackEditorBtn" type="button" class="pixel-btn bg-white px-3.5 py-1.5 text-xs text-[#9c326d]">取消</button>
           <button type="submit" class="pixel-btn bg-gradient-to-r from-[#ff77be] to-[#ff9ee2] text-white px-4 py-1.5 text-xs">保存歌曲</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+    <!-- ==================== 弹窗 10：关键词词云编辑与新增弹窗 ==================== -->
+  <div id="keywordEditorModal" class="hidden fixed inset-0 z-50 bg-[#4a1a38]/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="pixel-box bg-[#fffcff] w-full max-w-md overflow-hidden animate-pop">
+      <div class="bg-gradient-to-r from-[#b9f6df] to-[#fff2a6] border-b-[3px] border-[#b34280] px-4 py-3 flex items-center justify-between">
+        <span id="kwEditorTitle" class="text-sm text-[#63244b]">☁️ 编辑关键词 <span class="en-sub">Edit Keyword</span></span>
+        <button id="closeKwEditorBtn" type="button" class="pixel-btn bg-white px-2 py-0.5 text-xs text-[#9c326d]">✕</button>
+      </div>
+      <form id="kwEditorForm" class="p-4 space-y-3 text-xs sm:text-sm">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs text-[#63244b] mb-1">关键词 (中文)</label>
+            <input id="kwWordInput" type="text" required placeholder="例如：舞台发光体" class="w-full px-2.5 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs text-[#63244b] mb-1">English</label>
+            <input id="kwEnInput" type="text" placeholder="Stage Luminary" class="w-full px-2.5 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs text-[#63244b] mb-1">初始点赞数</label>
+            <input id="kwVotesInput" type="number" min="0" value="100" class="w-full px-2.5 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs text-[#63244b] mb-1">标签颜色</label>
+            <select id="kwColorInput" class="w-full px-2.5 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs">
+              <option value="bg-[#fff2a6]">鹅黄 Yellow</option>
+              <option value="bg-[#ffc8eb]">樱花粉 Pink</option>
+              <option value="bg-[#bfe9ff]">天蓝 Blue</option>
+              <option value="bg-[#e2cfff]">香芋紫 Lilac</option>
+              <option value="bg-[#c2fae5]">薄荷绿 Mint</option>
+              <option value="bg-[#ffe1d6]">蜜桃 Peach</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-[#63244b] mb-1">中文印象说明</label>
+          <textarea id="kwDescInput" rows="2" placeholder="粉丝对这个词的说明..." class="w-full px-2.5 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs text-[#63244b] mb-1">英文说明 (可选)</label>
+          <textarea id="kwDescEnInput" rows="2" placeholder="English description..." class="w-full px-2.5 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button id="cancelKwEditorBtn" type="button" class="pixel-btn bg-white px-3.5 py-1.5 text-xs text-[#9c326d]">取消</button>
+          <button type="submit" class="pixel-btn bg-gradient-to-r from-[#ff77be] to-[#ff9ee2] text-white px-4 py-1.5 text-xs">保存词条</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗 11：博主编辑粉丝留言弹窗 ==================== -->
+  <div id="wishEditorModal" class="hidden fixed inset-0 z-50 bg-[#4a1a38]/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="pixel-box bg-[#fffcff] w-full max-w-md overflow-hidden animate-pop">
+      <div class="bg-gradient-to-r from-[#ffeb99] to-[#ffc8eb] border-b-[3px] border-[#b34280] px-4 py-3 flex items-center justify-between">
+        <span class="text-sm text-[#63244b]">✏️ 编辑粉丝留言 <span class="en-sub">Edit Wish</span></span>
+        <button id="closeWishEditorBtn" type="button" class="pixel-btn bg-white px-2 py-0.5 text-xs text-[#9c326d]">✕</button>
+      </div>
+      <form id="wishEditorForm" class="p-4 space-y-3 text-xs sm:text-sm">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs text-[#63244b] mb-1">昵称 Author</label>
+            <input id="weAuthorInput" type="text" required class="w-full px-2.5 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs text-[#63244b] mb-1">日期 Date</label>
+            <input id="weDateInput" type="text" required class="w-full px-2.5 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-[#63244b] mb-1">中文祝福</label>
+          <textarea id="weTextInput" rows="3" required class="w-full px-2.5 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs text-[#63244b] mb-1">英文翻译 (可选)</label>
+          <textarea id="weTextEnInput" rows="2" class="w-full px-2.5 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button id="cancelWishEditorBtn" type="button" class="pixel-btn bg-white px-3.5 py-1.5 text-xs text-[#9c326d]">取消</button>
+          <button type="submit" class="pixel-btn bg-gradient-to-r from-[#ff77be] to-[#ff9ee2] text-white px-4 py-1.5 text-xs">保存留言</button>
         </div>
       </form>
     </div>
@@ -1346,7 +1438,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
     let chibiQuoteIdx = 0;
     let activeDetailContext = null; // { category, id }
     let playingTikTokId = null;
-    let manageModes = { wvs: false, bubble: false, tiktok: false };
+    let manageModes = { wvs: false, bubble: false, tiktok: false, keywords: false, wishes: false };
     let editorContext = null; // { category, id } (id is null when creating)
     let pendingDelete = null; // { category, id, mediaIdx }
 
@@ -1369,7 +1461,9 @@ I'll keep working hard to always show new sides of myself and even cooler stages
           wvs: cleanMedia(WVS_POSTS),
           bubble: cleanMedia(BUBBLE_ITEMS),
           tiktok: cleanTikTok,
-          tracks: cleanTracks
+          tracks: cleanTracks,
+          keywords: WORD_CLOUD_DATA,
+          wishes: FAN_WISHES
         }));
       } catch (e) {}
     }
@@ -1383,6 +1477,8 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         if (Array.isArray(parsed.bubble)) { BUBBLE_ITEMS.length = 0; BUBBLE_ITEMS.push(...parsed.bubble); }
         if (Array.isArray(parsed.tiktok)) { TIKTOK_VIDEOS.length = 0; TIKTOK_VIDEOS.push(...parsed.tiktok); }
         if (Array.isArray(parsed.tracks) && parsed.tracks.length) { tracks.length = 0; tracks.push(...parsed.tracks); }
+        if (Array.isArray(parsed.keywords)) { WORD_CLOUD_DATA.length = 0; WORD_CLOUD_DATA.push(...parsed.keywords); }
+        if (Array.isArray(parsed.wishes)) { FAN_WISHES.length = 0; FAN_WISHES.push(...parsed.wishes); }
       } catch (e) {}
     }
     loadArchiveState();
@@ -1597,7 +1693,25 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       renderBubbleMarquee();
     }
 
-    // ==================== 4. TikTok 按时间正序 + 点击直接内嵌自动播放 ====================
+    // ==================== 4. TikTok / B站 / 抖音内嵌播放解析 ====================
+    function parseEmbedVideo(rawUrl) {
+      const u = String(rawUrl || '').trim();
+      if (!u) return {};
+      const bvMatch = u.match(/(BV[0-9A-Za-z]{8,14})/);
+      if (bvMatch) {
+        return { biliBv: bvMatch[1], originalUrl: u };
+      }
+      const ttMatch = u.match(/tiktok\.com\/.*?\/video\/(\d{10,22})/i);
+      if (ttMatch) {
+        return { tiktokId: ttMatch[1], originalUrl: u };
+      }
+      const dyMatch = u.match(/(\d{15,22})/);
+      if (dyMatch) {
+        return { douyinVid: dyMatch[1], originalUrl: u };
+      }
+      return { originalUrl: u };
+    }
+
     function renderTikTok() {
       const sorted = [...TIKTOK_VIDEOS].sort((a, b) => a.date.localeCompare(b.date));
       const container = document.getElementById('douyinGrid');
@@ -1612,22 +1726,41 @@ I'll keep working hard to always show new sides of myself and even cooler stages
                 <video src="${item.localVideoUrl}" autoplay controls playsinline class="w-full h-full object-contain"></video>
               </div>
             `;
+          } else if (item.biliBv) {
+            playerHtml = `
+              <div class="relative aspect-[16/10] w-full bg-black border-b-[3px] border-[#b34280]">
+                <iframe src="https://player.bilibili.com/player.html?bvid=${item.biliBv}&autoplay=1&high_quality=1&danmaku=0" scrolling="no" frameborder="0" allowfullscreen allow="autoplay; encrypted-media" class="w-full h-full"></iframe>
+              </div>
+            `;
+          } else if (item.tiktokId) {
+            playerHtml = `
+              <div class="relative aspect-[9/14] max-h-[360px] w-full bg-black border-b-[3px] border-[#b34280]">
+                <iframe src="https://www.tiktok.com/embed/v2/${item.tiktokId}" frameborder="0" allowfullscreen allow="autoplay; encrypted-media" class="w-full h-full"></iframe>
+              </div>
+            `;
           } else if (item.douyinVid) {
             playerHtml = `
-              <div class="relative aspect-[9/14] max-h-[340px] w-full bg-black border-b-[3px] border-[#b34280]">
-                <iframe src="https://open.douyin.com/player/video?vid=${item.douyinVid}&autoplay=1" frameborder="0" allowfullscreen allow="autoplay; encrypted-media" class="w-full h-full"></iframe>
+              <div class="border-b-[3px] border-[#b34280] bg-black">
+                <div class="relative aspect-[9/14] max-h-[340px] w-full">
+                  <iframe src="https://open.douyin.com/player/video?vid=${item.douyinVid}&autoplay=1#portrait" referrerpolicy="no-referrer" scrolling="no" frameborder="0" allowfullscreen allow="autoplay; encrypted-media" class="w-full h-full"></iframe>
+                </div>
+                ${item.originalUrl ? `<a href="${item.originalUrl}" target="_blank" rel="noopener noreferrer" class="block text-center bg-[#fff2fb] text-[11px] text-[#9c326d] py-1.5 border-t border-[#b34280] hover:bg-[#ffe3f4]">如抖音限制外嵌无法加载，点此直接打开原视频 ↗</a>` : ''}
+              </div>
+            `;
+          } else if (item.originalUrl) {
+            playerHtml = `
+              <div class="relative aspect-[4/3] w-full bg-gradient-to-br from-[#ffe3f4] to-[#e8d6ff] border-b-[3px] border-[#b34280] p-4 flex flex-col items-center justify-center text-center gap-2">
+                <div class="text-2xl">🔗</div>
+                <p class="text-xs text-[#63244b]">抖音短链/微博视频暂不支持站外内嵌播放（可用 B站 BV号稳播），点下方可直接打开原视频：</p>
+                <a href="${item.originalUrl}" target="_blank" rel="noopener noreferrer" class="pixel-btn bg-[#ff77be] text-white px-3.5 py-1.5 text-xs">前往观看原视频 ↗</a>
               </div>
             `;
           } else {
             playerHtml = `
               <div class="relative aspect-[4/3] w-full bg-gradient-to-br from-[#ffe3f4] to-[#e8d6ff] border-b-[3px] border-[#b34280] p-4 flex flex-col items-center justify-center text-center gap-2">
                 <div class="text-2xl animate-bounce">🕺✨</div>
-                <p class="text-xs text-[#63244b]">已进入内嵌播放模式！点右上角「添加抖音链接 / 上传视频」或下方直接导入此条视频即可播放</p>
-                <p class="en-sub text-[#8c4a73]">Inline player ready—paste a Douyin URL or upload an MP4 to play right here.</p>
-                <label class="pixel-btn bg-white text-[#9c326d] px-3 py-1 text-xs mt-1">
-                  ＋ 导入此条视频 <span class="en-sub">Load MP4</span>
-                  <input type="file" accept="video/*" data-tiktok-upload="${item.id}" class="hidden" />
-                </label>
+                <p class="text-xs text-[#63244b]">请点击「✏️ 编辑」填入 B站 BV号 / 抖音长链接，即可内嵌播放</p>
+                <p class="en-sub text-[#8c4a73]">Edit to add a Bilibili BV link or Douyin long URL.</p>
               </div>
             `;
           }
@@ -1671,21 +1804,35 @@ I'll keep working hard to always show new sides of myself and even cooler stages
     // ==================== 5. 词云 & 祝福墙 ====================
     function renderWordCloud() {
       const container = document.getElementById('wordCloudContainer');
+      if (!WORD_CLOUD_DATA.length) {
+        container.innerHTML = '<p class="text-xs text-[#8c4a73]">暂无关键词</p>';
+        document.getElementById('selectedWordTitle').textContent = '-';
+        document.getElementById('selectedWordDesc').textContent = '';
+        document.getElementById('selectedWordVotes').textContent = '0';
+        return;
+      }
       container.innerHTML = WORD_CLOUD_DATA.map(w => {
         const isSelected = w.id === selectedWordId;
         const ring = isSelected ? 'ring-4 ring-[#ff8ed4] scale-105' : '';
         return `
-          <button type="button" data-word-id="${w.id}" class="cloud-word ${w.color} ${w.size} ${ring} text-[#63244b]">
-            <span>${w.word}</span>
-            <span class="en-sub">${w.en}</span>
-            <span class="text-[11px] opacity-75">♥${w.votes}</span>
-          </button>
+          <div class="inline-flex items-center gap-1">
+            <button type="button" data-word-id="${w.id}" class="cloud-word ${w.color} ${w.size} ${ring} text-[#63244b]">
+              <span>${w.word}</span>
+              <span class="en-sub">${w.en || ''}</span>
+              <span class="text-[11px] opacity-75">♥${w.votes}</span>
+            </button>
+            ${manageModes.keywords ? `
+              <button type="button" data-edit-item="keywords" data-id="${w.id}" class="pixel-btn bg-[#fff2a6] text-[#63244b] px-1.5 py-0.5 text-[10px]" title="编辑词条">✏️</button>
+              <button type="button" data-delete-item="keywords" data-id="${w.id}" class="pixel-btn bg-[#ffe3f4] text-[#c92a6a] px-1.5 py-0.5 text-[10px]" title="删除词条">🗑️</button>
+            ` : ''}
+          </div>
         `;
       }).join('');
 
       const active = WORD_CLOUD_DATA.find(w => w.id === selectedWordId) || WORD_CLOUD_DATA[0];
-      document.getElementById('selectedWordTitle').innerHTML = `${active.word} <span class="en-sub text-[#8c4a73]">${active.en}</span>`;
-      document.getElementById('selectedWordDesc').innerHTML = `${active.desc}<span class="en-sub block mt-0.5">${active.descEn}</span>`;
+      selectedWordId = active.id;
+      document.getElementById('selectedWordTitle').innerHTML = `${active.word} <span class="en-sub text-[#8c4a73]">${active.en || ''}</span>`;
+      document.getElementById('selectedWordDesc').innerHTML = `${active.desc || ''}<span class="en-sub block mt-0.5">${active.descEn || ''}</span>`;
       document.getElementById('selectedWordVotes').textContent = active.votes;
     }
 
@@ -1702,6 +1849,12 @@ I'll keep working hard to always show new sides of myself and even cooler stages
             <span>From · ${w.author}</span>
             <span>${w.date}</span>
           </div>
+          ${manageModes.wishes ? `
+            <div class="mt-2.5 pt-2 border-t-2 border-dashed border-[#f2c4df] flex items-center justify-end gap-2">
+              <button type="button" data-edit-item="wishes" data-id="${w.id}" class="pixel-btn bg-[#fff2a6] text-[#63244b] px-2.5 py-1 text-[11px]">✏️ 编辑</button>
+              <button type="button" data-delete-item="wishes" data-id="${w.id}" class="pixel-btn bg-[#ffe3f4] text-[#c92a6a] px-2.5 py-1 text-[11px]">🗑️ 删除</button>
+            </div>
+          ` : ''}
         </article>
       `).join('');
     }
@@ -2197,10 +2350,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       const file = (document.getElementById('ttFileInput').files || [])[0];
       if (!song) return;
 
-      let douyinVid = '';
-      const vidMatch = rawUrl.match(/(\d{15,22})/);
-      if (vidMatch) douyinVid = vidMatch[1];
-
+      const parsedVid = parseEmbedVideo(rawUrl);
       const newId = 'tt-' + Date.now();
       TIKTOK_VIDEOS.push({
         id: newId,
@@ -2208,10 +2358,11 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         song,
         songEn: 'TikTok Dance Clip',
         cover: makePixelCover('#ffd6ee', '#dff4ff', '🕺', song.slice(0, 12), date),
-        douyinVid,
+        ...parsedVid,
         localVideoUrl: file ? URL.createObjectURL(file) : ''
       });
       playingTikTokId = newId;
+      saveArchiveState();
       renderTikTok();
       document.getElementById('ttTitleInput').value = '';
       document.getElementById('ttUrlInput').value = '';
@@ -2358,7 +2509,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         document.getElementById('edDate').value = item ? item.date : '2026.12.08';
         document.getElementById('edTitle').value = item ? item.song : '';
         document.getElementById('edTitleEn').value = item ? (item.songEn || '') : '';
-        document.getElementById('edUrl').value = item && item.douyinVid ? `https://www.douyin.com/video/${item.douyinVid}` : '';
+        document.getElementById('edUrl').value = item ? (item.originalUrl || (item.biliBv ? `https://www.bilibili.com/video/${item.biliBv}` : (item.douyinVid ? `https://www.douyin.com/video/${item.douyinVid}` : ''))) : '';
       }
       postEditorModal.classList.remove('hidden');
     }
@@ -2417,14 +2568,17 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         renderBubble();
       } else if (category === 'tiktok') {
         const existing = id ? TIKTOK_VIDEOS.find(x => x.id === id) : null;
-        const m = url.match(/(\d{15,22})/);
-        const douyinVid = m ? m[1] : '';
+        const parsedVid = parseEmbedVideo(url);
         if (existing) {
-          existing.date = date; existing.song = title; existing.songEn = titleEn; existing.douyinVid = douyinVid;
+          existing.date = date; existing.song = title; existing.songEn = titleEn;
+          delete existing.biliBv; delete existing.tiktokId; delete existing.douyinVid; delete existing.originalUrl;
+          Object.assign(existing, parsedVid);
         } else {
-          TIKTOK_VIDEOS.push({ id: 'tt_' + Date.now(), date, song: title, songEn: titleEn || 'TikTok Dance', cover: makePixelCover('#ffd6ee', '#e2d4ff', '🕺', title.slice(0, 10), date), douyinVid, localVideoUrl: '' });
+          TIKTOK_VIDEOS.push({ id: 'tt_' + Date.now(), date, song: title, songEn: titleEn || 'TikTok Dance', cover: makePixelCover('#ffd6ee', '#e2d4ff', '🕺', title.slice(0, 10), date), ...parsedVid, localVideoUrl: '' });
         }
         renderTikTok();
+        renderWordCloud();
+        renderWishes();
       }
       saveArchiveState();
       closePostEditor();
@@ -2467,6 +2621,12 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         const i = TIKTOK_VIDEOS.findIndex(x => x.id === id);
         if (i !== -1) TIKTOK_VIDEOS.splice(i, 1);
         if (playingTikTokId === id) playingTikTokId = null;
+      } else if (category === 'keywords') {
+        const i = WORD_CLOUD_DATA.findIndex(x => x.id === id);
+        if (i !== -1) WORD_CLOUD_DATA.splice(i, 1);
+      } else if (category === 'wishes') {
+        const i = FAN_WISHES.findIndex(x => x.id === id);
+        if (i !== -1) FAN_WISHES.splice(i, 1);
       } else if (category === 'track') {
         const idx = Number(id);
         if (!Number.isNaN(idx) && tracks[idx]) {
@@ -2479,6 +2639,8 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       if (category === 'wvs') renderWvs();
       if (category === 'bubble') renderBubble();
       if (category === 'tiktok') renderTikTok();
+      if (category === 'keywords') renderWordCloud();
+      if (category === 'wishes') renderWishes();
       if (category === 'track') renderPlaylist();
       saveArchiveState();
       closeDeleteConfirm();
@@ -2498,6 +2660,8 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         if (cat === 'wvs') renderWvs();
         if (cat === 'bubble') renderBubble();
         if (cat === 'tiktok') renderTikTok();
+        if (cat === 'keywords') renderWordCloud();
+        if (cat === 'wishes') renderWishes();
         return;
       }
 
@@ -2510,7 +2674,11 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       const editBtn = e.target.closest('[data-edit-item]');
       if (editBtn) {
         e.stopPropagation();
-        openPostEditor(editBtn.getAttribute('data-edit-item'), editBtn.getAttribute('data-id'));
+        const cat = editBtn.getAttribute('data-edit-item');
+        const eid = editBtn.getAttribute('data-id');
+        if (cat === 'keywords') openKwEditor(eid);
+        else if (cat === 'wishes') openWishEditor(eid);
+        else openPostEditor(cat, eid);
         return;
       }
 
@@ -2667,6 +2835,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
           bubble: cleanMedia(BUBBLE_ITEMS),
           tiktok: cleanTikTok,
           wishes: FAN_WISHES,
+          keywords: WORD_CLOUD_DATA,
           tracks: cleanTracks
         };
         const jsonStr = JSON.stringify(payload, null, 2);
@@ -2696,6 +2865,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         if (Array.isArray(data.bubble)) { BUBBLE_ITEMS.length = 0; BUBBLE_ITEMS.push(...data.bubble); }
         if (Array.isArray(data.tiktok)) { TIKTOK_VIDEOS.length = 0; TIKTOK_VIDEOS.push(...data.tiktok); }
         if (Array.isArray(data.wishes)) { FAN_WISHES.length = 0; FAN_WISHES.push(...data.wishes); }
+        if (Array.isArray(data.keywords)) { WORD_CLOUD_DATA.length = 0; WORD_CLOUD_DATA.push(...data.keywords); renderWordCloud(); }
         if (Array.isArray(data.tracks) && data.tracks.length) {
           tracks.length = 0;
           tracks.push(...data.tracks);
@@ -2710,6 +2880,86 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         // Fallback silently to built-in data if data.json is not yet published
       }
     }
+
+    // ==================== 关键词词云 & 粉丝留言 博主编辑逻辑 ====================
+    const keywordEditorModal = document.getElementById('keywordEditorModal');
+    const wishEditorModal = document.getElementById('wishEditorModal');
+    let editingKwId = null;
+    let editingWishId = null;
+
+    function openKwEditor(id = null) {
+      editingKwId = id;
+      const item = id ? WORD_CLOUD_DATA.find(x => x.id === id) : null;
+      document.getElementById('kwEditorTitle').innerHTML = item
+        ? '✏️ 编辑关键词 <span class="en-sub">Edit Keyword</span>'
+        : '＋ 新增关键词 <span class="en-sub">New Keyword</span>';
+      document.getElementById('kwWordInput').value = item ? item.word : '';
+      document.getElementById('kwEnInput').value = item ? (item.en || '') : '';
+      document.getElementById('kwVotesInput').value = item ? item.votes : 100;
+      document.getElementById('kwColorInput').value = item ? (item.color || 'bg-[#ffc8eb]') : 'bg-[#ffc8eb]';
+      document.getElementById('kwDescInput').value = item ? (item.desc || '') : '';
+      document.getElementById('kwDescEnInput').value = item ? (item.descEn || '') : '';
+      keywordEditorModal.classList.remove('hidden');
+    }
+
+    function closeKwEditor() { keywordEditorModal.classList.add('hidden'); editingKwId = null; }
+    document.getElementById('openAddKeywordBtn').addEventListener('click', () => openKwEditor(null));
+    document.getElementById('closeKwEditorBtn').addEventListener('click', closeKwEditor);
+    document.getElementById('cancelKwEditorBtn').addEventListener('click', closeKwEditor);
+    keywordEditorModal.addEventListener('click', e => { if (e.target === keywordEditorModal) closeKwEditor(); });
+
+    document.getElementById('kwEditorForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const word = document.getElementById('kwWordInput').value.trim();
+      if (!word) return;
+      const en = document.getElementById('kwEnInput').value.trim();
+      const votes = Math.max(0, Number(document.getElementById('kwVotesInput').value) || 0);
+      const color = document.getElementById('kwColorInput').value;
+      const desc = document.getElementById('kwDescInput').value.trim();
+      const descEn = document.getElementById('kwDescEnInput').value.trim();
+
+      if (editingKwId) {
+        const item = WORD_CLOUD_DATA.find(x => x.id === editingKwId);
+        if (item) { item.word = word; item.en = en; item.votes = votes; item.color = color; item.desc = desc; item.descEn = descEn; }
+      } else {
+        const newId = 'w_' + Date.now();
+        WORD_CLOUD_DATA.push({ id: newId, word, en, size: 'text-base sm:text-lg px-3.5 py-1.5', color, votes, desc, descEn });
+        selectedWordId = newId;
+      }
+      saveArchiveState();
+      renderWordCloud();
+      closeKwEditor();
+    });
+
+    function openWishEditor(id) {
+      editingWishId = id;
+      const item = FAN_WISHES.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById('weAuthorInput').value = item.author || '';
+      document.getElementById('weDateInput').value = item.date || '2026.12.08';
+      document.getElementById('weTextInput').value = item.text || '';
+      document.getElementById('weTextEnInput').value = item.textEn || '';
+      wishEditorModal.classList.remove('hidden');
+    }
+
+    function closeWishEditor() { wishEditorModal.classList.add('hidden'); editingWishId = null; }
+    document.getElementById('closeWishEditorBtn').addEventListener('click', closeWishEditor);
+    document.getElementById('cancelWishEditorBtn').addEventListener('click', closeWishEditor);
+    wishEditorModal.addEventListener('click', e => { if (e.target === wishEditorModal) closeWishEditor(); });
+
+    document.getElementById('wishEditorForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!editingWishId) return;
+      const item = FAN_WISHES.find(x => x.id === editingWishId);
+      if (!item) return;
+      item.author = document.getElementById('weAuthorInput').value.trim();
+      item.date = document.getElementById('weDateInput').value.trim();
+      item.text = document.getElementById('weTextInput').value.trim();
+      item.textEn = document.getElementById('weTextEnInput').value.trim();
+      saveArchiveState();
+      renderWishes();
+      closeWishEditor();
+    });
 
     // 初始化渲染
     renderStorySlide();
@@ -2733,7 +2983,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         else localStorage.removeItem(ADMIN_KEY);
       } catch (e) {}
       if (!unlocked) {
-        manageModes = { wvs: false, bubble: false, tiktok: false };
+        manageModes = { wvs: false, bubble: false, tiktok: false, keywords: false, wishes: false };
         document.querySelectorAll('[data-toggle-manage]').forEach(btn => {
           btn.classList.remove('bg-[#c94a8b]', 'text-white');
           btn.classList.add('bg-white', 'text-[#9c326d]');
@@ -2742,6 +2992,8 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         renderWvs();
         renderBubble();
         renderTikTok();
+        renderWordCloud();
+        renderWishes();
       }
     }
 
