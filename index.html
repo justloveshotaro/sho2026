@@ -482,12 +482,16 @@
 
   <!-- ==================== 3. WVS 板块（仅保留大标题 WVS + 横向流动图墙 + 封面卡片） ==================== -->
   <section id="wvs" class="max-w-5xl mx-auto px-4 py-8 scroll-mt-16">
-    <div class="flex items-center justify-between gap-3 mb-4">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
       <h2 class="text-2xl sm:text-3xl text-[#63244b] font-arcade">WVS</h2>
-      <label class="pixel-btn bg-[#dff4ff] text-[#63244b] px-3 py-1.5 text-xs inline-flex items-center gap-1.5">
-        <span>＋ 上传WVS流动图 <span class="en-sub">Upload Photos</span></span>
-        <input id="wvsMarqueeUpload" type="file" accept="image/*" multiple class="hidden" />
-      </label>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" data-open-editor="wvs" class="pixel-btn bg-[#fff2a6] text-[#63244b] px-3 py-1.5 text-xs">＋ 新增帖子 <span class="en-sub">New</span></button>
+        <button type="button" data-toggle-manage="wvs" class="manage-toggle-btn pixel-btn bg-white text-[#9c326d] px-3 py-1.5 text-xs">✏️ 编辑/删除 <span class="en-sub">Manage</span></button>
+        <label class="pixel-btn bg-[#dff4ff] text-[#63244b] px-3 py-1.5 text-xs inline-flex items-center gap-1.5">
+          <span>＋ 流动图 <span class="en-sub">Photos</span></span>
+          <input id="wvsMarqueeUpload" type="file" accept="image/*" multiple class="hidden" />
+        </label>
+      </div>
     </div>
 
     <!-- 横向流动图片展示区 -->
@@ -514,8 +518,10 @@
           <button type="button" data-filter="video" class="bubble-tab pixel-btn bg-white text-[#63244b] px-3 py-1.5 text-sm" title="Video" aria-label="视频">🎬</button>
           <button type="button" data-filter="audio" class="bubble-tab pixel-btn bg-white text-[#63244b] px-3 py-1.5 text-sm" title="Audio" aria-label="语音">🎧</button>
         </div>
+        <button type="button" data-open-editor="bubble" class="pixel-btn bg-[#fff2a6] text-[#63244b] px-3 py-1.5 text-xs">＋ 新增 <span class="en-sub">New</span></button>
+        <button type="button" data-toggle-manage="bubble" class="manage-toggle-btn pixel-btn bg-white text-[#9c326d] px-3 py-1.5 text-xs">✏️ 编辑/删除 <span class="en-sub">Manage</span></button>
         <label class="pixel-btn bg-[#ffe3f4] text-[#63244b] px-3 py-1.5 text-xs inline-flex items-center gap-1.5">
-          <span>＋ 上传Bubble流动图 <span class="en-sub">Upload</span></span>
+          <span>＋ 流动图 <span class="en-sub">Upload</span></span>
           <input id="bubbleMarqueeUpload" type="file" accept="image/*" multiple class="hidden" />
         </label>
       </div>
@@ -536,9 +542,12 @@
   <section id="douyin" class="max-w-5xl mx-auto px-4 py-8 scroll-mt-16">
     <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
       <h2 class="text-2xl sm:text-3xl text-[#63244b] font-arcade">TikTok</h2>
-      <button id="openAddTikTokBtn" type="button" class="pixel-btn bg-[#e8d6ff] text-[#63244b] px-3.5 py-1.5 text-xs">
-        ＋ 添加抖音链接 / 上传视频 <span class="en-sub">Add Video</span>
-      </button>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="openAddTikTokBtn" type="button" class="pixel-btn bg-[#e8d6ff] text-[#63244b] px-3.5 py-1.5 text-xs">
+          ＋ 添加抖音链接 / 上传视频 <span class="en-sub">Add Video</span>
+        </button>
+        <button type="button" data-toggle-manage="tiktok" class="manage-toggle-btn pixel-btn bg-white text-[#9c326d] px-3 py-1.5 text-xs">✏️ 编辑/删除 <span class="en-sub">Manage</span></button>
+      </div>
     </div>
 
     <div id="douyinGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -782,6 +791,73 @@
           <button type="submit" class="pixel-btn bg-gradient-to-r from-[#ff77be] to-[#ff9ee2] text-white px-4 py-2 text-xs">贴到祝福墙 <span class="en-sub">Post</span> ✦</button>
         </div>
       </form>
+    </div>
+  </div>
+
+    <!-- ==================== 弹窗 5：WVS / Bubble / TikTok 编辑与新增弹窗 ==================== -->
+  <div id="postEditorModal" class="hidden fixed inset-0 z-50 bg-[#4a1a38]/55 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="pixel-box bg-[#fffcff] w-full max-w-lg max-h-[88vh] flex flex-col overflow-hidden animate-pop">
+      <div class="bg-gradient-to-r from-[#fff2a6] to-[#ffc8eb] border-b-[3px] border-[#b34280] px-5 py-3 flex items-center justify-between">
+        <span id="editorModalTitle" class="text-sm text-[#63244b]">✏️ 编辑内容 Edit Item</span>
+        <button id="closePostEditorBtn" type="button" class="pixel-btn bg-white px-2.5 py-0.5 text-xs text-[#9c326d]">✕</button>
+      </div>
+      <form id="postEditorForm" class="p-5 overflow-y-auto space-y-3 text-xs sm:text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-[#63244b] mb-1">日期 <span class="en-sub">Date</span></label>
+            <input id="edDate" type="text" required placeholder="2026.12.08" class="w-full px-3 py-1.5 bg-white border-2 border-[#b34280] rounded-lg" />
+          </div>
+          <div id="edTypeWrap" class="hidden">
+            <label class="block text-xs text-[#63244b] mb-1">类型 <span class="en-sub">Type</span></label>
+            <select id="edType" class="w-full px-3 py-1.5 bg-white border-2 border-[#b34280] rounded-lg">
+              <option value="photo">📷 照片 Photo</option>
+              <option value="video">🎬 视频 Video</option>
+              <option value="audio">🎧 语音 Audio</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-[#63244b] mb-1">中文标题 <span class="en-sub">Title (ZH)</span></label>
+          <input id="edTitle" type="text" required placeholder="输入标题..." class="w-full px-3 py-1.5 bg-white border-2 border-[#b34280] rounded-lg" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#63244b] mb-1">英文副标题 <span class="en-sub">Title (EN)</span></label>
+          <input id="edTitleEn" type="text" placeholder="English subtitle (optional)" class="w-full px-3 py-1.5 bg-white border-2 border-[#b34280] rounded-lg" />
+        </div>
+        <div id="edBodyWrap">
+          <label class="block text-xs text-[#63244b] mb-1">完整正文 / 翻译 <span class="en-sub">Full Text</span></label>
+          <textarea id="edBody" rows="4" placeholder="粘贴原文或翻译..." class="w-full px-3 py-1.5 bg-white border-2 border-[#b34280] rounded-lg"></textarea>
+        </div>
+        <div id="edUrlWrap">
+          <label class="block text-xs text-[#63244b] mb-1">原文 / 视频链接 <span class="en-sub">Original URL</span></label>
+          <input id="edUrl" type="text" placeholder="https://..." class="w-full px-3 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs" />
+        </div>
+        <div id="edMediaPathsWrap">
+          <label class="block text-xs text-[#63244b] mb-1">图片/媒体路径（每行一个，如 images/wvs_261115/01.jpg） <span class="en-sub block">Media Paths (1 per line)</span></label>
+          <textarea id="edMediaPaths" rows="3" placeholder="images/wvs_261115/01.jpg&#10;images/wvs_261115/02.jpg" class="w-full px-3 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs"></textarea>
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button id="cancelPostEditorBtn" type="button" class="pixel-btn bg-white px-4 py-1.5 text-xs text-[#9c326d]">取消 <span class="en-sub">Cancel</span></button>
+          <button type="submit" class="pixel-btn bg-gradient-to-r from-[#ff77be] to-[#ff9ee2] text-white px-4 py-1.5 text-xs">保存修改 <span class="en-sub">Save</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗 6：确认删除弹窗 ==================== -->
+  <div id="deleteConfirmModal" class="hidden fixed inset-0 z-50 bg-[#4a1a38]/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="pixel-box bg-[#fffcff] w-full max-w-sm overflow-hidden animate-pop">
+      <div class="bg-[#ffe3f4] border-b-[3px] border-[#b34280] px-4 py-3 flex items-center justify-between">
+        <span class="text-sm text-[#63244b]">🗑️ 确认删除 <span class="en-sub">Confirm Delete</span></span>
+        <button id="closeDeleteConfirmBtn" type="button" class="pixel-btn bg-white px-2 py-0.5 text-xs text-[#9c326d]">✕</button>
+      </div>
+      <div class="p-4 space-y-3">
+        <p id="deleteConfirmText" class="text-sm text-[#5e2748]">确定要删除这条内容吗？<span class="en-sub block mt-1">Are you sure you want to delete this item?</span></p>
+        <div class="flex justify-end gap-2">
+          <button id="cancelDeleteBtn" type="button" class="pixel-btn bg-white px-3.5 py-1.5 text-xs text-[#9c326d]">取消 <span class="en-sub">Cancel</span></button>
+          <button id="confirmDeleteBtn" type="button" class="pixel-btn bg-[#e11d74] text-white px-3.5 py-1.5 text-xs">确认删除 <span class="en-sub">Delete</span></button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1153,6 +1229,40 @@ global top10,베스트 퍼포먼스 상까지! 밤새 울 라이즈 생각해준
     let chibiQuoteIdx = 0;
     let activeDetailContext = null; // { category, id }
     let playingTikTokId = null;
+    let manageModes = { wvs: false, bubble: false, tiktok: false };
+    let editorContext = null; // { category, id } (id is null when creating)
+    let pendingDelete = null; // { category, id, mediaIdx }
+
+    const STORAGE_KEY = 'sho2026_archive_v1';
+    function saveArchiveState() {
+      try {
+        const cleanMedia = list => list.map(item => ({
+          ...item,
+          media: (item.media || []).filter(m => !String(m.url || '').startsWith('blob:'))
+        }));
+        const cleanTikTok = TIKTOK_VIDEOS.map(t => ({
+          ...t,
+          localVideoUrl: String(t.localVideoUrl || '').startsWith('blob:') ? '' : (t.localVideoUrl || '')
+        }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          wvs: cleanMedia(WVS_POSTS),
+          bubble: cleanMedia(BUBBLE_ITEMS),
+          tiktok: cleanTikTok
+        }));
+      } catch (e) {}
+    }
+
+    function loadArchiveState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.wvs)) { WVS_POSTS.length = 0; WVS_POSTS.push(...parsed.wvs); }
+        if (Array.isArray(parsed.bubble)) { BUBBLE_ITEMS.length = 0; BUBBLE_ITEMS.push(...parsed.bubble); }
+        if (Array.isArray(parsed.tiktok)) { TIKTOK_VIDEOS.length = 0; TIKTOK_VIDEOS.push(...parsed.tiktok); }
+      } catch (e) {}
+    }
+    loadArchiveState();
 
     let currentSlideIdx = 0;
     let isStoryPlaying = true;
@@ -1300,7 +1410,13 @@ global top10,베스트 퍼포먼스 상까지! 밤새 울 라이즈 생각해준
             </div>
             <div class="p-3.5">
               <h3 class="text-sm sm:text-base text-[#63244b] line-clamp-1">${post.title}</h3>
-              <p class="en-sub text-[#8c4a73] line-clamp-1 mt-0.5">${post.titleEn}</p>
+              <p class="en-sub text-[#8c4a73] line-clamp-1 mt-0.5">${post.titleEn || ''}</p>
+              ${manageModes.wvs ? `
+                <div class="mt-2.5 pt-2 border-t-2 border-dashed border-[#f2c4df] flex items-center justify-end gap-2">
+                  <button type="button" data-edit-item="wvs" data-id="${post.id}" class="pixel-btn bg-[#fff2a6] text-[#63244b] px-2.5 py-1 text-[11px]">✏️ 编辑</button>
+                  <button type="button" data-delete-item="wvs" data-id="${post.id}" class="pixel-btn bg-[#ffe3f4] text-[#c92a6a] px-2.5 py-1 text-[11px]">🗑️ 删除</button>
+                </div>
+              ` : ''}
             </div>
           </article>
         `;
@@ -1344,7 +1460,13 @@ global top10,베스트 퍼포먼스 상까지! 밤새 울 라이즈 생각해준
             </div>
             <div class="p-3.5">
               <h3 class="text-sm sm:text-base text-[#63244b] line-clamp-1">${item.title}</h3>
-              <p class="en-sub text-[#8c4a73] line-clamp-1 mt-0.5">${item.titleEn}</p>
+              <p class="en-sub text-[#8c4a73] line-clamp-1 mt-0.5">${item.titleEn || ''}</p>
+              ${manageModes.bubble ? `
+                <div class="mt-2.5 pt-2 border-t-2 border-dashed border-[#e8b8d9] flex items-center justify-end gap-2">
+                  <button type="button" data-edit-item="bubble" data-id="${item.id}" class="pixel-btn bg-[#fff2a6] text-[#63244b] px-2.5 py-1 text-[11px]">✏️ 编辑</button>
+                  <button type="button" data-delete-item="bubble" data-id="${item.id}" class="pixel-btn bg-[#ffe3f4] text-[#c92a6a] px-2.5 py-1 text-[11px]">🗑️ 删除</button>
+                </div>
+              ` : ''}
             </div>
           </article>
         `;
@@ -1401,14 +1523,22 @@ global top10,베스트 퍼포먼스 상까지! 밤새 울 라이즈 생각해준
         return `
           <article class="pixel-card overflow-hidden flex flex-col justify-between bg-[#faf5ff]">
             ${playerHtml}
-            <div class="p-3.5 flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <h3 class="text-sm sm:text-base text-[#63244b] truncate">${item.song}</h3>
-                <p class="en-sub text-[#8c4a73] truncate">${item.songEn}</p>
+            <div class="p-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <h3 class="text-sm sm:text-base text-[#63244b] truncate">${item.song}</h3>
+                  <p class="en-sub text-[#8c4a73] truncate">${item.songEn || ''}</p>
+                </div>
+                <button type="button" data-play-tiktok="${item.id}" class="pixel-btn ${isPlayingThis ? 'bg-[#ffe3f4] text-[#9c326d]' : 'bg-[#ff77be] text-white'} px-2.5 py-1 text-xs shrink-0">
+                  ${isPlayingThis ? '⏹ 停止' : '▶ 播放'}
+                </button>
               </div>
-              <button type="button" data-play-tiktok="${item.id}" class="pixel-btn ${isPlayingThis ? 'bg-[#ffe3f4] text-[#9c326d]' : 'bg-[#ff77be] text-white'} px-2.5 py-1 text-xs shrink-0">
-                ${isPlayingThis ? '⏹ 停止' : '▶ 播放'}
-              </button>
+              ${manageModes.tiktok ? `
+                <div class="mt-2.5 pt-2 border-t-2 border-dashed border-[#e5c2eb] flex items-center justify-end gap-2">
+                  <button type="button" data-edit-item="tiktok" data-id="${item.id}" class="pixel-btn bg-[#fff2a6] text-[#63244b] px-2.5 py-1 text-[11px]">✏️ 编辑</button>
+                  <button type="button" data-delete-item="tiktok" data-id="${item.id}" class="pixel-btn bg-[#ffe3f4] text-[#c92a6a] px-2.5 py-1 text-[11px]">🗑️ 删除</button>
+                </div>
+              ` : ''}
             </div>
           </article>
         `;
@@ -1584,14 +1714,15 @@ global top10,베스트 퍼포먼스 상까지! 밤새 울 라이즈 생각해준
         grid.innerHTML = '<p class="text-xs text-[#8c4a73]">暂无图频，可点击上方按钮上传 / No media yet.</p>';
         return;
       }
-      grid.innerHTML = mediaList.map(m => {
+      grid.innerHTML = mediaList.map((m, idx) => {
+        const delBtn = `<button type="button" data-delete-media-idx="${idx}" class="absolute top-1.5 right-1.5 bg-white/95 border-2 border-[#b34280] rounded px-1.5 py-0.5 text-[10px] text-[#c92a6a] hover:bg-[#ffe3f4]" title="删除此媒体">✕</button>`;
         if (m.type === 'video') {
-          return `<div class="rounded-lg overflow-hidden border-2 border-[#b34280] bg-black"><video src="${m.url}" controls playsinline class="w-full max-h-56 object-contain"></video></div>`;
+          return `<div class="relative rounded-lg overflow-hidden border-2 border-[#b34280] bg-black">${delBtn}<video src="${m.url}" controls playsinline class="w-full max-h-56 object-contain"></video></div>`;
         }
         if (m.type === 'audio') {
-          return `<div class="rounded-lg border-2 border-[#b34280] bg-[#fff0fa] p-3 flex flex-col gap-1"><span class="text-xs text-[#63244b]">🎧 ${m.name || 'Audio'}</span><audio src="${m.url}" controls class="w-full"></audio></div>`;
+          return `<div class="relative rounded-lg border-2 border-[#b34280] bg-[#fff0fa] p-3 flex flex-col gap-1">${delBtn}<span class="text-xs text-[#63244b] pr-6">🎧 ${m.name || 'Audio'}</span><audio src="${m.url}" controls class="w-full"></audio></div>`;
         }
-        return `<div class="rounded-lg overflow-hidden border-2 border-[#b34280] bg-white"><img src="${m.url}" ${m.fallback ? `onerror="this.onerror=null;this.src='${m.fallback}'"` : ''} alt="post media" class="w-full h-44 object-cover" /></div>`;
+        return `<div class="relative rounded-lg overflow-hidden border-2 border-[#b34280] bg-white">${delBtn}<img src="${m.url}" ${m.fallback ? `onerror="this.onerror=null;this.src='${m.fallback}'"` : ''} alt="post media" class="w-full h-44 object-cover" /></div>`;
       }).join('');
     }
 
@@ -1781,6 +1912,7 @@ global top10,베스트 퍼포먼스 상까지! 밤새 울 라이즈 생각해준
       });
 
       renderDetailMedia(post.media);
+      saveArchiveState();
       if (activeDetailContext.category === 'wvs') renderWvs();
       else renderBubble();
       e.target.value = '';
@@ -1856,6 +1988,7 @@ global top10,베스트 퍼포먼스 상까지! 밤새 울 라이즈 생각해준
 
     // 通用内容卡片点击（事件委托）
     document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-edit-item], [data-delete-item], [data-delete-media-idx]')) return;
       const card = e.target.closest('[data-open-detail]');
       if (!card) return;
       openDetailModal(card.getAttribute('data-open-detail'), card.getAttribute('data-id'));
@@ -1943,6 +2076,208 @@ global top10,베스트 퍼포먼스 상까지! 밤새 울 라이즈 생각해준
 
     document.getElementById('closeBubbleBtn').addEventListener('click', () => {
       chibiBubble.classList.add('hidden');
+    });
+
+    // ==================== 编辑与删除逻辑 (WVS / Bubble / TikTok) ====================
+    const postEditorModal = document.getElementById('postEditorModal');
+    const deleteConfirmModal = document.getElementById('deleteConfirmModal');
+
+    function openPostEditor(category, id = null) {
+      editorContext = { category, id };
+      const isNew = !id;
+      const typeWrap = document.getElementById('edTypeWrap');
+      const bodyWrap = document.getElementById('edBodyWrap');
+      const mediaPathsWrap = document.getElementById('edMediaPathsWrap');
+
+      typeWrap.classList.toggle('hidden', category !== 'bubble');
+      bodyWrap.classList.toggle('hidden', category === 'tiktok');
+      mediaPathsWrap.classList.toggle('hidden', category === 'tiktok');
+
+      if (category === 'wvs') {
+        document.getElementById('editorModalTitle').textContent = isNew ? '＋ 新增 WVS 帖子' : '✏️ 编辑 WVS 帖子';
+        const item = id ? WVS_POSTS.find(x => x.id === id) : null;
+        document.getElementById('edDate').value = item ? item.date : '2026.12.08';
+        document.getElementById('edTitle').value = item ? item.title : '';
+        document.getElementById('edTitleEn').value = item ? (item.titleEn || '') : '';
+        document.getElementById('edBody').value = item ? item.fullText : '';
+        document.getElementById('edUrl').value = item ? (item.url || '') : 'https://weverse.io/';
+        document.getElementById('edMediaPaths').value = item ? (item.media || []).map(m => m.url).filter(u => !u.startsWith('data:')).join('\n') : '';
+      } else if (category === 'bubble') {
+        document.getElementById('editorModalTitle').textContent = isNew ? '＋ 新增 Bubble' : '✏️ 编辑 Bubble';
+        const item = id ? BUBBLE_ITEMS.find(x => x.id === id) : null;
+        document.getElementById('edDate').value = item ? item.date : '2026.12.08';
+        document.getElementById('edType').value = item ? item.type : 'photo';
+        document.getElementById('edTitle').value = item ? item.title : '';
+        document.getElementById('edTitleEn').value = item ? (item.titleEn || '') : '';
+        document.getElementById('edBody').value = item ? item.fullText : '';
+        document.getElementById('edUrl').value = item ? (item.url || '') : 'https://www.bilibili.com/';
+        document.getElementById('edMediaPaths').value = item ? (item.media || []).map(m => m.url).filter(u => !u.startsWith('data:')).join('\n') : '';
+      } else if (category === 'tiktok') {
+        document.getElementById('editorModalTitle').textContent = isNew ? '＋ 新增 TikTok' : '✏️ 编辑 TikTok';
+        const item = id ? TIKTOK_VIDEOS.find(x => x.id === id) : null;
+        document.getElementById('edDate').value = item ? item.date : '2026.12.08';
+        document.getElementById('edTitle').value = item ? item.song : '';
+        document.getElementById('edTitleEn').value = item ? (item.songEn || '') : '';
+        document.getElementById('edUrl').value = item && item.douyinVid ? `https://www.douyin.com/video/${item.douyinVid}` : '';
+      }
+      postEditorModal.classList.remove('hidden');
+    }
+
+    function closePostEditor() {
+      postEditorModal.classList.add('hidden');
+      editorContext = null;
+    }
+
+    document.getElementById('closePostEditorBtn').addEventListener('click', closePostEditor);
+    document.getElementById('cancelPostEditorBtn').addEventListener('click', closePostEditor);
+    postEditorModal.addEventListener('click', e => { if (e.target === postEditorModal) closePostEditor(); });
+
+    document.getElementById('postEditorForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!editorContext) return;
+      const { category, id } = editorContext;
+      const date = document.getElementById('edDate').value.trim() || '2026.12.08';
+      const title = document.getElementById('edTitle').value.trim();
+      const titleEn = document.getElementById('edTitleEn').value.trim();
+      const body = document.getElementById('edBody').value.trim();
+      const url = document.getElementById('edUrl').value.trim();
+      const pathLines = document.getElementById('edMediaPaths').value.split(/\n+/).map(x => x.trim()).filter(Boolean);
+
+      if (category === 'wvs') {
+        const existing = id ? WVS_POSTS.find(x => x.id === id) : null;
+        const media = pathLines.length
+          ? pathLines.map((p, idx) => ({
+              type: /\.(mp4|mov|webm)$/i.test(p) ? 'video' : (/\.(mp3|m4a|wav)$/i.test(p) ? 'audio' : 'image'),
+              url: p,
+              fallback: makePixelCover('#ffd6ee', '#ffeef8', '💌', `WVS #${idx + 1}`, date)
+            }))
+          : (existing ? existing.media : [{ type: 'image', url: makePixelCover('#ffd6ee', '#ffeef8', '💌', title.slice(0, 10) || 'WVS', date) }]);
+        if (existing) {
+          existing.date = date; existing.title = title; existing.titleEn = titleEn; existing.fullText = body; existing.url = url || 'https://weverse.io/'; existing.media = media;
+        } else {
+          WVS_POSTS.push({ id: 'wvs_' + Date.now(), date, title, titleEn, fullText: body, url: url || 'https://weverse.io/', media });
+        }
+        renderWvs();
+      } else if (category === 'bubble') {
+        const type = document.getElementById('edType').value;
+        const iconMap = { photo: '📷', video: '🎬', audio: '🎧' };
+        const existing = id ? BUBBLE_ITEMS.find(x => x.id === id) : null;
+        const media = pathLines.length
+          ? pathLines.map((p, idx) => ({
+              type: /\.(mp4|mov|webm)$/i.test(p) ? 'video' : (/\.(mp3|m4a|wav)$/i.test(p) ? 'audio' : 'image'),
+              url: p,
+              fallback: makePixelCover('#ffe3f4', '#fff5fc', iconMap[type], `BUBBLE #${idx + 1}`, date)
+            }))
+          : (existing ? existing.media : [{ type: 'image', url: makePixelCover('#ffe3f4', '#fff5fc', iconMap[type], title.slice(0, 10) || 'BUBBLE', date) }]);
+        if (existing) {
+          existing.date = date; existing.type = type; existing.icon = iconMap[type]; existing.title = title; existing.titleEn = titleEn; existing.fullText = body; existing.url = url || '#bubble'; existing.media = media;
+        } else {
+          BUBBLE_ITEMS.push({ id: 'bb_' + Date.now(), type, icon: iconMap[type], date, title, titleEn, fullText: body, url: url || '#bubble', media });
+        }
+        renderBubble();
+      } else if (category === 'tiktok') {
+        const existing = id ? TIKTOK_VIDEOS.find(x => x.id === id) : null;
+        const m = url.match(/(\d{15,22})/);
+        const douyinVid = m ? m[1] : '';
+        if (existing) {
+          existing.date = date; existing.song = title; existing.songEn = titleEn; existing.douyinVid = douyinVid;
+        } else {
+          TIKTOK_VIDEOS.push({ id: 'tt_' + Date.now(), date, song: title, songEn: titleEn || 'TikTok Dance', cover: makePixelCover('#ffd6ee', '#e2d4ff', '🕺', title.slice(0, 10), date), douyinVid, localVideoUrl: '' });
+        }
+        renderTikTok();
+      }
+      saveArchiveState();
+      closePostEditor();
+    });
+
+    function openDeleteConfirm(category, id, mediaIdx = null) {
+      pendingDelete = { category, id, mediaIdx };
+      document.getElementById('deleteConfirmText').innerHTML = mediaIdx !== null
+        ? '确定要从这条帖子里删除这张图/视频吗？<span class="en-sub block mt-1">Remove this media item?</span>'
+        : '确定要删除这条卡片吗？<span class="en-sub block mt-1">Delete this post card?</span>';
+      deleteConfirmModal.classList.remove('hidden');
+    }
+
+    function closeDeleteConfirm() {
+      deleteConfirmModal.classList.add('hidden');
+      pendingDelete = null;
+    }
+
+    document.getElementById('closeDeleteConfirmBtn').addEventListener('click', closeDeleteConfirm);
+    document.getElementById('cancelDeleteBtn').addEventListener('click', closeDeleteConfirm);
+    deleteConfirmModal.addEventListener('click', e => { if (e.target === deleteConfirmModal) closeDeleteConfirm(); });
+
+    document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+      if (!pendingDelete) return;
+      const { category, id, mediaIdx } = pendingDelete;
+      if (mediaIdx !== null) {
+        const list = category === 'wvs' ? WVS_POSTS : BUBBLE_ITEMS;
+        const post = list.find(x => x.id === id);
+        if (post && post.media) {
+          post.media.splice(mediaIdx, 1);
+          renderDetailMedia(post.media);
+        }
+      } else if (category === 'wvs') {
+        const i = WVS_POSTS.findIndex(x => x.id === id);
+        if (i !== -1) WVS_POSTS.splice(i, 1);
+      } else if (category === 'bubble') {
+        const i = BUBBLE_ITEMS.findIndex(x => x.id === id);
+        if (i !== -1) BUBBLE_ITEMS.splice(i, 1);
+      } else if (category === 'tiktok') {
+        const i = TIKTOK_VIDEOS.findIndex(x => x.id === id);
+        if (i !== -1) TIKTOK_VIDEOS.splice(i, 1);
+        if (playingTikTokId === id) playingTikTokId = null;
+      }
+      if (category === 'wvs') renderWvs();
+      if (category === 'bubble') renderBubble();
+      if (category === 'tiktok') renderTikTok();
+      saveArchiveState();
+      closeDeleteConfirm();
+    });
+
+    // 统一代理：编辑/删除模式切换、卡片编辑、卡片删除、弹窗内媒体删除
+    document.addEventListener('click', e => {
+      const toggleBtn = e.target.closest('[data-toggle-manage]');
+      if (toggleBtn) {
+        const cat = toggleBtn.getAttribute('data-toggle-manage');
+        manageModes[cat] = !manageModes[cat];
+        toggleBtn.classList.toggle('bg-[#c94a8b]', manageModes[cat]);
+        toggleBtn.classList.toggle('text-white', manageModes[cat]);
+        toggleBtn.classList.toggle('bg-white', !manageModes[cat]);
+        toggleBtn.classList.toggle('text-[#9c326d]', !manageModes[cat]);
+        toggleBtn.innerHTML = manageModes[cat] ? '✓ 完成编辑 <span class="en-sub">Done</span>' : '✏️ 编辑/删除 <span class="en-sub">Manage</span>';
+        if (cat === 'wvs') renderWvs();
+        if (cat === 'bubble') renderBubble();
+        if (cat === 'tiktok') renderTikTok();
+        return;
+      }
+
+      const openNewBtn = e.target.closest('[data-open-editor]');
+      if (openNewBtn) {
+        openPostEditor(openNewBtn.getAttribute('data-open-editor'), null);
+        return;
+      }
+
+      const editBtn = e.target.closest('[data-edit-item]');
+      if (editBtn) {
+        e.stopPropagation();
+        openPostEditor(editBtn.getAttribute('data-edit-item'), editBtn.getAttribute('data-id'));
+        return;
+      }
+
+      const delBtn = e.target.closest('[data-delete-item]');
+      if (delBtn) {
+        e.stopPropagation();
+        openDeleteConfirm(delBtn.getAttribute('data-delete-item'), delBtn.getAttribute('data-id'), null);
+        return;
+      }
+
+      const delMediaBtn = e.target.closest('[data-delete-media-idx]');
+      if (delMediaBtn && activeDetailContext) {
+        e.stopPropagation();
+        openDeleteConfirm(activeDetailContext.category, activeDetailContext.id, Number(delMediaBtn.getAttribute('data-delete-media-idx')));
+        return;
+      }
     });
 
     // 初始化渲染
