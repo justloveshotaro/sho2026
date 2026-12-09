@@ -147,7 +147,93 @@
       border-radius: 16px;
     }
 
-    /* Horizontal flowing photo marquee */
+    /* Horizontal flowing photo marquee - Pixel Conveyor Belt */
+    .pixel-conveyor {
+      position: relative;
+      background: linear-gradient(180deg, #ffe7f4 0%, #fff7fc 50%, #ffe7f4 100%);
+      border: 3px solid #b34280;
+      border-radius: 14px;
+      box-shadow: 0 5px 0 #d868a6, 6px 6px 0 rgba(226, 114, 178, 0.45);
+      overflow: hidden;
+    }
+
+    @keyframes conveyorRailMove {
+      0% { background-position: 0 0; }
+      100% { background-position: -32px 0; }
+    }
+
+    @keyframes conveyorGearSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(-360deg); }
+    }
+
+    .conveyor-rail {
+      height: 12px;
+      background-color: #f7b8dc;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #b34280 0px,
+        #b34280 8px,
+        #ffd4ec 8px,
+        #ffd4ec 16px,
+        #ff8ed4 16px,
+        #ff8ed4 24px,
+        #fff2a6 24px,
+        #fff2a6 32px
+      );
+      background-size: 32px 12px;
+      animation: conveyorRailMove 1.4s linear infinite;
+    }
+
+    .conveyor-rail-top {
+      border-bottom: 3px solid #b34280;
+    }
+
+    .conveyor-rail-bottom {
+      border-top: 3px solid #b34280;
+    }
+
+    .conveyor-roller {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #fff2a6;
+      border: 3px solid #b34280;
+      box-shadow: inset 0 0 0 2px #ff9ed4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .conveyor-roller-spin {
+      width: 10px;
+      height: 10px;
+      position: relative;
+      animation: conveyorGearSpin 3.6s linear infinite;
+    }
+
+    .conveyor-roller-spin::before,
+    .conveyor-roller-spin::after {
+      content: '';
+      position: absolute;
+      background: #b34280;
+    }
+
+    .conveyor-roller-spin::before {
+      top: 4px;
+      left: 0;
+      width: 10px;
+      height: 2px;
+    }
+
+    .conveyor-roller-spin::after {
+      top: 0;
+      left: 4px;
+      width: 2px;
+      height: 10px;
+    }
+
     .marquee-wrap {
       overflow: hidden;
       position: relative;
@@ -161,12 +247,14 @@
 
     .marquee-track {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       width: max-content;
-      animation: marqueeScroll 26s linear infinite;
+      animation: marqueeScroll 58s linear infinite;
     }
 
-    .marquee-wrap:hover .marquee-track {
+    .pixel-conveyor:hover .marquee-track,
+    .pixel-conveyor:hover .conveyor-rail,
+    .pixel-conveyor:hover .conveyor-roller-spin {
       animation-play-state: paused;
     }
 
@@ -325,6 +413,40 @@
       border: 2px solid var(--outline);
       border-radius: 6px;
     }
+    /* Cloud-rising transition for wishes batch swap */
+    @keyframes cloudCurtainRise {
+      0% { transform: translateY(115%) scale(0.96); opacity: 0; }
+      20% { opacity: 1; }
+      48% { transform: translateY(-4%) scale(1.05); opacity: 1; }
+      82% { opacity: 0.95; }
+      100% { transform: translateY(-120%) scale(1.02); opacity: 0; }
+    }
+
+    @keyframes wishFloatUp {
+      0% { opacity: 0; transform: translateY(20px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .wish-cloud-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(115%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wish-cloud-overlay.is-rising {
+      animation: cloudCurtainRise 1.15s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+    }
+
+    .wish-card-rise {
+      opacity: 0;
+      animation: wishFloatUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
   </style>
 </head>
 <body class="dither-bg antialiased selection:bg-pink-200">
@@ -366,6 +488,7 @@
         <a href="#wvs" class="px-2.5 py-1.5 rounded-lg hover:bg-[#dff4ff] transition">wvs</a>
         <a href="#bubble" class="px-2.5 py-1.5 rounded-lg hover:bg-[#efe4ff] transition">bubble</a>
         <a href="#douyin" class="px-2.5 py-1.5 rounded-lg hover:bg-[#e2fbf0] transition">tiktok</a>
+        <a href="#survey" class="px-2.5 py-1.5 rounded-lg hover:bg-[#ffe9db] transition">survey</a>
         <a href="#wordcloud" class="px-2.5 py-1.5 rounded-lg hover:bg-[#fff8d6] transition">keywords</a>
         <a href="#wishes" class="px-2.5 py-1.5 rounded-lg hover:bg-[#ffe3f4] transition">LOVE</a>
       </nav>
@@ -404,6 +527,7 @@
         <a href="#wvs" class="mobile-nav-link py-2 bg-[#dff4ff] pixel-tag">wvs</a>
         <a href="#bubble" class="mobile-nav-link py-2 bg-[#ffe3f4] pixel-tag">bubble</a>
         <a href="#douyin" class="mobile-nav-link py-2 bg-[#efe4ff] pixel-tag">tiktok</a>
+        <a href="#survey" class="mobile-nav-link py-2 bg-[#fff2e6] pixel-tag">survey</a>
         <a href="#wordcloud" class="mobile-nav-link py-2 bg-[#e2fbf0] pixel-tag">keywords</a>
         <a href="#wishes" class="mobile-nav-link py-2 bg-[#ffe9db] pixel-tag">LOVE</a>
       </div>
@@ -537,11 +661,17 @@
       </div>
     </div>
 
-    <!-- 横向流动图片展示区 -->
-    <div class="pixel-box bg-[#fff7fc] p-3 mb-6">
-      <div class="marquee-wrap">
-        <div id="wvsMarqueeTrack" class="marquee-track"></div>
+    <!-- 横向流动图片展示区（像素风传送带） -->
+    <div class="pixel-conveyor mb-6">
+      <div class="conveyor-rail conveyor-rail-top"></div>
+      <div class="flex items-center gap-2 px-2.5 py-3">
+        <div class="conveyor-roller hidden sm:flex" aria-hidden="true"><span class="conveyor-roller-spin"></span></div>
+        <div class="marquee-wrap flex-1">
+          <div id="wvsMarqueeTrack" class="marquee-track"></div>
+        </div>
+        <div class="conveyor-roller hidden sm:flex" aria-hidden="true"><span class="conveyor-roller-spin"></span></div>
       </div>
+      <div class="conveyor-rail conveyor-rail-bottom"></div>
     </div>
 
     <!-- 按时间顺序排列的 WVS 帖子卡片（第一张图为封面） -->
@@ -570,11 +700,17 @@
       </div>
     </div>
 
-    <!-- 横向流动图片展示区 -->
-    <div class="pixel-box bg-[#fff7fc] p-3 mb-6">
-      <div class="marquee-wrap">
-        <div id="bubbleMarqueeTrack" class="marquee-track"></div>
+    <!-- 横向流动图片展示区（像素风传送带） -->
+    <div class="pixel-conveyor mb-6">
+      <div class="conveyor-rail conveyor-rail-top"></div>
+      <div class="flex items-center gap-2 px-2.5 py-3">
+        <div class="conveyor-roller hidden sm:flex" aria-hidden="true"><span class="conveyor-roller-spin"></span></div>
+        <div class="marquee-wrap flex-1">
+          <div id="bubbleMarqueeTrack" class="marquee-track"></div>
+        </div>
+        <div class="conveyor-roller hidden sm:flex" aria-hidden="true"><span class="conveyor-roller-spin"></span></div>
       </div>
+      <div class="conveyor-rail conveyor-rail-bottom"></div>
     </div>
 
     <!-- 按时间顺序排列的 Bubble 卡片（左上角纯图标 + 第一张图为封面） -->
@@ -594,6 +730,29 @@
     </div>
 
     <div id="douyinGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </section>
+
+  <!-- ==================== 5.5. 粉丝问卷结果小专栏（中英双语） ==================== -->
+  <section id="survey" class="max-w-5xl mx-auto px-4 py-8 scroll-mt-16">
+    <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+      <div>
+        <span class="inline-block pixel-tag bg-[#ffd9b8] px-2.5 py-0.5 text-xs text-[#63244b] mb-1.5">SURVEY</span>
+        <h2 class="text-2xl sm:text-3xl text-[#63244b]">
+          📊 2026 粉丝问卷小报告
+          <span class="en-sub block text-[#8c4a73]">2026 Fan Questionnaire Results</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-[#8c4a73] mt-1">
+          粉丝问卷统计与趣味投票结果汇总
+          <span class="en-sub block">Highlights & voting stats from our 2026 fan surveys</span>
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="openAddSurveyBtn" type="button" class="admin-only pixel-btn bg-[#fff2a6] text-[#63244b] px-3 py-1.5 text-xs">＋ 新增问卷结果 <span class="en-sub">New</span></button>
+        <button type="button" data-toggle-manage="survey" class="admin-only manage-toggle-btn pixel-btn bg-white text-[#9c326d] px-3 py-1.5 text-xs">✏️ 编辑/删除 <span class="en-sub">Manage</span></button>
+      </div>
+    </div>
+
+    <div id="surveyGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
   </section>
 
   <!-- ==================== 6. keywords 关键词词云板块（中英双语） ==================== -->
@@ -635,9 +794,9 @@
     <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
       <div>
         <span class="inline-block pixel-tag bg-[#ffeb99] px-2.5 py-0.5 text-xs text-[#63244b] mb-1.5">LOVE</span>
-        <h2 class="text-2xl sm:text-3xl text-[#63244b]">
-          ✉️ 粉丝们想说的话与祝福
-          <span class="en-sub block text-[#8c4a73]">Fan Messages & Wishes for SHOTARO</span>
+        <h2 class="text-2xl sm:text-3xl text-[#63244b] font-arcade">
+          ✉️ FOR SHOTARO
+          <span class="en-sub block text-[#8c4a73] font-sans mt-1">2026 Fan Messages & Wishes</span>
         </h2>
       </div>
       <div class="flex flex-wrap items-center gap-2">
@@ -651,7 +810,23 @@
       </div>
     </div>
 
-    <div id="wishesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    <div id="wishesStage" class="relative overflow-hidden rounded-2xl min-h-[210px] p-1">
+      <div id="wishesCloudOverlay" class="wish-cloud-overlay" aria-hidden="true">
+        <div class="w-full h-full flex items-center justify-around px-2">
+          <div class="px-6 py-5 rounded-full bg-white/95 border-[3px] border-[#b34280] shadow-[0_8px_0_#f7cde5] text-4xl sm:text-5xl">☁️</div>
+          <div class="px-8 py-6 rounded-full bg-[#fff5fc]/95 border-[3px] border-[#b34280] shadow-[0_10px_0_#ffc8eb] text-5xl sm:text-6xl -mt-6">☁️✨</div>
+          <div class="px-6 py-5 rounded-full bg-white/95 border-[3px] border-[#b34280] shadow-[0_8px_0_#f7cde5] text-4xl sm:text-5xl mt-4">☁️</div>
+          <div class="hidden sm:block px-7 py-5 rounded-full bg-[#fff9fc]/95 border-[3px] border-[#b34280] shadow-[0_8px_0_#ffd6ee] text-5xl -mt-3">☁️</div>
+        </div>
+      </div>
+      <div id="wishesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+
+    <div class="mt-6 text-center">
+      <button id="openAllWishesBtn" type="button" class="pixel-btn bg-white hover:bg-[#fff2fb] text-[#9c326d] px-5 py-2.5 text-xs sm:text-sm">
+        ☁️ 查看全部留言 (<span id="totalWishesCount">0</span>) <span class="en-sub">View All Wishes</span>
+      </button>
+    </div>
   </section>
 
   <!-- ==================== 页脚 ==================== -->
@@ -844,17 +1019,31 @@
       <form id="wishForm" class="p-5 space-y-3.5">
         <div>
           <label class="block text-xs text-[#63244b] mb-1">你的昵称 <span class="en-sub">Nickname</span></label>
-          <input id="wishAuthorInput" type="text" required maxlength="18" placeholder="例如：酱丝A / BRIIZE A" class="w-full px-3 py-2 text-sm bg-white border-2 border-[#b34280] rounded-lg focus:outline-none focus:bg-[#fff5fc]" />
+          <input id="wishAuthorInput" type="text" required maxlength="30" placeholder="例如：酱丝A / BRIIZE A" class="w-full px-3 py-2 text-sm bg-white border-2 border-[#b34280] rounded-lg focus:outline-none focus:bg-[#fff5fc]" />
         </div>
         <div>
-          <label class="block text-xs text-[#63244b] mb-1">想对他说的话 <span class="en-sub">Message</span></label>
-          <textarea id="wishTextInput" required rows="3" maxlength="140" placeholder="写下你的祝福..." class="w-full px-3 py-2 text-sm bg-white border-2 border-[#b34280] rounded-lg focus:outline-none focus:bg-[#fff5fc]"></textarea>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs text-[#63244b]">想对他说的话 <span class="en-sub">Message</span></label>
+            <span id="wishCharCount" class="text-[11px] text-[#8c4a73]">0 / 600</span>
+          </div>
+          <textarea id="wishTextInput" required rows="5" maxlength="600" placeholder="写下你想对将太郎说的话和祝福（最多 600 字）..." class="w-full px-3 py-2 text-sm bg-white border-2 border-[#b34280] rounded-lg focus:outline-none focus:bg-[#fff5fc]"></textarea>
         </div>
         <div class="flex justify-end gap-2 pt-1">
           <button id="cancelWishBtn" type="button" class="pixel-btn bg-white px-4 py-2 text-xs text-[#9c326d]">取消 <span class="en-sub">Cancel</span></button>
           <button type="submit" class="pixel-btn bg-gradient-to-r from-[#ff77be] to-[#ff9ee2] text-white px-4 py-2 text-xs">贴到祝福墙 <span class="en-sub">Post</span> ✦</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗 4.5：查看全部留言弹窗 ==================== -->
+  <div id="allWishesModal" class="hidden fixed inset-0 z-50 bg-[#4a1a38]/55 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="pixel-box bg-[#fffcff] w-full max-w-4xl max-h-[86vh] flex flex-col overflow-hidden animate-pop">
+      <div class="bg-gradient-to-r from-[#ffeb99] via-[#ffe3f4] to-[#e8d6ff] border-b-[3px] border-[#b34280] px-5 py-3 flex items-center justify-between">
+        <span class="text-sm sm:text-base text-[#63244b]">☁️ FOR SHOTARO · 全部粉丝留言 (<span id="allWishesModalCount">0</span>) <span class="en-sub">All Wishes</span></span>
+        <button id="closeAllWishesBtn" type="button" class="pixel-btn bg-white px-2.5 py-0.5 text-xs text-[#9c326d]">✕</button>
+      </div>
+      <div id="allWishesList" class="p-4 sm:p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
     </div>
   </div>
 
@@ -1019,6 +1208,42 @@
         <div class="flex justify-end gap-2 pt-1">
           <button id="cancelTrackEditorBtn" type="button" class="pixel-btn bg-white px-3.5 py-1.5 text-xs text-[#9c326d]">取消</button>
           <button type="submit" class="pixel-btn bg-gradient-to-r from-[#ff77be] to-[#ff9ee2] text-white px-4 py-1.5 text-xs">保存歌曲</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗 9.5：问卷结果编辑与新增弹窗 ==================== -->
+  <div id="surveyEditorModal" class="hidden fixed inset-0 z-50 bg-[#4a1a38]/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="pixel-box bg-[#fffcff] w-full max-w-md overflow-hidden animate-pop">
+      <div class="bg-gradient-to-r from-[#ffd9b8] to-[#ffe3f4] border-b-[3px] border-[#b34280] px-4 py-3 flex items-center justify-between">
+        <span id="surveyEditorTitle" class="text-sm text-[#63244b]">📊 新增问卷结果 <span class="en-sub">New Survey</span></span>
+        <button id="closeSurveyEditorBtn" type="button" class="pixel-btn bg-white px-2 py-0.5 text-xs text-[#9c326d]">✕</button>
+      </div>
+      <form id="surveyEditorForm" class="p-5 space-y-3 text-sm max-h-[78vh] overflow-y-auto">
+        <div>
+          <label class="block text-xs text-[#63244b] mb-1">问卷题目（中文）</label>
+          <input id="svTitleInput" type="text" required placeholder="例如：最想在现场再看一次的 2026 舞台？" class="w-full px-3 py-2 rounded-lg border-2 border-[#c94a8b] bg-[#fff9fc] text-xs" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#63244b] mb-1">Question (English)</label>
+          <input id="svTitleEnInput" type="text" placeholder="e.g. Favorite 2026 stage to rewatch live?" class="w-full px-3 py-2 rounded-lg border-2 border-[#c94a8b] bg-[#fff9fc] text-xs" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#63244b] mb-1">样本说明 / 小标签 <span class="en-sub">Sample / Tag</span></label>
+          <input id="svSampleInput" type="text" placeholder="例如：共 320 位水獭粉参与" class="w-full px-3 py-2 rounded-lg border-2 border-[#c94a8b] bg-[#fff9fc] text-xs" />
+        </div>
+        <div>
+          <label class="block text-xs text-[#63244b] mb-1">选项与百分比（每行一条，格式：选项名 | 百分比）</label>
+          <textarea id="svOptionsInput" rows="4" required placeholder="舞台神级直拍 | 48&#10;元气可爱花絮 | 32&#10;温暖饭撒瞬间 | 20" class="w-full px-3 py-2 rounded-lg border-2 border-[#c94a8b] bg-[#fff9fc] text-xs"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs text-[#63244b] mb-1">博主一句话总结 <span class="en-sub">Takeaway (Optional)</span></label>
+          <input id="svNoteInput" type="text" placeholder="例如：大家都对将太郎的舞台爆发力念念不忘！" class="w-full px-3 py-2 rounded-lg border-2 border-[#c94a8b] bg-[#fff9fc] text-xs" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="cancelSurveyEditorBtn" type="button" class="pixel-btn bg-white px-4 py-1.5 text-xs text-[#9c326d]">取消</button>
+          <button type="submit" class="pixel-btn bg-gradient-to-r from-[#ff77be] to-[#ff9ed4] text-white px-5 py-1.5 text-xs">保存问卷</button>
         </div>
       </form>
     </div>
@@ -1443,6 +1668,33 @@ I'll keep working hard to always show new sides of myself and even cooler stages
     ];
 
     // ==================== 5. 关键词词云 & 粉丝祝福（中英双语） ====================
+    const SURVEY_RESULTS = [
+      {
+        id: 'sv_1',
+        title: '2026 最让人心动的将太郎瞬间？（占位示例）',
+        titleEn: 'Most Heart-Fluttering SHOTARO Moment in 2026 (Sample)',
+        sample: '示例数据 · 待博主替换为真实问卷',
+        note: '💡 拿到真实问卷数据后，可直接发给我替换，或点右上角「✏️ 编辑」修改。',
+        options: [
+          { label: '舞台开麦与爆发力直拍', pct: 46 },
+          { label: '泡泡里软乎乎的碎碎念', pct: 29 },
+          { label: '签名会超真诚的眼神饭撒', pct: 25 }
+        ]
+      },
+      {
+        id: 'sv_2',
+        title: '今年循环最多遍的舞台/翻跳风格？（占位示例）',
+        titleEn: 'Most Replayed Performance Style in 2026 (Sample)',
+        sample: '示例数据 · 待博主替换为真实问卷',
+        note: '✨ 无论哪种风格，只要将太郎站上舞台就会闪闪发光！',
+        options: [
+          { label: '利落卡点 Hip-Hop / 酷飒风', pct: 52 },
+          { label: '清爽元气少年感舞台', pct: 33 },
+          { label: '温柔抒情与和声细节', pct: 15 }
+        ]
+      }
+    ];
+
     const WORD_CLOUD_DATA = [
       { id: 'w1', word: '舞台发光体', en: 'Stage Luminary', size: 'text-lg sm:text-xl px-4 py-2', color: 'bg-[#fff2a6]', votes: 520, desc: '只要站上舞台就自带聚光灯，每一场直拍都让人反复心动！', descEn: 'Owns the spotlight on every stage—every fancam is unforgettable.' },
       { id: 'w2', word: '小爱神', en: 'Little Cupid', size: 'text-base sm:text-lg px-4 py-1.5', color: 'bg-[#ffc8eb]', votes: 488, desc: '永远把“BRIIZE”“我爱你”“谢谢”挂在嘴边，超级真诚温柔。', descEn: 'Always saying "BRIIZE", "I love you", and "Thank you" with full sincerity.' },
@@ -1477,7 +1729,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
     let chibiQuoteIdx = 0;
     let activeDetailContext = null; // { category, id }
     let playingTikTokId = null;
-    let manageModes = { wvs: false, bubble: false, tiktok: false, keywords: false, wishes: false };
+    let manageModes = { wvs: false, bubble: false, tiktok: false, survey: false, keywords: false, wishes: false };
     let editorContext = null; // { category, id } (id is null when creating)
     let pendingDelete = null; // { category, id, mediaIdx }
 
@@ -1503,6 +1755,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
           bubble: cleanMedia(BUBBLE_ITEMS),
           tiktok: cleanTikTok,
           tracks: cleanTracks,
+          survey: SURVEY_RESULTS,
           keywords: WORD_CLOUD_DATA,
           wishes: FAN_WISHES
         }));
@@ -1518,6 +1771,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         if (Array.isArray(parsed.bubble)) { BUBBLE_ITEMS.length = 0; BUBBLE_ITEMS.push(...parsed.bubble); }
         if (Array.isArray(parsed.tiktok)) { TIKTOK_VIDEOS.length = 0; TIKTOK_VIDEOS.push(...parsed.tiktok); }
         if (Array.isArray(parsed.tracks) && parsed.tracks.length) { tracks.length = 0; tracks.push(...parsed.tracks); }
+        if (Array.isArray(parsed.survey)) { SURVEY_RESULTS.length = 0; SURVEY_RESULTS.push(...parsed.survey); }
         if (Array.isArray(parsed.keywords)) { WORD_CLOUD_DATA.length = 0; WORD_CLOUD_DATA.push(...parsed.keywords); }
         if (Array.isArray(parsed.wishes)) { FAN_WISHES.length = 0; FAN_WISHES.push(...parsed.wishes); }
       } catch (e) {}
@@ -1638,6 +1892,24 @@ I'll keep working hard to always show new sides of myself and even cooler stages
     }
 
     // ==================== 2. WVS 横向流动图墙 & 时间正序封面卡片 ====================
+    function renderPostCoverMedia(post, fallbackBg1, fallbackBg2, fallbackIcon, fallbackLabel) {
+      const media = Array.isArray(post.media) ? post.media : [];
+      const firstVideo = media.find(m => m.type === 'video' && m.url);
+      const firstImgMedia = media.find(m => m.type === 'image' && m.url);
+      const preferVideo = (media[0] && media[0].type === 'video' && media[0].url) || (!firstImgMedia && firstVideo);
+      if (preferVideo && firstVideo) {
+        return `
+          <video src="${firstVideo.url}#t=0.1" muted playsinline preload="metadata" class="w-full h-full object-cover bg-black"></video>
+          <span class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <span class="w-10 h-10 rounded-full bg-[#ff77be]/90 border-2 border-white shadow-[0_3px_0_#b34280] flex items-center justify-center text-white text-sm pl-0.5">▶</span>
+          </span>
+        `;
+      }
+      const imgUrl = (firstImgMedia && firstImgMedia.url) || makePixelCover(fallbackBg1, fallbackBg2, fallbackIcon, fallbackLabel, post.date);
+      const imgFallback = (firstImgMedia && firstImgMedia.fallback) || makePixelCover(fallbackBg1, fallbackBg2, fallbackIcon, fallbackLabel, post.date);
+      return `<img src="${imgUrl}" onerror="this.onerror=null;this.src='${imgFallback}'" alt="${post.title || ''}" class="w-full h-full object-cover" />`;
+    }
+
     function renderWvsMarquee() {
       const track = document.getElementById('wvsMarqueeTrack');
       const allImgs = [];
@@ -1648,8 +1920,8 @@ I'll keep working hard to always show new sides of myself and even cooler stages
 
       const doubled = [...allImgs, ...allImgs];
       track.innerHTML = doubled.map(img => `
-        <div class="w-36 h-24 sm:w-44 sm:h-28 shrink-0 rounded-lg border-2 border-[#b34280] overflow-hidden bg-white shadow-[3px_3px_0_#f28ec7] ${img.postId ? 'cursor-pointer' : ''}" ${img.postId ? `data-open-detail="wvs" data-id="${img.postId}"` : ''}>
-          <img src="${img.url}" ${img.fallback ? `onerror="this.onerror=null;this.src='${img.fallback}'"` : ''} alt="WVS photo" class="w-full h-full object-cover" />
+        <div class="w-36 h-24 sm:w-44 sm:h-28 shrink-0 p-1 rounded-md border-[3px] border-[#b34280] bg-white shadow-[3px_3px_0_#d868a6] relative ${img.postId ? 'cursor-pointer hover:-translate-y-0.5 transition' : ''}" ${img.postId ? `data-open-detail="wvs" data-id="${img.postId}"` : ''}>
+          <img src="${img.url}" ${img.fallback ? `onerror="this.onerror=null;this.src='${img.fallback}'"` : ''} alt="WVS photo" class="w-full h-full object-cover rounded-xs" />
         </div>
       `).join('');
     }
@@ -1658,13 +1930,11 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       const sorted = [...WVS_POSTS].sort((a, b) => a.date.localeCompare(b.date));
       const container = document.getElementById('wvsGrid');
       container.innerHTML = sorted.map(post => {
-        const firstMedia = post.media.find(m => m.type === 'image') || {};
-        const firstImg = firstMedia.url || makePixelCover('#ffd6ee', '#fff0f8', '💌', 'WVS', post.date);
-        const firstFallback = firstMedia.fallback || makePixelCover('#ffd6ee', '#fff0f8', '💌', 'WVS', post.date);
+        const coverHtml = renderPostCoverMedia(post, '#ffd6ee', '#fff0f8', '💌', 'WVS');
         return `
           <article class="pixel-card overflow-hidden flex flex-col justify-between bg-[#fffcff] cursor-pointer" data-open-detail="wvs" data-id="${post.id}">
             <div class="relative aspect-[4/3] bg-[#ffeef8] border-b-[3px] border-[#b34280] overflow-hidden">
-              <img src="${firstImg}" onerror="this.onerror=null;this.src='${firstFallback}'" alt="${post.title}" class="w-full h-full object-cover" />
+              ${coverHtml}
               <span class="absolute top-2 left-2 bg-white/95 pixel-tag px-2 py-0.5 text-[11px] text-[#9c326d]">${post.date}</span>
               <span class="absolute bottom-2 right-2 bg-[#c94a8b]/90 text-white px-2 py-0.5 rounded text-[10px]">🖼️ ${post.media.length}</span>
             </div>
@@ -1695,8 +1965,8 @@ I'll keep working hard to always show new sides of myself and even cooler stages
 
       const doubled = [...allImgs, ...allImgs];
       track.innerHTML = doubled.map(img => `
-        <div class="w-36 h-24 sm:w-44 sm:h-28 shrink-0 rounded-lg border-2 border-[#b34280] overflow-hidden bg-white shadow-[3px_3px_0_#f28ec7] ${img.postId ? 'cursor-pointer' : ''}" ${img.postId ? `data-open-detail="bubble" data-id="${img.postId}"` : ''}>
-          <img src="${img.url}" alt="Bubble photo" class="w-full h-full object-cover" />
+        <div class="w-36 h-24 sm:w-44 sm:h-28 shrink-0 p-1 rounded-md border-[3px] border-[#b34280] bg-white shadow-[3px_3px_0_#d868a6] relative ${img.postId ? 'cursor-pointer hover:-translate-y-0.5 transition' : ''}" ${img.postId ? `data-open-detail="bubble" data-id="${img.postId}"` : ''}>
+          <img src="${img.url}" alt="Bubble photo" class="w-full h-full object-cover rounded-xs" />
         </div>
       `).join('');
     }
@@ -1709,11 +1979,11 @@ I'll keep working hard to always show new sides of myself and even cooler stages
 
       const container = document.getElementById('bubbleGrid');
       container.innerHTML = filtered.map(item => {
-        const firstImg = (item.media.find(m => m.type === 'image') || {}).url || makePixelCover('#ffe3f4', '#fff5fc', item.icon, 'BUBBLE', item.date);
+        const coverHtml = renderPostCoverMedia(item, '#ffe3f4', '#fff5fc', item.icon, 'BUBBLE');
         return `
           <article class="pixel-card overflow-hidden flex flex-col justify-between bg-[#fffcff] cursor-pointer" data-open-detail="bubble" data-id="${item.id}">
             <div class="relative aspect-[4/3] bg-[#fff0fa] border-b-[3px] border-[#b34280] overflow-hidden">
-              <img src="${firstImg}" alt="${item.title}" class="w-full h-full object-cover" />
+              ${coverHtml}
               <!-- 左上角仅用图标表示 照片/视频/语音 -->
               <span class="absolute top-2 left-2 bg-white/95 pixel-tag w-8 h-8 flex items-center justify-center text-base" title="${item.type}">${item.icon}</span>
               <span class="absolute top-2 right-2 bg-white/95 pixel-tag px-2 py-0.5 text-[11px] text-[#9c326d]">${item.date}</span>
@@ -1849,6 +2119,63 @@ I'll keep working hard to always show new sides of myself and even cooler stages
     }
 
     // ==================== 5. 词云 & 祝福墙 ====================
+    // ==================== 4.5. 粉丝问卷结果渲染 ====================
+    const SURVEY_BAR_COLORS = [
+      'from-[#ff77be] to-[#ff9ed4]',
+      'from-[#a79bff] to-[#c9b8ff]',
+      'from-[#74dfc4] to-[#a9f5df]',
+      'from-[#ffd166] to-[#ffe699]'
+    ];
+
+    function renderSurvey() {
+      const container = document.getElementById('surveyGrid');
+      if (!container) return;
+      if (!SURVEY_RESULTS.length) {
+        container.innerHTML = '<div class="md:col-span-2 pixel-box bg-[#fff9fc] p-6 text-center text-xs text-[#8c4a73]">暂无问卷结果，等待博主添加中 ✨</div>';
+        return;
+      }
+      container.innerHTML = SURVEY_RESULTS.map((sv, idx) => `
+        <article class="pixel-card bg-[#fffcff] p-4 sm:p-5 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="pixel-tag bg-[#ffd9b8] px-2 py-0.5 text-[11px] text-[#63244b]">Q${idx + 1}</span>
+              ${sv.sample ? `<span class="text-[11px] text-[#8c4a73]">${sv.sample}</span>` : ''}
+            </div>
+            <h3 class="text-sm sm:text-base text-[#63244b]">${sv.title}</h3>
+            ${sv.titleEn ? `<p class="en-sub text-[#8c4a73] mt-0.5">${sv.titleEn}</p>` : ''}
+
+            <div class="mt-3.5 space-y-2.5">
+              ${(sv.options || []).map((opt, oIdx) => {
+                const pct = Math.max(0, Math.min(100, Number(opt.pct) || 0));
+                const barCls = SURVEY_BAR_COLORS[oIdx % SURVEY_BAR_COLORS.length];
+                return `
+                  <div>
+                    <div class="flex items-center justify-between text-xs text-[#63244b] mb-1">
+                      <span class="truncate pr-2">${opt.label}</span>
+                      <span class="font-arcade text-[10px] text-[#b34280] shrink-0">${pct}%</span>
+                    </div>
+                    <div class="h-3.5 w-full bg-[#fff0f8] border-2 border-[#b34280] rounded-sm overflow-hidden">
+                      <div class="h-full bg-gradient-to-r ${barCls} transition-all duration-700" style="width:${pct}%"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div>
+            ${sv.note ? `<p class="text-xs text-[#8c4a73] bg-[#fff7fc] border border-dashed border-[#f2a7d1] rounded-md px-3 py-2">${sv.note}</p>` : ''}
+            ${manageModes.survey ? `
+              <div class="mt-2.5 pt-2 border-t-2 border-dashed border-[#f2c4df] flex items-center justify-end gap-2">
+                <button type="button" data-edit-item="survey" data-id="${sv.id}" class="pixel-btn bg-[#fff2a6] text-[#63244b] px-2.5 py-1 text-[11px]">✏️ 编辑</button>
+                <button type="button" data-delete-item="survey" data-id="${sv.id}" class="pixel-btn bg-[#ffe3f4] text-[#c92a6a] px-2.5 py-1 text-[11px]">🗑️ 删除</button>
+              </div>
+            ` : ''}
+          </div>
+        </article>
+      `).join('');
+    }
+
     function renderWordCloud() {
       const container = document.getElementById('wordCloudContainer');
       if (!WORD_CLOUD_DATA.length) {
@@ -1911,20 +2238,37 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       wishRotateSec = 20;
     }
 
+    let isCloudSwapping = false;
+    function triggerCloudWishSwap() {
+      if (isCloudSwapping) return;
+      const overlay = document.getElementById('wishesCloudOverlay');
+      if (!overlay) {
+        pickRandomWishesBatch();
+        renderWishes(true, true);
+        return;
+      }
+      isCloudSwapping = true;
+      overlay.classList.remove('is-rising');
+      void overlay.offsetWidth;
+      overlay.classList.add('is-rising');
+      setTimeout(() => {
+        pickRandomWishesBatch();
+        renderWishes(true, true);
+      }, 430);
+      setTimeout(() => {
+        overlay.classList.remove('is-rising');
+        isCloudSwapping = false;
+      }, 1180);
+    }
+
     function startWishRotation() {
       if (wishRotateTimer) clearInterval(wishRotateTimer);
       wishRotateTimer = setInterval(() => {
         if (manageModes.wishes || FAN_WISHES.length <= 6) return;
         wishRotateSec -= 1;
         if (wishRotateSec <= 0) {
-          pickRandomWishesBatch();
-          document.getElementById('shuffleWishesBtn').addEventListener('click', () => {
-      pickRandomWishesBatch();
-      renderWishes(true);
-    });
-    pickRandomWishesBatch();
-    renderWishes(true);
-    startWishRotation();
+          wishRotateSec = 20;
+          triggerCloudWishSwap();
         } else {
           const badge = document.getElementById('wishCountdownBadge');
           if (badge) badge.textContent = wishRotateSec + 's';
@@ -1932,7 +2276,11 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       }, 1000);
     }
 
-    function renderWishes(forceKeepBatch = false) {
+    document.getElementById('shuffleWishesBtn').addEventListener('click', () => {
+      triggerCloudWishSwap();
+    });
+
+    function renderWishes(forceKeepBatch = false, useCloudAnim = false) {
       const container = document.getElementById('wishesGrid');
       const cardColors = ['bg-[#fffcff]', 'bg-[#f0f9ff]', 'bg-[#fff2fb]', 'bg-[#f5efff]', 'bg-[#edfdf6]'];
       if (!forceKeepBatch || !wishBatch.length) {
@@ -1943,12 +2291,15 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       if (badge) {
         badge.textContent = manageModes.wishes ? '全部' : (FAN_WISHES.length <= 6 ? `${FAN_WISHES.length}条` : `${wishRotateSec}s`);
       }
+      const totalEl = document.getElementById('totalWishesCount');
+      if (totalEl) totalEl.textContent = String(FAN_WISHES.length);
 
+      const animClass = useCloudAnim ? 'wish-card-rise' : 'animate-pop';
       container.innerHTML = displayList.map((w, idx) => `
-        <article style="animation-delay:${(idx * 0.06).toFixed(2)}s" class="pixel-card animate-pop p-4 ${cardColors[idx % cardColors.length]} flex flex-col justify-between cursor-pointer" data-open-detail="wish" data-id="${w.id}">
+        <article style="animation-delay:${(idx * 0.06).toFixed(2)}s" class="pixel-card ${animClass} p-4 ${cardColors[idx % cardColors.length]} flex flex-col justify-between cursor-pointer" data-open-detail="wish" data-id="${w.id}">
           <div>
-            <p class="text-sm text-[#5e2748] leading-relaxed">“${w.text}”</p>
-            ${w.textEn ? `<p class="en-sub text-[#8c4a73] mt-1">“${w.textEn}”</p>` : ''}
+            <p class="text-sm text-[#5e2748] leading-relaxed line-clamp-5">“${w.text}”</p>
+            ${w.textEn ? `<p class="en-sub text-[#8c4a73] mt-1 line-clamp-3">“${w.textEn}”</p>` : ''}
           </div>
           <div class="mt-4 pt-2 border-t-2 border-dashed border-[#f2c4df] flex items-center justify-between text-xs text-[#8c4a73]">
             <span>From · ${w.author}</span>
@@ -1962,7 +2313,47 @@ I'll keep working hard to always show new sides of myself and even cooler stages
           ` : ''}
         </article>
       `).join('');
+
+      if (!allWishesModal.classList.contains('hidden')) renderAllWishesModal();
     }
+
+    const allWishesModal = document.getElementById('allWishesModal');
+    function renderAllWishesModal() {
+      const list = document.getElementById('allWishesList');
+      const countEl = document.getElementById('allWishesModalCount');
+      if (countEl) countEl.textContent = String(FAN_WISHES.length);
+      const cardColors = ['bg-[#fffcff]', 'bg-[#f0f9ff]', 'bg-[#fff2fb]', 'bg-[#f5efff]', 'bg-[#edfdf6]'];
+      list.innerHTML = FAN_WISHES.map((w, idx) => `
+        <article class="pixel-card p-4 ${cardColors[idx % cardColors.length]} flex flex-col justify-between">
+          <div>
+            <p class="text-sm text-[#5e2748] leading-relaxed whitespace-pre-line">“${w.text}”</p>
+            ${w.textEn ? `<p class="en-sub text-[#8c4a73] mt-1.5 whitespace-pre-line">“${w.textEn}”</p>` : ''}
+          </div>
+          <div class="mt-3 pt-2 border-t-2 border-dashed border-[#f2c4df] flex items-center justify-between text-xs text-[#8c4a73]">
+            <span>From · ${w.author}</span>
+            <span>${w.date}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('openAllWishesBtn').addEventListener('click', () => {
+      renderAllWishesModal();
+      allWishesModal.classList.remove('hidden');
+    });
+    document.getElementById('closeAllWishesBtn').addEventListener('click', () => allWishesModal.classList.add('hidden'));
+    allWishesModal.addEventListener('click', e => { if (e.target === allWishesModal) allWishesModal.classList.add('hidden'); });
+
+    const wishTextInputEl = document.getElementById('wishTextInput');
+    const wishCharCountEl = document.getElementById('wishCharCount');
+    if (wishTextInputEl && wishCharCountEl) {
+      wishTextInputEl.addEventListener('input', () => {
+        wishCharCountEl.textContent = `${wishTextInputEl.value.length} / 600`;
+      });
+    }
+
+    pickRandomWishesBatch();
+    startWishRotation();
 
     function renderPlaylist() {
       const list = document.getElementById('playlistEl');
@@ -2776,6 +3167,9 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         const i = TIKTOK_VIDEOS.findIndex(x => x.id === id);
         if (i !== -1) TIKTOK_VIDEOS.splice(i, 1);
         if (playingTikTokId === id) playingTikTokId = null;
+      } else if (category === 'survey') {
+        const i = SURVEY_RESULTS.findIndex(x => x.id === id);
+        if (i !== -1) SURVEY_RESULTS.splice(i, 1);
       } else if (category === 'keywords') {
         const i = WORD_CLOUD_DATA.findIndex(x => x.id === id);
         if (i !== -1) WORD_CLOUD_DATA.splice(i, 1);
@@ -2794,6 +3188,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       if (category === 'wvs') renderWvs();
       if (category === 'bubble') renderBubble();
       if (category === 'tiktok') renderTikTok();
+      if (category === 'survey') renderSurvey();
       if (category === 'keywords') renderWordCloud();
       if (category === 'wishes') renderWishes();
       if (category === 'track') renderPlaylist();
@@ -2815,6 +3210,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         if (cat === 'wvs') renderWvs();
         if (cat === 'bubble') renderBubble();
         if (cat === 'tiktok') renderTikTok();
+        if (cat === 'survey') renderSurvey();
         if (cat === 'keywords') renderWordCloud();
         if (cat === 'wishes') renderWishes();
         return;
@@ -2831,7 +3227,8 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         e.stopPropagation();
         const cat = editBtn.getAttribute('data-edit-item');
         const eid = editBtn.getAttribute('data-id');
-        if (cat === 'keywords') openKwEditor(eid);
+        if (cat === 'survey') openSurveyEditor(eid);
+        else if (cat === 'keywords') openKwEditor(eid);
         else if (cat === 'wishes') openWishEditor(eid);
         else openPostEditor(cat, eid);
         return;
@@ -3006,6 +3403,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
           bubble: cleanMedia(BUBBLE_ITEMS),
           tiktok: cleanTikTok,
           wishes: FAN_WISHES,
+          survey: SURVEY_RESULTS,
           keywords: WORD_CLOUD_DATA,
           tracks: cleanTracks
         };
@@ -3036,6 +3434,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         if (Array.isArray(data.bubble)) { BUBBLE_ITEMS.length = 0; BUBBLE_ITEMS.push(...data.bubble); }
         if (Array.isArray(data.tiktok)) { TIKTOK_VIDEOS.length = 0; TIKTOK_VIDEOS.push(...data.tiktok); }
         if (Array.isArray(data.wishes)) { FAN_WISHES.length = 0; FAN_WISHES.push(...data.wishes); pickRandomWishesBatch(); }
+        if (Array.isArray(data.survey)) { SURVEY_RESULTS.length = 0; SURVEY_RESULTS.push(...data.survey); renderSurvey(); }
         if (Array.isArray(data.keywords)) { WORD_CLOUD_DATA.length = 0; WORD_CLOUD_DATA.push(...data.keywords); renderWordCloud(); }
         if (Array.isArray(data.tracks) && data.tracks.length) {
           tracks.length = 0;
@@ -3051,6 +3450,62 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         // Fallback silently to built-in data if data.json is not yet published
       }
     }
+
+    // ==================== 问卷结果 博主编辑逻辑 ====================
+    const surveyEditorModal = document.getElementById('surveyEditorModal');
+    let editingSurveyId = null;
+
+    function openSurveyEditor(id = null) {
+      editingSurveyId = id;
+      const item = id ? SURVEY_RESULTS.find(x => x.id === id) : null;
+      document.getElementById('surveyEditorTitle').innerHTML = item
+        ? '✏️ 编辑问卷结果 <span class="en-sub">Edit Survey</span>'
+        : '＋ 新增问卷结果 <span class="en-sub">New Survey</span>';
+      document.getElementById('svTitleInput').value = item ? item.title : '';
+      document.getElementById('svTitleEnInput').value = item ? (item.titleEn || '') : '';
+      document.getElementById('svSampleInput').value = item ? (item.sample || '') : '';
+      document.getElementById('svOptionsInput').value = item
+        ? (item.options || []).map(o => `${o.label} | ${o.pct}`).join('\n')
+        : '';
+      document.getElementById('svNoteInput').value = item ? (item.note || '') : '';
+      surveyEditorModal.classList.remove('hidden');
+    }
+
+    function closeSurveyEditor() { surveyEditorModal.classList.add('hidden'); editingSurveyId = null; }
+    document.getElementById('openAddSurveyBtn').addEventListener('click', () => openSurveyEditor(null));
+    document.getElementById('closeSurveyEditorBtn').addEventListener('click', closeSurveyEditor);
+    document.getElementById('cancelSurveyEditorBtn').addEventListener('click', closeSurveyEditor);
+    surveyEditorModal.addEventListener('click', e => { if (e.target === surveyEditorModal) closeSurveyEditor(); });
+
+    document.getElementById('surveyEditorForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const title = document.getElementById('svTitleInput').value.trim();
+      if (!title) return;
+      const titleEn = document.getElementById('svTitleEnInput').value.trim();
+      const sample = document.getElementById('svSampleInput').value.trim();
+      const note = document.getElementById('svNoteInput').value.trim();
+      const options = document.getElementById('svOptionsInput').value
+        .split(/\r?\n/)
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => {
+          const parts = line.split('|');
+          const label = (parts[0] || '').trim();
+          const pct = Math.max(0, Math.min(100, Number(String(parts[1] || '0').replace('%', '').trim()) || 0));
+          return { label, pct };
+        })
+        .filter(o => o.label);
+
+      if (editingSurveyId) {
+        const item = SURVEY_RESULTS.find(x => x.id === editingSurveyId);
+        if (item) { item.title = title; item.titleEn = titleEn; item.sample = sample; item.note = note; item.options = options; }
+      } else {
+        SURVEY_RESULTS.push({ id: 'sv_' + Date.now(), title, titleEn, sample, note, options });
+      }
+      saveArchiveState();
+      renderSurvey();
+      closeSurveyEditor();
+    });
 
     // ==================== 关键词词云 & 粉丝留言 博主编辑逻辑 ====================
     const keywordEditorModal = document.getElementById('keywordEditorModal');
@@ -3139,6 +3594,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
     renderWvs();
     renderBubble();
     renderTikTok();
+    renderSurvey();
     renderWordCloud();
     renderWishes();
     renderPlaylist();
@@ -3154,7 +3610,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         else localStorage.removeItem(ADMIN_KEY);
       } catch (e) {}
       if (!unlocked) {
-        manageModes = { wvs: false, bubble: false, tiktok: false, keywords: false, wishes: false };
+        manageModes = { wvs: false, bubble: false, tiktok: false, survey: false, keywords: false, wishes: false };
         document.querySelectorAll('[data-toggle-manage]').forEach(btn => {
           btn.classList.remove('bg-[#c94a8b]', 'text-white');
           btn.classList.add('bg-white', 'text-[#9c326d]');
@@ -3163,6 +3619,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         renderWvs();
         renderBubble();
         renderTikTok();
+        renderSurvey();
         renderWordCloud();
         renderWishes();
       }
