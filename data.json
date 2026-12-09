@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T01:43:03.761Z",
+  "updatedAt": "2026-12-09T01:44:00.878Z",
   "wvs": [
     {
       "id": "wvs_261115",
@@ -734,6 +734,40 @@
           "type": "image",
           "url": "images/uploads/1796779201446_0722.jpg",
           "name": "0722.jpg"
+        }
+      ]
+    },
+    {
+      "id": "bb_1796780608697",
+      "type": "video",
+      "icon": "🎬",
+      "date": "2026.06.23",
+      "title": "0622setlog",
+      "titleEn": "",
+      "fullText": "",
+      "url": "https://www.bilibili.com/",
+      "media": [
+        {
+          "type": "video",
+          "url": "images/uploads/1796780627960_0623.mp4",
+          "name": "0623.mp4"
+        }
+      ]
+    },
+    {
+      "id": "bb_1796780625647",
+      "type": "video",
+      "icon": "🎬",
+      "date": "2026.06.28",
+      "title": "0625setlog",
+      "titleEn": "",
+      "fullText": "",
+      "url": "https://www.bilibili.com/",
+      "media": [
+        {
+          "type": "video",
+          "url": "images/uploads/1796780634233_0625.mp4",
+          "name": "0625.mp4"
         }
       ]
     }
