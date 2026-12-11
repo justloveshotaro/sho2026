@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T14:28:23.124Z",
+  "updatedAt": "2026-12-11T14:30:09.211Z",
   "wvs": [
     {
       "id": "wvs_261115",
@@ -1736,34 +1736,6 @@
       ]
     },
     {
-      "id": "wvs_1796998360001",
-      "date": "2026.12.08",
-      "title": "2026.12.08",
-      "titleEn": "",
-      "fullText": "",
-      "url": "https://weverse.io/",
-      "media": [
-        {
-          "type": "image",
-          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22320%22%20viewBox%3D%220%200%20480%20320%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffd6ee%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffeef8%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpattern%20id%3D%22dots%22%20width%3D%2216%22%20height%3D%2216%22%20patternUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%224%22%20cy%3D%224%22%20r%3D%221.5%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpattern%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23dots)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%22440%22%20height%3D%22280%22%20rx%3D%2214%22%20fill%3D%22rgba(255%2C255%2C255%2C0.42)%22%20stroke%3D%22%23b34280%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22145%22%20text-anchor%3D%22middle%22%20font-size%3D%2264%22%3E%F0%9F%92%8C%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22205%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20fill%3D%22%2363244b%22%3E2026.12.08%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22236%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20fill%3D%22%238c4a73%22%3E2026.12.08%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"
-        }
-      ]
-    },
-    {
-      "id": "wvs_1796998404168",
-      "date": "2026.12.08",
-      "title": "2026.12.08",
-      "titleEn": "",
-      "fullText": "",
-      "url": "https://weverse.io/",
-      "media": [
-        {
-          "type": "image",
-          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22320%22%20viewBox%3D%220%200%20480%20320%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffd6ee%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffeef8%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpattern%20id%3D%22dots%22%20width%3D%2216%22%20height%3D%2216%22%20patternUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%224%22%20cy%3D%224%22%20r%3D%221.5%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpattern%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23dots)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%22440%22%20height%3D%22280%22%20rx%3D%2214%22%20fill%3D%22rgba(255%2C255%2C255%2C0.42)%22%20stroke%3D%22%23b34280%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22145%22%20text-anchor%3D%22middle%22%20font-size%3D%2264%22%3E%F0%9F%92%8C%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22205%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20fill%3D%22%2363244b%22%3E2026.12.08%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22236%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20fill%3D%22%238c4a73%22%3E2026.12.08%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"
-        }
-      ]
-    },
-    {
       "id": "wvs_1796998485235",
       "date": "2026.01.28",
       "title": "今天到达了之后 做了All of You的准备工作",
@@ -1980,136 +1952,6 @@
           "type": "image",
           "url": "images/uploads/1796999009690_weverse_20261211222033_3427277820.jpeg",
           "name": "weverse_20261211222033_3427277820.jpeg"
-        }
-      ]
-    },
-    {
-      "id": "wvs_1796999188078",
-      "date": "2026.01.03",
-      "title": "B cut ㅎㅎ 那时候没上传的 ㅎㅎ ​​​",
-      "titleEn": "",
-      "fullText": "B 컷 ㅎㅎ 그때 안 올렸던거 ㅎㅎ\n2025 👋👋 2026🫶",
-      "url": "https://weverse.io/",
-      "media": [
-        {
-          "type": "image",
-          "url": "images/uploads/1796999191414_weverse_20261211222407_2778818720.jpeg",
-          "name": "weverse_20261211222407_2778818720.jpeg"
-        },
-        {
-          "type": "image",
-          "url": "images/uploads/1796999195833_weverse_20261211222407_1952327161.jpeg",
-          "name": "weverse_20261211222407_1952327161.jpeg"
-        },
-        {
-          "type": "image",
-          "url": "images/uploads/1796999199306_weverse_20261211222409_3119863357.jpeg",
-          "name": "weverse_20261211222409_3119863357.jpeg"
-        },
-        {
-          "type": "image",
-          "url": "images/uploads/1796999203843_weverse_20261211222410_2190768118.jpeg",
-          "name": "weverse_20261211222410_2190768118.jpeg"
-        },
-        {
-          "type": "image",
-          "url": "images/uploads/1796999207998_weverse_20261211222410_3278607081.jpeg",
-          "name": "weverse_20261211222410_3278607081.jpeg"
-        },
-        {
-          "type": "image",
-          "url": "images/uploads/1796999212211_weverse_20261211222411_1086117674.jpeg",
-          "name": "weverse_20261211222411_1086117674.jpeg"
-        },
-        {
-          "type": "image",
-          "url": "images/uploads/1796999216591_weverse_20261211222415_745439516.jpeg",
-          "name": "weverse_20261211222415_745439516.jpeg"
-        },
-        {
-          "type": "image",
-          "url": "images/uploads/1796999221294_weverse_20261211222415_665592516.jpeg",
-          "name": "weverse_20261211222415_665592516.jpeg"
-        },
-        {
-          "type": "video",
-          "url": "images/uploads/1796999225717_weverse_20261211222414_493013.mp4",
-          "name": "weverse_20261211222414_493013.mp4"
-        },
-        {
-          "type": "image",
-          "url": "images/uploads/1796999230763_weverse_20261211222417_1613592464.jpeg",
-          "name": "weverse_20261211222417_1613592464.jpeg"
-        },
-        {
-          "type": "image",
-          "url": "images/uploads/1796999234416_weverse_20261211222416_2758480057.jpeg",
-          "name": "weverse_20261211222416_2758480057.jpeg"
-        },
-        {
-          "type": "image",
-          "url": "images/uploads/1796999237728_weverse_20261211222421_466317452.jpeg",
-          "name": "weverse_20261211222421_466317452.jpeg"
-        },
-        {
-          "type": "image",
-          "url": "images/uploads/1796999241174_weverse_20261211222420_3123756079.jpeg",
-          "name": "weverse_20261211222420_3123756079.jpeg"
-        },
-        {
-          "type": "image",
-          "url": "images/uploads/1796999245363_weverse_20261211222418_4120887738.jpeg",
-          "name": "weverse_20261211222418_4120887738.jpeg"
-        },
-        {
-          "type": "image",
-          "url": "images/uploads/1796999250385_weverse_20261211222423_2464135244.jpeg",
-          "name": "weverse_20261211222423_2464135244.jpeg"
-        },
-        {
-          "type": "image",
-          "url": "images/uploads/1796999253590_weverse_20261211222423_3094521819.jpeg",
-          "name": "weverse_20261211222423_3094521819.jpeg"
-        },
-        {
-          "type": "image",
-          "url": "images/uploads/1796999258170_weverse_20261211222422_2067849258.jpeg",
-          "name": "weverse_20261211222422_2067849258.jpeg"
-        },
-        {
-          "type": "image",
-          "url": "images/uploads/1796999262367_weverse_20261211222426_1890893641.jpeg",
-          "name": "weverse_20261211222426_1890893641.jpeg"
-        },
-        {
-          "type": "image",
-          "url": "images/uploads/1796999267897_weverse_20261211222425_3261497592.jpeg",
-          "name": "weverse_20261211222425_3261497592.jpeg"
-        },
-        {
-          "type": "image",
-          "url": "images/uploads/1796999271994_weverse_20261211222424_3435464304.jpeg",
-          "name": "weverse_20261211222424_3435464304.jpeg"
-        },
-        {
-          "type": "image",
-          "url": "images/uploads/1796999276355_weverse_20261211222428_486501013.jpeg",
-          "name": "weverse_20261211222428_486501013.jpeg"
-        },
-        {
-          "type": "video",
-          "url": "images/uploads/1796999280720_weverse_20261211222430_1664967760.mp4",
-          "name": "weverse_20261211222430_1664967760.mp4"
-        },
-        {
-          "type": "image",
-          "url": "images/uploads/1796999290723_weverse_20261211222428_4083784801.jpeg",
-          "name": "weverse_20261211222428_4083784801.jpeg"
-        },
-        {
-          "type": "video",
-          "url": "images/uploads/1796999297594_weverse_20261211222444_3005690606.mp4",
-          "name": "weverse_20261211222444_3005690606.mp4"
         }
       ]
     }
