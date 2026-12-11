@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T12:55:21.772Z",
+  "updatedAt": "2026-12-11T12:56:24.233Z",
   "wvs": [
     {
       "id": "wvs_261115",
@@ -422,7 +422,48 @@
       "titleEn": "",
       "fullText": "New name ((:ShotRaro",
       "url": "https://weverse.io/riize/fanpost/4-239588613",
-      "media": []
+      "media": [
+        {
+          "type": "image",
+          "url": "images/uploads/1796993749580_weverse_20261211152920_3108086754.jpeg",
+          "name": "weverse_20261211152920_3108086754.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796993754289_weverse_20261211152916_3071307799.jpeg",
+          "name": "weverse_20261211152916_3071307799.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796993759452_weverse_20261211152917_23998777.jpeg",
+          "name": "weverse_20261211152917_23998777.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796993765018_weverse_20261211152917_2118133621.jpeg",
+          "name": "weverse_20261211152917_2118133621.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796993768666_weverse_20261211152918_4287573525.jpeg",
+          "name": "weverse_20261211152918_4287573525.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796993773014_weverse_20261211152920_3894154165.jpeg",
+          "name": "weverse_20261211152920_3894154165.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796993775937_weverse_20261211152922_2621522169.jpeg",
+          "name": "weverse_20261211152922_2621522169.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796993779662_weverse_20261211152925_789508171.jpeg",
+          "name": "weverse_20261211152925_789508171.jpeg"
+        }
+      ]
     },
     {
       "id": "wvs_1796744687340",
