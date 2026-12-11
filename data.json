@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T07:56:38.802Z",
+  "updatedAt": "2026-12-11T12:55:21.772Z",
   "wvs": [
     {
       "id": "wvs_261115",
@@ -342,7 +342,48 @@
       "titleEn": "",
       "fullText": "OSAKA🗼🛩️🐙",
       "url": "https://weverse.io/riize/fanpost/2-179703854",
-      "media": []
+      "media": [
+        {
+          "type": "image",
+          "url": "images/uploads/1796993689893_weverse_20261211153027_2121990294.jpeg",
+          "name": "weverse_20261211153027_2121990294.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796993693795_weverse_20261211153028_6367766.jpeg",
+          "name": "weverse_20261211153028_6367766.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796993697217_weverse_20261211153029_2269516519.jpeg",
+          "name": "weverse_20261211153029_2269516519.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796993700881_weverse_20261211153030_3106296810.jpeg",
+          "name": "weverse_20261211153030_3106296810.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796993704457_weverse_20261211153031_1099579078.jpeg",
+          "name": "weverse_20261211153031_1099579078.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796993708163_weverse_20261211153032_1519940679.jpeg",
+          "name": "weverse_20261211153032_1519940679.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796993711819_weverse_20261211153034_4144850593.jpeg",
+          "name": "weverse_20261211153034_4144850593.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796993718721_weverse_20261211153035_3011060449.jpeg",
+          "name": "weverse_20261211153035_3011060449.jpeg"
+        }
+      ]
     },
     {
       "id": "wvs_1796744583860",
