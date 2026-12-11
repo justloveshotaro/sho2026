@@ -413,39 +413,27 @@
       border: 2px solid var(--outline);
       border-radius: 6px;
     }
-    /* Cloud-rising transition for wishes batch swap */
-    @keyframes cloudCurtainRise {
-      0% { transform: translateY(115%) scale(0.96); opacity: 0; }
-      20% { opacity: 1; }
-      48% { transform: translateY(-4%) scale(1.05); opacity: 1; }
-      82% { opacity: 0.95; }
-      100% { transform: translateY(-120%) scale(1.02); opacity: 0; }
+    /* Pixel Bubble Chat upward scroll for To SHOTARO */
+    @keyframes bubbleChatScrollUp {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
     }
 
-    @keyframes wishFloatUp {
-      0% { opacity: 0; transform: translateY(20px) scale(0.97); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .wish-cloud-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 20;
-      pointer-events: none;
-      opacity: 0;
-      transform: translateY(115%);
+    .bubble-chat-track {
       display: flex;
-      align-items: center;
-      justify-content: center;
+      flex-direction: column;
+      gap: 14px;
+      animation: bubbleChatScrollUp var(--chat-scroll-dur, 42s) linear infinite;
     }
 
-    .wish-cloud-overlay.is-rising {
-      animation: cloudCurtainRise 1.15s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+    .bubble-chat-viewport:hover .bubble-chat-track,
+    .bubble-chat-viewport:active .bubble-chat-track {
+      animation-play-state: paused;
     }
 
-    .wish-card-rise {
-      opacity: 0;
-      animation: wishFloatUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .bubble-chat-track.is-paused {
+      animation: none;
+      transform: none;
     }
   </style>
 </head>
@@ -781,7 +769,7 @@
     </div>
   </section>
 
-  <!-- ==================== 7. LOVE 粉丝祝福板块（中英双语） ==================== -->
+  <!-- ==================== 7. LOVE 粉丝祝福板块（像素 Bubble 聊天窗风格） ==================== -->
   <section id="wishes" class="max-w-5xl mx-auto px-4 pt-8 pb-24 scroll-mt-16">
     <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
       <div>
@@ -792,26 +780,42 @@
         </h2>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <button id="shuffleWishesBtn" type="button" class="pixel-btn bg-[#fff2a6] text-[#63244b] px-3 py-2 text-xs" title="立即换下一批随机留言">
-          🔀 换一批 <span id="wishCountdownBadge" class="en-sub">20s</span>
-        </button>
-        <button id="openWishFormBtn" type="button" class="pixel-btn bg-gradient-to-r from-[#87d9ff] to-[#a79bff] text-white px-4 py-2 text-xs sm:text-sm">
+        <button id="openWishFormBtn" type="button" class="pixel-btn bg-gradient-to-r from-[#ff8ed4] to-[#b388ff] text-white px-4 py-2 text-xs sm:text-sm">
           ✍️ 写下我的祝福 <span class="en-sub">Write a Wish</span>
         </button>
         <button type="button" data-toggle-manage="wishes" class="admin-only manage-toggle-btn pixel-btn bg-white text-[#9c326d] px-3 py-2 text-xs">✏️ 编辑/删除 <span class="en-sub">Manage</span></button>
       </div>
     </div>
 
-    <div id="wishesStage" class="relative overflow-hidden rounded-2xl min-h-[210px] p-1">
-      <div id="wishesCloudOverlay" class="wish-cloud-overlay" aria-hidden="true">
-        <div class="w-full h-full flex items-center justify-around px-2">
-          <div class="px-5 py-4 rounded-full bg-white/95 border-[3px] border-[#b34280] shadow-[0_8px_0_#f7cde5] text-4xl sm:text-5xl">🦦</div>
-          <div class="px-7 py-5 rounded-full bg-[#fff5fc]/95 border-[3px] border-[#b34280] shadow-[0_10px_0_#ffc8eb] text-4xl sm:text-5xl -mt-6">🧋✨</div>
-          <div class="px-5 py-4 rounded-full bg-white/95 border-[3px] border-[#b34280] shadow-[0_8px_0_#f7cde5] text-4xl sm:text-5xl mt-4">🐶</div>
-          <div class="hidden sm:block px-6 py-4 rounded-full bg-[#fff9fc]/95 border-[3px] border-[#b34280] shadow-[0_8px_0_#ffd6ee] text-4xl sm:text-5xl -mt-3">🦦🧋</div>
+    <!-- 像素融合版 Bubble 聊天框 -->
+    <div class="pixel-box overflow-hidden bg-[#fff9fc] max-w-3xl mx-auto">
+      <!-- 顶部聊天室标题栏 -->
+      <div class="bg-gradient-to-r from-[#fff8fc] via-[#ffeef8] to-[#f4ecff] border-b-[3px] border-[#b34280] px-4 py-2.5 flex items-center justify-between">
+        <span class="text-base text-[#9c326d] select-none" aria-hidden="true">‹</span>
+        <div class="text-center leading-tight">
+          <div class="text-sm sm:text-base text-[#63244b]">타로짱 😊 <span class="text-xs text-[#9c326d]">· To SHOTARO</span></div>
+          <div class="text-[11px] text-[#8c4a73] mt-0.5 flex items-center justify-center gap-1">
+            <span class="italic font-bold text-[#9c6ad6]">bubble</span>
+            <span>🩷</span>
+            <span id="bubbleMsgCountBadge">+ 0</span>
+          </div>
         </div>
+        <button id="bubbleSearchAllBtn" type="button" class="pixel-btn bg-white px-2 py-1 text-xs text-[#9c326d]" title="查看全部留言">🔍</button>
       </div>
-      <div id="wishesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- 聊天消息滚动区（悬停自动暂停方便阅读） -->
+      <div id="wishesChatViewport" class="bubble-chat-viewport h-[430px] sm:h-[490px] overflow-hidden relative bg-gradient-to-b from-[#f3ecfa] via-[#f9eff8] to-[#fff5fb] px-3.5 sm:px-5 py-4">
+        <div id="wishesGrid" class="bubble-chat-track"></div>
+      </div>
+
+      <!-- 底部模拟输入框（点击直接写留言） -->
+      <div id="bubbleBottomInputBar" role="button" tabindex="0" class="bg-white border-t-[3px] border-[#b34280] px-3.5 py-2.5 flex items-center gap-2.5 cursor-pointer hover:bg-[#fff7fc] transition">
+        <div class="flex-1 bg-[#f8f2fb] border-2 border-[#e5c2eb] rounded-full px-3.5 py-1.5 text-xs text-[#9b7490] truncate">
+          点击这里，给将太郎发一条泡泡留言吧... (Click to write a wish)
+        </div>
+        <span class="text-lg select-none" aria-hidden="true">😊</span>
+        <span class="pixel-btn bg-[#ff8ed4] text-white px-2.5 py-1 text-xs">➤</span>
+      </div>
     </div>
 
     <div class="mt-6 text-center">
@@ -1312,6 +1316,10 @@
           <textarea id="weTextInput" rows="3" required class="w-full px-2.5 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs"></textarea>
         </div>
         <div>
+          <label class="block text-xs text-[#63244b] mb-1">韩语翻译 (可选)</label>
+          <textarea id="weTextKoInput" rows="2" class="w-full px-2.5 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs"></textarea>
+        </div>
+        <div>
           <label class="block text-xs text-[#63244b] mb-1">英文翻译 (可选)</label>
           <textarea id="weTextEnInput" rows="2" class="w-full px-2.5 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs"></textarea>
         </div>
@@ -1705,14 +1713,51 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       { id: 'w8', word: '双向奔赴', en: 'Mutual Love', size: 'text-sm sm:text-base px-3.5 py-1.5', color: 'bg-[#f4d6ff]', votes: 455, desc: '未来请也和酱丝一路同行，一起走向更大的舞台。', descEn: 'Walking side by side toward even bigger stages ahead.' }
     ];
 
+    const DEFAULT_WISH_KO_MAP = {
+      f1: {
+        textKo: '무대로 가장 힘들었던 날들을 함께해 줘서 고마워, 새해에도 건강하게 즐겁게 노래하고 춤추자!',
+        textEn: 'Thank you for accompanying me through my hardest days with your stage; in the new year too, stay healthy and happily sing and dance!'
+      },
+      f2: {
+        textKo: '드디어 오프라인에서 만났어! 실물이 화면보다 만 배는 더 빛나, 도쿄돔에서 만나!',
+        textEn: 'Finally met you offline! You shine ten thousand times brighter in person than on screen—see you at Tokyo Dome!'
+      },
+      f3: {
+        textKo: '일 년 내내 고생하며 정리해 준 업로더분께 감사하고, 우리 최고의 쇼타로도 영원히 자유롭고 순탄하길 바라!',
+        textEn: 'Thank you to the archivist for your hard work organizing all year, and may our best Shotaro always be free and have everything go smoothly!'
+      },
+      f4: {
+        textKo: '앞으로 어디든 불편하면 버블에 꼭 이야기해 줘, 그래도 무엇보다 네가 영원히 평안하고 무탈하길 바라!',
+        textEn: 'In the future, if anything feels uncomfortable, be sure to tell us on Bubble—though even more, I hope you are always safe and well!'
+      },
+      f5: {
+        textKo: '제때 밥 먹고 푹 자고 너무 큰 부담 갖지 않았으면 좋겠어, 쟝스는 늘 네 뒤에 있어~',
+        textEn: 'I hope you eat on time, sleep well, and don\'t feel too much pressure—your fans are always right behind you~'
+      },
+      f6: {
+        textKo: '수고했어 쇼타로! 머리 쓰다듬으며 잘했다고 말해 줄게, 내년에도 계속 함께 꽃길 걷자!',
+        textEn: 'You worked hard, Shotaro! Patting your head to say you did well—let\'s keep walking the flower road together next year!'
+      }
+    };
+
     let FAN_WISHES = [
-      { id: 'f1', author: '星星糖罐', date: '2026.12.01', text: '谢谢你用舞台陪我度过最累的日子，新的一年也要健健康康、开心唱歌跳舞呀！', textEn: 'Thank you for lighting up my toughest days—stay healthy and happy on stage!' },
-      { id: 'f2', author: '海风与气泡水', date: '2026.12.03', text: '终于在线下见到你了！真人比屏幕里还要闪耀一万倍，东京巨蛋见！', textEn: 'Finally saw you live—you shine ten thousand times brighter in person. See you at Tokyo Dome!' },
-      { id: 'f3', author: '凌晨两点听泡泡', date: '2026.12.05', text: '谢谢搬运博主一整年的辛苦整理，也祝我们最好的将太郎永远自由、顺遂！', textEn: 'Wishing our dearest Shotaro endless freedom, joy, and smooth days ahead!' },
-      { id: 'f4', author: '像素水獭007', date: '2026.12.06', text: '以后有任何不舒服都要乖乖在泡泡报备哦，但更希望你永远平平安安！', textEn: 'Always check in on Bubble if anything hurts—and most of all, stay safe!' },
-      { id: 'f5', author: '棉花糖云朵', date: '2026.12.07', text: '希望你按时吃饭、好好睡觉，不要有太大压力，酱丝一直都在你身后～', textEn: 'Eat well, sleep well, and never feel alone—we are always right behind you.' },
-      { id: 'f6', author: '芋泥波波冰', date: '2026.12.08', text: '辛苦啦将太郎！摸摸头说一句做得好，明年继续一起走花路吧！', textEn: 'You worked so hard, Shotaro! Pat your head—let\'s walk the flower road together!' }
+      { id: 'f1', author: '星星糖罐', date: '2026.12.01', text: '谢谢你用舞台陪我度过最累的日子，新的一年也要健健康康、开心唱歌跳舞呀！', ...DEFAULT_WISH_KO_MAP.f1 },
+      { id: 'f2', author: '海风与气泡水', date: '2026.12.03', text: '终于在线下见到你了！真人比屏幕里还要闪耀一万倍，东京巨蛋见！', ...DEFAULT_WISH_KO_MAP.f2 },
+      { id: 'f3', author: '凌晨两点听泡泡', date: '2026.12.05', text: '谢谢搬运博主一整年的辛苦整理，也祝我们最好的将太郎永远自由、顺遂！', ...DEFAULT_WISH_KO_MAP.f3 },
+      { id: 'f4', author: '像素水獭007', date: '2026.12.06', text: '以后有任何不舒服都要乖乖在泡泡报备哦，但更希望你永远平平安安！', ...DEFAULT_WISH_KO_MAP.f4 },
+      { id: 'f5', author: '棉花糖云朵', date: '2026.12.07', text: '希望你按时吃饭、好好睡觉，不要有太大压力，酱丝一直都在你身后～', ...DEFAULT_WISH_KO_MAP.f5 },
+      { id: 'f6', author: '芋泥波波冰', date: '2026.12.08', text: '辛苦啦将太郎！摸摸头说一句做得好，明年继续一起走花路吧！', ...DEFAULT_WISH_KO_MAP.f6 }
     ];
+
+    function enrichWishTranslations(list) {
+      list.forEach(w => {
+        const def = DEFAULT_WISH_KO_MAP[w.id];
+        if (def) {
+          if (!w.textKo) w.textKo = def.textKo;
+          if (!w.textEn) w.textEn = def.textEn;
+        }
+      });
+    }
 
     const CHIBI_QUOTES = [
       { zh: '嗨！我是栗子扣～开屏的年度报告会自动播放，也可以点顶部进度条切页哦 📖', en: 'Hi! I\'m Lizko—tap the top bars to jump between report chapters!' },
@@ -1772,7 +1817,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         if (Array.isArray(parsed.tracks) && parsed.tracks.length) { tracks.length = 0; tracks.push(...parsed.tracks); }
         if (Array.isArray(parsed.survey)) { SURVEY_RESULTS.length = 0; SURVEY_RESULTS.push(...parsed.survey); }
         if (Array.isArray(parsed.keywords)) { WORD_CLOUD_DATA.length = 0; WORD_CLOUD_DATA.push(...parsed.keywords); }
-        if (Array.isArray(parsed.wishes)) { FAN_WISHES.length = 0; FAN_WISHES.push(...parsed.wishes); }
+        if (Array.isArray(parsed.wishes)) { FAN_WISHES.length = 0; FAN_WISHES.push(...parsed.wishes); enrichWishTranslations(FAN_WISHES); }
       } catch (e) {}
     }
     loadArchiveState();
@@ -2285,106 +2330,70 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       document.getElementById('selectedWordVotes').textContent = active.votes;
     }
 
-    let wishBatch = [];
-    let wishRotateSec = 20;
-    let wishRotateTimer = null;
+    function pickRandomWishesBatch() {}
 
-    function pickRandomWishesBatch(forceFirstId = null) {
-      if (FAN_WISHES.length <= 6) {
-        wishBatch = [...FAN_WISHES];
-      } else {
-        const pool = [...FAN_WISHES];
-        for (let i = pool.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [pool[i], pool[j]] = [pool[j], pool[i]];
-        }
-        if (forceFirstId) {
-          const idx = pool.findIndex(x => x.id === forceFirstId);
-          if (idx > 0) {
-            const [picked] = pool.splice(idx, 1);
-            pool.unshift(picked);
-          }
-        }
-        wishBatch = pool.slice(0, 6);
-      }
-      wishRotateSec = 20;
-    }
-
-    let isCloudSwapping = false;
-    function triggerCloudWishSwap() {
-      if (isCloudSwapping) return;
-      const overlay = document.getElementById('wishesCloudOverlay');
-      if (!overlay) {
-        pickRandomWishesBatch();
-        renderWishes(true, true);
-        return;
-      }
-      isCloudSwapping = true;
-      overlay.classList.remove('is-rising');
-      void overlay.offsetWidth;
-      overlay.classList.add('is-rising');
-      setTimeout(() => {
-        pickRandomWishesBatch();
-        renderWishes(true, true);
-      }, 430);
-      setTimeout(() => {
-        overlay.classList.remove('is-rising');
-        isCloudSwapping = false;
-      }, 1180);
-    }
-
-    function startWishRotation() {
-      if (wishRotateTimer) clearInterval(wishRotateTimer);
-      wishRotateTimer = setInterval(() => {
-        if (manageModes.wishes || FAN_WISHES.length <= 6) return;
-        wishRotateSec -= 1;
-        if (wishRotateSec <= 0) {
-          wishRotateSec = 20;
-          triggerCloudWishSwap();
-        } else {
-          const badge = document.getElementById('wishCountdownBadge');
-          if (badge) badge.textContent = wishRotateSec + 's';
-        }
-      }, 1000);
-    }
-
-    document.getElementById('shuffleWishesBtn').addEventListener('click', () => {
-      triggerCloudWishSwap();
-    });
-
-    function renderWishes(forceKeepBatch = false, useCloudAnim = false) {
+    function renderWishes() {
       const container = document.getElementById('wishesGrid');
-      const cardColors = ['bg-[#fffcff]', 'bg-[#f0f9ff]', 'bg-[#fff2fb]', 'bg-[#f5efff]', 'bg-[#edfdf6]'];
-      if (!forceKeepBatch || !wishBatch.length) {
-        if (!wishBatch.length) pickRandomWishesBatch();
-      }
-      const displayList = manageModes.wishes ? FAN_WISHES : wishBatch;
-      const badge = document.getElementById('wishCountdownBadge');
-      if (badge) {
-        badge.textContent = manageModes.wishes ? '全部' : (FAN_WISHES.length <= 6 ? `${FAN_WISHES.length}条` : `${wishRotateSec}s`);
-      }
+      const viewport = document.getElementById('wishesChatViewport');
       const totalEl = document.getElementById('totalWishesCount');
+      const headerBadge = document.getElementById('bubbleMsgCountBadge');
       if (totalEl) totalEl.textContent = String(FAN_WISHES.length);
+      if (headerBadge) headerBadge.textContent = `+ ${FAN_WISHES.length}`;
 
-      const animClass = useCloudAnim ? 'wish-card-rise' : 'animate-pop';
-      container.innerHTML = displayList.map((w, idx) => `
-        <article style="animation-delay:${(idx * 0.06).toFixed(2)}s" class="pixel-card ${animClass} p-4 ${cardColors[idx % cardColors.length]} flex flex-col justify-between cursor-pointer" data-open-detail="wish" data-id="${w.id}">
-          <div>
-            <p class="text-sm text-[#5e2748] leading-relaxed line-clamp-5">“${w.text}”</p>
-            ${w.textEn ? `<p class="en-sub text-[#8c4a73] mt-1 line-clamp-3">“${w.textEn}”</p>` : ''}
-          </div>
-          <div class="mt-4 pt-2 border-t-2 border-dashed border-[#f2c4df] flex items-center justify-between text-xs text-[#8c4a73]">
-            <span>From · ${w.author}</span>
-            <span>${w.date}</span>
-          </div>
-          ${manageModes.wishes ? `
-            <div class="mt-2.5 pt-2 border-t-2 border-dashed border-[#f2c4df] flex items-center justify-end gap-2">
-              <button type="button" data-edit-item="wishes" data-id="${w.id}" class="pixel-btn bg-[#fff2a6] text-[#63244b] px-2.5 py-1 text-[11px]">✏️ 编辑</button>
-              <button type="button" data-delete-item="wishes" data-id="${w.id}" class="pixel-btn bg-[#ffe3f4] text-[#c92a6a] px-2.5 py-1 text-[11px]">🗑️ 删除</button>
+      const avatars = ['🦦', '🧋', '🐶', '🩷', '⭐'];
+      const avatarBgs = ['bg-[#ffe3f4]', 'bg-[#fff2d6]', 'bg-[#e8f4ff]', 'bg-[#efe4ff]', 'bg-[#e2fbf0]'];
+
+      const renderRow = (w, idx) => {
+        const av = avatars[idx % avatars.length];
+        const avBg = avatarBgs[idx % avatarBgs.length];
+        return `
+          <div class="flex items-start gap-2.5">
+            <div class="w-9 h-9 rounded-full border-2 border-[#c94a8b] ${avBg} flex items-center justify-center text-base shrink-0 shadow-[2px_2px_0_#f2c4df]">${av}</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5 mb-1">
+                <span class="inline-block bg-gradient-to-r from-[#ff77be] to-[#a78bfa] text-white text-[10px] px-2 py-0.5 rounded-full leading-none">FAN</span>
+                <span class="text-xs text-[#63244b]">BRIIZE</span>
+              </div>
+              <div class="flex items-end gap-2">
+                <div data-open-detail="wish" data-id="${w.id}" class="bg-white border-2 border-[#e4b6d4] hover:border-[#b34280] rounded-2xl rounded-tl-xs px-3 py-2 shadow-[2px_2px_0_#f2c4df] max-w-[86%] cursor-pointer transition">
+                  <p class="text-[11px] sm:text-xs text-[#4e223d] leading-snug whitespace-pre-line">${w.text}</p>
+                  ${w.textKo ? `<p class="text-[10px] sm:text-[11px] text-[#7c3e68] leading-snug mt-1 whitespace-pre-line">${w.textKo}</p>` : ''}
+                  ${w.textEn ? `<p class="text-[10px] text-[#8c4a73] leading-snug mt-0.5 whitespace-pre-line">${w.textEn}</p>` : ''}
+                </div>
+                <span class="text-[10px] text-[#9b7490] shrink-0 pb-0.5">${w.date}</span>
+              </div>
+              ${manageModes.wishes ? `
+                <div class="mt-1.5 flex items-center gap-2">
+                  <button type="button" data-edit-item="wishes" data-id="${w.id}" class="pixel-btn bg-[#fff2a6] text-[#63244b] px-2.5 py-0.5 text-[11px]">✏️ 编辑</button>
+                  <button type="button" data-delete-item="wishes" data-id="${w.id}" class="pixel-btn bg-[#ffe3f4] text-[#c92a6a] px-2.5 py-0.5 text-[11px]">🗑️ 删除</button>
+                </div>
+              ` : ''}
             </div>
-          ` : ''}
-        </article>
-      `).join('');
+          </div>
+        `;
+      };
+
+      if (manageModes.wishes || FAN_WISHES.length === 0) {
+        if (viewport) {
+          viewport.classList.remove('overflow-hidden');
+          viewport.classList.add('overflow-y-auto');
+        }
+        container.classList.add('is-paused');
+        container.innerHTML = FAN_WISHES.length
+          ? FAN_WISHES.map((w, idx) => renderRow(w, idx)).join('')
+          : '<p class="text-center text-xs text-[#8c4a73] py-12">还没有留言，点击下方输入框写下第一条吧 ✨</p>';
+      } else {
+        if (viewport) {
+          viewport.classList.add('overflow-hidden');
+          viewport.classList.remove('overflow-y-auto');
+        }
+        container.classList.remove('is-paused');
+        const baseList = FAN_WISHES.length < 4 ? [...FAN_WISHES, ...FAN_WISHES, ...FAN_WISHES] : FAN_WISHES;
+        const doubled = [...baseList, ...baseList];
+        const durSec = Math.max(26, baseList.length * 6.5);
+        container.style.setProperty('--chat-scroll-dur', durSec.toFixed(1) + 's');
+        container.innerHTML = doubled.map((w, idx) => renderRow(w, idx)).join('');
+      }
 
       if (!allWishesModal.classList.contains('hidden')) renderAllWishesModal();
     }
@@ -2398,11 +2407,12 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       list.innerHTML = FAN_WISHES.map((w, idx) => `
         <article class="pixel-card p-4 ${cardColors[idx % cardColors.length]} flex flex-col justify-between">
           <div>
-            <p class="text-sm text-[#5e2748] leading-relaxed whitespace-pre-line">“${w.text}”</p>
-            ${w.textEn ? `<p class="en-sub text-[#8c4a73] mt-1.5 whitespace-pre-line">“${w.textEn}”</p>` : ''}
+            <p class="text-xs text-[#5e2748] leading-snug whitespace-pre-line">${w.text}</p>
+            ${w.textKo ? `<p class="text-[11px] text-[#7c3e68] leading-snug mt-1 whitespace-pre-line">${w.textKo}</p>` : ''}
+            ${w.textEn ? `<p class="text-[10px] text-[#8c4a73] leading-snug mt-0.5 whitespace-pre-line">${w.textEn}</p>` : ''}
           </div>
           <div class="mt-3 pt-2 border-t-2 border-dashed border-[#f2c4df] flex items-center justify-between text-xs text-[#8c4a73]">
-            <span>From · ${w.author}</span>
+            <span>From · BRIIZE</span>
             <span>${w.date}</span>
           </div>
         </article>
@@ -2424,8 +2434,11 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       });
     }
 
-    pickRandomWishesBatch();
-    startWishRotation();
+    document.getElementById('bubbleBottomInputBar').addEventListener('click', () => wishFormModal.classList.remove('hidden'));
+    document.getElementById('bubbleSearchAllBtn').addEventListener('click', () => {
+      renderAllWishesModal();
+      allWishesModal.classList.remove('hidden');
+    });
 
     function renderPlaylist() {
       const list = document.getElementById('playlistEl');
@@ -2641,9 +2654,9 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         const item = FAN_WISHES.find(x => x.id === id);
         if (!item) return;
         badge = 'LOVE · Fan Message';
-        title = `From ${item.author}`;
+        title = 'From · BRIIZE';
         meta = `${item.date}`;
-        body = item.textEn ? `${item.text}\n\n${item.textEn}` : item.text;
+        body = [item.text, item.textKo, item.textEn].filter(Boolean).join('\n\n');
         showMedia = false;
       }
 
@@ -3523,7 +3536,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         if (Array.isArray(data.wvs)) { WVS_POSTS.length = 0; WVS_POSTS.push(...data.wvs); }
         if (Array.isArray(data.bubble)) { BUBBLE_ITEMS.length = 0; BUBBLE_ITEMS.push(...data.bubble); }
         if (Array.isArray(data.tiktok)) { TIKTOK_VIDEOS.length = 0; TIKTOK_VIDEOS.push(...data.tiktok); }
-        if (Array.isArray(data.wishes)) { FAN_WISHES.length = 0; FAN_WISHES.push(...data.wishes); pickRandomWishesBatch(); }
+        if (Array.isArray(data.wishes)) { FAN_WISHES.length = 0; FAN_WISHES.push(...data.wishes); enrichWishTranslations(FAN_WISHES); pickRandomWishesBatch(); }
         if (Array.isArray(data.survey)) { SURVEY_RESULTS.length = 0; SURVEY_RESULTS.push(...data.survey); renderSurvey(); }
         if (Array.isArray(data.keywords)) { WORD_CLOUD_DATA.length = 0; WORD_CLOUD_DATA.push(...data.keywords); renderWordCloud(); }
         if (Array.isArray(data.tracks) && data.tracks.length) {
@@ -3654,6 +3667,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       document.getElementById('weAuthorInput').value = item.author || '';
       document.getElementById('weDateInput').value = item.date || '2026.12.08';
       document.getElementById('weTextInput').value = item.text || '';
+      document.getElementById('weTextKoInput').value = item.textKo || '';
       document.getElementById('weTextEnInput').value = item.textEn || '';
       wishEditorModal.classList.remove('hidden');
     }
@@ -3671,6 +3685,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       item.author = document.getElementById('weAuthorInput').value.trim();
       item.date = document.getElementById('weDateInput').value.trim();
       item.text = document.getElementById('weTextInput').value.trim();
+      item.textKo = document.getElementById('weTextKoInput').value.trim();
       item.textEn = document.getElementById('weTextEnInput').value.trim();
       saveArchiveState();
       renderWishes();
