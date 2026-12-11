@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T13:41:16.584Z",
+  "updatedAt": "2026-12-11T13:44:15.956Z",
   "wvs": [
     {
       "id": "wvs_261115",
@@ -1117,6 +1117,61 @@
           "type": "image",
           "url": "images/uploads/1796996470716_weverse_20261211213931_3067700362.jpeg",
           "name": "weverse_20261211213931_3067700362.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "wvs_1796996544873",
+      "date": "2026.05.11",
+      "title": "🇯🇵🤍🤓🏃‍♂️ EITHER&、Kstyle 感谢",
+      "titleEn": "",
+      "fullText": "🇯🇵🤍🤓🏃‍♂️イーザー& Kスタイル あざます。",
+      "url": "https://weverse.io/",
+      "media": [
+        {
+          "type": "image",
+          "url": "images/uploads/1796996599951_weverse_20261211214140_3690420960.jpeg",
+          "name": "weverse_20261211214140_3690420960.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996610862_weverse_20261211214141_807393066.jpeg",
+          "name": "weverse_20261211214141_807393066.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996622165_weverse_20261211214141_4272044814.jpeg",
+          "name": "weverse_20261211214141_4272044814.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996628641_weverse_20261211214142_3962567652.jpeg",
+          "name": "weverse_20261211214142_3962567652.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996636960_weverse_20261211214144_416526758.jpeg",
+          "name": "weverse_20261211214144_416526758.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "wvs_1796996588422",
+      "date": "2026.05.05",
+      "title": "儿童节快乐🫶🐰",
+      "titleEn": "",
+      "fullText": "해피 어린이데이🫶🐰",
+      "url": "https://weverse.io/",
+      "media": [
+        {
+          "type": "image",
+          "url": "images/uploads/1796996648622_weverse_20260505170745_1299130125.jpeg",
+          "name": "weverse_20260505170745_1299130125.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996652172_weverse_20260505170745_1106699959.jpeg",
+          "name": "weverse_20260505170745_1106699959.jpeg"
         }
       ]
     }
