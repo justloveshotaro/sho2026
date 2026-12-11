@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T13:36:32.290Z",
+  "updatedAt": "2026-12-11T13:37:56.668Z",
   "wvs": [
     {
       "id": "wvs_261115",
@@ -1017,6 +1017,36 @@
           "type": "image",
           "url": "images/uploads/1796996188499_weverse_20261211213507_3453825023.jpeg",
           "name": "weverse_20261211213507_3453825023.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "wvs_1796996254258",
+      "date": "2026.05.31",
+      "title": "组长您下班了吗～？？",
+      "titleEn": "",
+      "fullText": "팀장님 퇴근 잘 하셨습니까~??",
+      "url": "https://weverse.io/",
+      "media": [
+        {
+          "type": "image",
+          "url": "images/uploads/1796996261346_weverse_20261211213652_3957585718.jpeg",
+          "name": "weverse_20261211213652_3957585718.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996265711_weverse_20261211213653_3334462559.jpeg",
+          "name": "weverse_20261211213653_3334462559.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996269396_weverse_20261211213653_3733794133.jpeg",
+          "name": "weverse_20261211213653_3733794133.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996272981_weverse_20261211213654_1656286191.jpeg",
+          "name": "weverse_20261211213654_1656286191.jpeg"
         }
       ]
     }
