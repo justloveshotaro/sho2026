@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T13:49:26.838Z",
+  "updatedAt": "2026-12-11T13:53:09.571Z",
   "wvs": [
     {
       "id": "wvs_261115",
@@ -1267,6 +1267,96 @@
           "type": "image",
           "url": "images/uploads/1796996964179_weverse_20261211214704_1406732871.jpeg",
           "name": "weverse_20261211214704_1406732871.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "wvs_1796997019300",
+      "date": "2026.04.11",
+      "title": "The Performance辛苦了👍🧡很开心 谢谢大家～",
+      "titleEn": "",
+      "fullText": "ザパフォお疲れ様👍🧡楽しかった。みんなありがとうね～",
+      "url": "https://weverse.io/",
+      "media": [
+        {
+          "type": "image",
+          "url": "images/uploads/1796997109778_weverse_20261211214830_497264911.jpeg",
+          "name": "weverse_20261211214830_497264911.jpeg"
+        },
+        {
+          "type": "video",
+          "url": "images/uploads/1796997114932_weverse_20261211214831_4204145393.mp4",
+          "name": "weverse_20261211214831_4204145393.mp4"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796997120860_weverse_20261211214832_1381490420.jpeg",
+          "name": "weverse_20261211214832_1381490420.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "wvs_1796997105210",
+      "date": "2026.03.23",
+      "title": "☝️🇦🇷🇨🇱🇧🇷🌐🧡😌  RIIZE is Everywhere~",
+      "titleEn": "",
+      "fullText": "☝️🇦🇷🇨🇱🇧🇷🌐🧡😌 \nRIIZE is Everywhere~",
+      "url": "https://weverse.io/",
+      "media": [
+        {
+          "type": "image",
+          "url": "images/uploads/1796997130175_weverse_20261211215047_3384725281.jpeg",
+          "name": "weverse_20261211215047_3384725281.jpeg"
+        },
+        {
+          "type": "video",
+          "url": "images/uploads/1796997134334_weverse_20261211215057_3970061377.mp4",
+          "name": "weverse_20261211215057_3970061377.mp4"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796997140206_weverse_20261211215048_1535635403.jpeg",
+          "name": "weverse_20261211215048_1535635403.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796997144617_weverse_20261211215057_3773419174.jpeg",
+          "name": "weverse_20261211215057_3773419174.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796997148606_weverse_20261211215057_3127756319.jpeg",
+          "name": "weverse_20261211215057_3127756319.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796997152432_weverse_20261211215058_779930513.jpeg",
+          "name": "weverse_20261211215058_779930513.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796997162536_weverse_20261211215059_1865411109.jpeg",
+          "name": "weverse_20261211215059_1865411109.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796997167246_weverse_20261211215102_3413670952.jpeg",
+          "name": "weverse_20261211215102_3413670952.jpeg"
+        },
+        {
+          "type": "video",
+          "url": "images/uploads/1796997177075_weverse_20261211215103_1216413084.mp4",
+          "name": "weverse_20261211215103_1216413084.mp4"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796997181519_weverse_20260323125800_4205062369.jpeg",
+          "name": "weverse_20260323125800_4205062369.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796997185290_weverse_20260323125800_4216808069.jpeg",
+          "name": "weverse_20260323125800_4216808069.jpeg"
         }
       ]
     }
