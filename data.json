@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T12:56:24.233Z",
+  "updatedAt": "2026-12-11T12:57:48.643Z",
   "wvs": [
     {
       "id": "wvs_261115",
@@ -637,7 +637,33 @@
       "titleEn": "",
       "fullText": "👋🍑😿",
       "url": "https://weverse.io/riize/fanpost/0-177804222",
-      "media": []
+      "media": [
+        {
+          "type": "image",
+          "url": "images/uploads/1796993824702_weverse_20261211153107_1583726994.jpeg",
+          "name": "weverse_20261211153107_1583726994.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796993829001_weverse_20261211153108_4103396039.jpeg",
+          "name": "weverse_20261211153108_4103396039.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796993832666_weverse_20261211153109_3517295194.jpeg",
+          "name": "weverse_20261211153109_3517295194.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796993836752_weverse_20261211153111_3570516171.jpeg",
+          "name": "weverse_20261211153111_3570516171.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796993845673_weverse_20261211153111_443076813.jpeg",
+          "name": "weverse_20261211153111_443076813.jpeg"
+        }
+      ]
     },
     {
       "id": "wvs_1796823352442",
@@ -655,7 +681,18 @@
       "titleEn": "",
       "fullText": "오랜만에 소희랑🫶ヒルナンデス楽しかった✌",
       "url": "https://weverse.io/",
-      "media": []
+      "media": [
+        {
+          "type": "image",
+          "url": "images/uploads/1796993855153_weverse_20261211153217_2054548806.jpeg",
+          "name": "weverse_20261211153217_2054548806.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796993864823_weverse_20261211153218_2755775839.jpeg",
+          "name": "weverse_20261211153218_2755775839.jpeg"
+        }
+      ]
     },
     {
       "id": "wvs_1796824246606",
