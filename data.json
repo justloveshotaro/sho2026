@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T14:11:59.969Z",
+  "updatedAt": "2026-12-11T14:17:12.698Z",
   "wvs": [
     {
       "id": "wvs_261115",
@@ -1732,6 +1732,119 @@
           "type": "image",
           "url": "images/uploads/1796998312450_weverse_20261211220947_752842847.jpeg",
           "name": "weverse_20261211220947_752842847.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "wvs_1796998360001",
+      "date": "2026.12.08",
+      "title": "2026.12.08",
+      "titleEn": "",
+      "fullText": "",
+      "url": "https://weverse.io/",
+      "media": [
+        {
+          "type": "image",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22320%22%20viewBox%3D%220%200%20480%20320%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffd6ee%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffeef8%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpattern%20id%3D%22dots%22%20width%3D%2216%22%20height%3D%2216%22%20patternUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%224%22%20cy%3D%224%22%20r%3D%221.5%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpattern%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23dots)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%22440%22%20height%3D%22280%22%20rx%3D%2214%22%20fill%3D%22rgba(255%2C255%2C255%2C0.42)%22%20stroke%3D%22%23b34280%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22145%22%20text-anchor%3D%22middle%22%20font-size%3D%2264%22%3E%F0%9F%92%8C%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22205%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20fill%3D%22%2363244b%22%3E2026.12.08%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22236%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20fill%3D%22%238c4a73%22%3E2026.12.08%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"
+        }
+      ]
+    },
+    {
+      "id": "wvs_1796998404168",
+      "date": "2026.12.08",
+      "title": "2026.12.08",
+      "titleEn": "",
+      "fullText": "",
+      "url": "https://weverse.io/",
+      "media": [
+        {
+          "type": "image",
+          "url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22320%22%20viewBox%3D%220%200%20480%20320%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffd6ee%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffeef8%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpattern%20id%3D%22dots%22%20width%3D%2216%22%20height%3D%2216%22%20patternUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%224%22%20cy%3D%224%22%20r%3D%221.5%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpattern%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23dots)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%22440%22%20height%3D%22280%22%20rx%3D%2214%22%20fill%3D%22rgba(255%2C255%2C255%2C0.42)%22%20stroke%3D%22%23b34280%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22145%22%20text-anchor%3D%22middle%22%20font-size%3D%2264%22%3E%F0%9F%92%8C%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22205%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20fill%3D%22%2363244b%22%3E2026.12.08%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22236%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20fill%3D%22%238c4a73%22%3E2026.12.08%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E"
+        }
+      ]
+    },
+    {
+      "id": "wvs_1796998485235",
+      "date": "2026.01.28",
+      "title": "今天到达了之后 做了All of You的准备工作",
+      "titleEn": "",
+      "fullText": "오늘은 도착해서 All of You 준비도 하고 쇼핑도 좀 하고 그랬어~🇯🇵\n글구 가는길에 도쿄돔을 봤는데 반가워서 찍고 왔어 ㅎㅎ \n다음달에 우리가 거기에 있다니... 정말 설렌다...\n이제 All of You 준비도 막바지라 기대 되네~🩷🏂\n브리즈도 많이 기대 해주세요 💌ㅎㅎ\n\n今日到着して、All of You 準備と少しショッピングしてきたよー🇯🇵\nあと帰り道に東京ドームの前通って、写真も撮ってきたー\n来月俺らもここに立つなんて、、ほんとドキドキするね笑\nAll of Youの準備も順調に進んでるから、楽しみだよ🩷🏂\nみんなも楽しみにしててね~💌笑 \n\n今天到达了之后 做了All of You的准备工作 还稍微去逛了下街 🇯🇵\n然后在路上看到了东京巨蛋 觉得很亲切很开心 就拍了照片ㅎㅎ\n想到下个月我们就要站在那里了……真的好激动啊……\n现在All of You的准备也已经进入收尾阶段了 很期待呀～🩷🏂\nBRIIZE 也请多多期待吧 💌ㅎㅎ",
+      "url": "https://weverse.io/",
+      "media": [
+        {
+          "type": "video",
+          "url": "images/uploads/1796998560159_weverse_20261211221232_2968717860.mp4",
+          "name": "weverse_20261211221232_2968717860.mp4"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796998564561_weverse_20261211221232_2033073107.jpeg",
+          "name": "weverse_20261211221232_2033073107.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796998568122_weverse_20261211221233_1339768068.jpeg",
+          "name": "weverse_20261211221233_1339768068.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796998571706_weverse_20261211221234_4249731234.jpeg",
+          "name": "weverse_20261211221234_4249731234.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796998574588_weverse_20261211221234_1015189875.jpeg",
+          "name": "weverse_20261211221234_1015189875.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "wvs_1796998554875",
+      "date": "2026.01.26",
+      "title": "新加坡🇸🇬特别有趣❤️还会再来的🦦🧡",
+      "titleEn": "",
+      "fullText": "싱가포르 🇸🇬 너무 재밌었어❤또 올게🦦🧡\n\n新加坡🇸🇬特别有趣❤️还会再来的🦦🧡",
+      "url": "https://weverse.io/",
+      "media": [
+        {
+          "type": "image",
+          "url": "images/uploads/1796998578119_weverse_20261211221501_3606350695.jpeg",
+          "name": "weverse_20261211221501_3606350695.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796998581902_weverse_20261211221502_1075763551.jpeg",
+          "name": "weverse_20261211221502_1075763551.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796998586824_weverse_20261211221503_747948162.jpeg",
+          "name": "weverse_20261211221503_747948162.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796998592558_weverse_20261211221504_22780751.jpeg",
+          "name": "weverse_20261211221504_22780751.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796998597415_weverse_20261211221505_2442909295.jpeg",
+          "name": "weverse_20261211221505_2442909295.jpeg"
+        },
+        {
+          "type": "video",
+          "url": "images/uploads/1796998617242_weverse_20261211221507_2506882141.mp4",
+          "name": "weverse_20261211221507_2506882141.mp4"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796998623922_weverse_20261211221505_3587702163.jpeg",
+          "name": "weverse_20261211221505_3587702163.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796998629013_weverse_20261211221508_1746531259.jpeg",
+          "name": "weverse_20261211221508_1746531259.jpeg"
         }
       ]
     }
