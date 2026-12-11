@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T13:12:29.049Z",
+  "updatedAt": "2026-12-11T13:33:49.064Z",
   "wvs": [
     {
       "id": "wvs_261115",
@@ -847,7 +847,28 @@
       "titleEn": "",
       "fullText": "🤍😊두근두근",
       "url": "https://weverse.io/",
-      "media": []
+      "media": [
+        {
+          "type": "image",
+          "url": "images/uploads/1796995981290_weverse_20261211212712_457847473.jpeg",
+          "name": "weverse_20261211212712_457847473.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796995986566_weverse_20261211212745_3285314747.jpeg",
+          "name": "weverse_20261211212745_3285314747.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796995993824_weverse_20261211212838_3005186847.jpeg",
+          "name": "weverse_20261211212838_3005186847.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796995999947_weverse_20261211213101_4003044488.jpeg",
+          "name": "weverse_20261211213101_4003044488.jpeg"
+        }
+      ]
     },
     {
       "id": "wvs_1796824655465",
@@ -886,7 +907,28 @@
       "titleEn": "",
       "fullText": "❣️🩷👀HM~",
       "url": "https://weverse.io/",
-      "media": []
+      "media": [
+        {
+          "type": "image",
+          "url": "images/uploads/1796996006887_weverse_20261211213244_3369320394.jpeg",
+          "name": "weverse_20261211213244_3369320394.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996012736_weverse_20261211213246_2530891140.jpeg",
+          "name": "weverse_20261211213246_2530891140.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996017486_weverse_20261211213248_1515283609.jpeg",
+          "name": "weverse_20261211213248_1515283609.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996023716_weverse_20261211213250_2050938235.jpeg",
+          "name": "weverse_20261211213250_2050938235.jpeg"
+        }
+      ]
     }
   ],
   "bubble": [
