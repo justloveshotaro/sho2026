@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T13:37:56.668Z",
+  "updatedAt": "2026-12-11T13:41:16.584Z",
   "wvs": [
     {
       "id": "wvs_261115",
@@ -1047,6 +1047,76 @@
           "type": "image",
           "url": "images/uploads/1796996272981_weverse_20261211213654_1656286191.jpeg",
           "name": "weverse_20261211213654_1656286191.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "wvs_1796996349722",
+      "date": "2026.05.27",
+      "title": "下次想正式去做一次汗蒸ㅋㅋㅋ",
+      "titleEn": "",
+      "fullText": "다음에는 제대로 찜질하러 가고 싶다 ㅋㅋ",
+      "url": "https://weverse.io/",
+      "media": [
+        {
+          "type": "image",
+          "url": "images/uploads/1796996421331_weverse_20261211213817_1576985200.jpeg",
+          "name": "weverse_20261211213817_1576985200.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996425252_weverse_20261211213817_3397949740.jpeg",
+          "name": "weverse_20261211213817_3397949740.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996428781_weverse_20261211213818_3505867755.jpeg",
+          "name": "weverse_20261211213818_3505867755.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "wvs_1796996416305",
+      "date": "2026.05.25",
+      "title": "辛苦啦~⚾️ 时隔好久站上舞台我很开心～",
+      "titleEn": "",
+      "fullText": "고생했어이~⚾️ 오랜만에 무대하니까 난 좋다~",
+      "url": "https://weverse.io/",
+      "media": [
+        {
+          "type": "image",
+          "url": "images/uploads/1796996433646_weverse_20261211213924_3762420270.jpeg",
+          "name": "weverse_20261211213924_3762420270.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996441532_weverse_20261211213925_1960954736.jpeg",
+          "name": "weverse_20261211213925_1960954736.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996447977_weverse_20261211213925_3034496751.jpeg",
+          "name": "weverse_20261211213925_3034496751.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996453707_weverse_20261211213927_475764084.jpeg",
+          "name": "weverse_20261211213927_475764084.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996460374_weverse_20261211213929_2016493517.jpeg",
+          "name": "weverse_20261211213929_2016493517.jpeg"
+        },
+        {
+          "type": "video",
+          "url": "images/uploads/1796996465184_weverse_20261211213930_3221725242.mp4",
+          "name": "weverse_20261211213930_3221725242.mp4"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996470716_weverse_20261211213931_3067700362.jpeg",
+          "name": "weverse_20261211213931_3067700362.jpeg"
         }
       ]
     }
