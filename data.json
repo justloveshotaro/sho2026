@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T12:57:48.643Z",
+  "updatedAt": "2026-12-11T12:59:20.569Z",
   "wvs": [
     {
       "id": "wvs_261115",
@@ -672,7 +672,43 @@
       "titleEn": "",
       "fullText": "お前危ないからさがってろ",
       "url": "https://weverse.io/riize/fanpost/3-236161909",
-      "media": []
+      "media": [
+        {
+          "type": "image",
+          "url": "images/uploads/1796993925698_weverse_20261211153133_687163149.jpeg",
+          "name": "weverse_20261211153133_687163149.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796993933230_weverse_20261211153133_2971555337.jpeg",
+          "name": "weverse_20261211153133_2971555337.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796993937025_weverse_20261211153142_2588376166.jpeg",
+          "name": "weverse_20261211153142_2588376166.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796993941625_weverse_20261211153143_4267905246.jpeg",
+          "name": "weverse_20261211153143_4267905246.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796993946332_weverse_20261211153145_2487303975.jpeg",
+          "name": "weverse_20261211153145_2487303975.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796993951860_weverse_20261211153146_1501645054.jpeg",
+          "name": "weverse_20261211153146_1501645054.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796993956986_weverse_20261211153147_3489380034.jpeg",
+          "name": "weverse_20261211153147_3489380034.jpeg"
+        }
+      ]
     },
     {
       "id": "wvs_1796824172329",
