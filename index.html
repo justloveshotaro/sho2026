@@ -319,41 +319,59 @@
       animation: popIn 0.25s ease-out forwards;
     }
 
+    @keyframes bubbleEmerge {
+      0% { opacity: 0; transform: translateY(18px) scale(0.45); }
+      65% { opacity: 1; transform: translateY(-4px) scale(1.07); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
     @keyframes cloudFloatA {
-      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
-      33% { transform: translate(3px, -6px) rotate(1.2deg); }
-      66% { transform: translate(-3px, -2px) rotate(-1deg); }
+      0%, 100% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+      33% { transform: translate(4px, -8px) scale(1.03) rotate(1.2deg); }
+      66% { transform: translate(-3px, -3px) scale(0.98) rotate(-1deg); }
     }
 
     @keyframes cloudFloatB {
-      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
-      40% { transform: translate(-4px, -5px) rotate(-1.3deg); }
-      75% { transform: translate(3px, -3px) rotate(1deg); }
+      0%, 100% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+      40% { transform: translate(-5px, -7px) scale(1.04) rotate(-1.3deg); }
+      75% { transform: translate(4px, -3px) scale(0.98) rotate(1deg); }
     }
 
-    /* Word cloud interactive pastel pills */
+    /* Word cloud interactive dynamic bubbles */
     .cloud-word {
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
+      text-align: center;
+      gap: 2px;
       border: 2.5px solid var(--outline);
-      box-shadow: 3px 3px 0 0 var(--shadow-blue);
+      box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.8), 3px 4px 0 0 var(--shadow-blue);
       border-radius: 999px;
       cursor: pointer;
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
-      line-height: 1.2;
-      animation: cloudFloatA 4.4s ease-in-out infinite;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      line-height: 1.18;
+      opacity: 0;
+      animation:
+        bubbleEmerge 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--emerge-delay, 0s) forwards,
+        cloudFloatA 4.6s ease-in-out var(--float-delay, 0.6s) infinite;
     }
 
     .cloud-word.float-b {
-      animation-name: cloudFloatB;
-      animation-duration: 5.2s;
+      animation:
+        bubbleEmerge 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--emerge-delay, 0s) forwards,
+        cloudFloatB 5.4s ease-in-out var(--float-delay, 0.8s) infinite;
+    }
+
+    .cloud-word.bubble-spotlight {
+      box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.9), 0 0 0 4px rgba(255, 142, 212, 0.45), 5px 5px 0 0 var(--shadow-pink);
+      transform: translateY(-5px) scale(1.07);
     }
 
     .cloud-word:hover {
       animation-play-state: paused;
-      transform: translate(-2px, -4px) scale(1.06) rotate(-1deg);
-      box-shadow: 5px 5px 0 0 var(--shadow-pink);
+      transform: translate(-2px, -6px) scale(1.09) rotate(-1deg);
+      box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.9), 5px 6px 0 0 var(--shadow-pink);
     }
 
     .cloud-paused .cloud-word {
@@ -793,7 +811,7 @@
       <div class="bg-gradient-to-r from-[#fff8fc] via-[#ffeef8] to-[#f4ecff] border-b-[3px] border-[#b34280] px-4 py-2.5 flex items-center justify-between">
         <span class="text-base text-[#9c326d] select-none" aria-hidden="true">‹</span>
         <div class="text-center leading-tight">
-          <div class="text-sm sm:text-base text-[#63244b]">타로짱 😊 <span class="text-xs text-[#9c326d]">· To SHOTARO</span></div>
+          <div class="text-sm sm:text-base text-[#63244b]">브리즈 😊 <span class="text-xs text-[#9c326d]">· To SHOTARO</span></div>
           <div class="text-[11px] text-[#8c4a73] mt-0.5 flex items-center justify-center gap-1">
             <span class="italic font-bold text-[#9c6ad6]">bubble</span>
             <span>🩷</span>
@@ -1749,9 +1767,18 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       { id: 'f6', author: '芋泥波波冰', date: '2026.12.08', text: '辛苦啦将太郎！摸摸头说一句做得好，明年继续一起走花路吧！', ...DEFAULT_WISH_KO_MAP.f6 }
     ];
 
+    const DEFAULT_WISH_TEXT_MAP = {
+      '谢谢你用舞台陪我度过最累的日子，新的一年也要健健康康、开心唱歌跳舞呀！': DEFAULT_WISH_KO_MAP.f1,
+      '终于在线下见到你了！真人比屏幕里还要闪耀一万倍，东京巨蛋见！': DEFAULT_WISH_KO_MAP.f2,
+      '谢谢搬运博主一整年的辛苦整理，也祝我们最好的将太郎永远自由、顺遂！': DEFAULT_WISH_KO_MAP.f3,
+      '以后有任何不舒服都要乖乖在泡泡报备哦，但更希望你永远平平安安！': DEFAULT_WISH_KO_MAP.f4,
+      '希望你按时吃饭、好好睡觉，不要有太大压力，酱丝一直都在你身后～': DEFAULT_WISH_KO_MAP.f5,
+      '辛苦啦将太郎！摸摸头说一句做得好，明年继续一起走花路吧！': DEFAULT_WISH_KO_MAP.f6
+    };
+
     function enrichWishTranslations(list) {
       list.forEach(w => {
-        const def = DEFAULT_WISH_KO_MAP[w.id];
+        const def = DEFAULT_WISH_KO_MAP[w.id] || DEFAULT_WISH_TEXT_MAP[String(w.text || '').trim()];
         if (def) {
           if (!w.textKo) w.textKo = def.textKo;
           if (!w.textEn) w.textEn = def.textEn;
@@ -1821,6 +1848,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       } catch (e) {}
     }
     loadArchiveState();
+    enrichWishTranslations(FAN_WISHES);
 
     let currentSlideIdx = 0;
     let isStoryPlaying = true;
@@ -2303,17 +2331,24 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         return;
       }
       container.classList.toggle('cloud-paused', manageModes.keywords);
+      const sortedVotes = [...WORD_CLOUD_DATA].map(x => Number(x.votes) || 0).sort((a, b) => b - a);
+      const topThreshold = sortedVotes[Math.min(1, sortedVotes.length - 1)] || 0;
+      const midThreshold = sortedVotes[Math.min(4, sortedVotes.length - 1)] || 0;
       container.innerHTML = WORD_CLOUD_DATA.map((w, idx) => {
+        const v = Number(w.votes) || 0;
+        const sizeCls = v >= topThreshold
+          ? 'text-base sm:text-xl px-6 py-3.5'
+          : (v >= midThreshold ? 'text-sm sm:text-base px-4 py-2.5' : 'text-xs sm:text-sm px-3.5 py-2');
         const isSelected = w.id === selectedWordId;
         const ring = isSelected ? 'ring-4 ring-[#ff8ed4] scale-105' : '';
         const floatCls = idx % 2 === 1 ? 'float-b' : '';
-        const delay = (idx * 0.35).toFixed(2) + 's';
+        const emergeDelay = (idx * 0.12).toFixed(2) + 's';
+        const floatDelay = (0.65 + idx * 0.28).toFixed(2) + 's';
         return `
           <div class="inline-flex items-center gap-1">
-            <button type="button" data-word-id="${w.id}" style="animation-delay:${delay}" class="cloud-word ${floatCls} ${w.color} ${w.size} ${ring} text-[#63244b]">
+            <button type="button" data-word-id="${w.id}" style="--emerge-delay:${emergeDelay};--float-delay:${floatDelay}" class="cloud-word ${floatCls} ${w.color} ${sizeCls} ${ring} text-[#63244b]">
               <span>${w.word}</span>
-              <span class="en-sub">${w.en || ''}</span>
-              <span class="text-[11px] opacity-75">♥${w.votes}</span>
+              <span class="en-sub">${w.en || ''} ♥${w.votes}</span>
             </button>
             ${manageModes.keywords ? `
               <button type="button" data-edit-item="keywords" data-id="${w.id}" class="pixel-btn bg-[#fff2a6] text-[#63244b] px-1.5 py-0.5 text-[10px]" title="编辑词条">✏️</button>
@@ -2329,6 +2364,17 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       document.getElementById('selectedWordDesc').innerHTML = `${active.desc || ''}<span class="en-sub block mt-0.5">${active.descEn || ''}</span>`;
       document.getElementById('selectedWordVotes').textContent = active.votes;
     }
+
+    let kwSpotlightIdx = 0;
+    setInterval(() => {
+      if (manageModes.keywords) return;
+      const btns = document.querySelectorAll('#wordCloudContainer .cloud-word');
+      if (!btns.length) return;
+      btns.forEach(b => b.classList.remove('bubble-spotlight'));
+      kwSpotlightIdx = (kwSpotlightIdx + 1) % btns.length;
+      btns[kwSpotlightIdx].classList.add('bubble-spotlight');
+      setTimeout(() => btns[kwSpotlightIdx] && btns[kwSpotlightIdx].classList.remove('bubble-spotlight'), 1800);
+    }, 3000);
 
     function pickRandomWishesBatch() {}
 
@@ -2356,9 +2402,9 @@ I'll keep working hard to always show new sides of myself and even cooler stages
               </div>
               <div class="flex items-end gap-2">
                 <div data-open-detail="wish" data-id="${w.id}" class="bg-white border-2 border-[#e4b6d4] hover:border-[#b34280] rounded-2xl rounded-tl-xs px-3 py-2 shadow-[2px_2px_0_#f2c4df] max-w-[86%] cursor-pointer transition">
-                  <p class="text-[11px] sm:text-xs text-[#4e223d] leading-snug whitespace-pre-line">${w.text}</p>
-                  ${w.textKo ? `<p class="text-[10px] sm:text-[11px] text-[#7c3e68] leading-snug mt-1 whitespace-pre-line">${w.textKo}</p>` : ''}
-                  ${w.textEn ? `<p class="text-[10px] text-[#8c4a73] leading-snug mt-0.5 whitespace-pre-line">${w.textEn}</p>` : ''}
+                  <p class="text-[11px] text-[#4e223d] leading-snug whitespace-pre-line">${w.text}</p>
+                  ${w.textKo ? `<p class="text-[9.5px] sm:text-[10px] text-[#7c3e68] leading-snug mt-1 whitespace-pre-line">${w.textKo}</p>` : ''}
+                  ${w.textEn ? `<p class="text-[9.5px] sm:text-[10px] text-[#8c4a73] leading-snug mt-0.5 whitespace-pre-line">${w.textEn}</p>` : ''}
                 </div>
                 <span class="text-[10px] text-[#9b7490] shrink-0 pb-0.5">${w.date}</span>
               </div>
@@ -3054,6 +3100,25 @@ I'll keep working hard to always show new sides of myself and even cooler stages
     const chibiSpeech = document.getElementById('chibiSpeech');
     const chibiSparkle = document.getElementById('chibiSparkle');
 
+    let chibiAutoHideTimer = null;
+    function scheduleChibiAutoHide(ms = 5500) {
+      if (chibiAutoHideTimer) clearTimeout(chibiAutoHideTimer);
+      chibiAutoHideTimer = setTimeout(() => {
+        chibiBubble.classList.add('hidden');
+      }, ms);
+    }
+
+    try {
+      if (sessionStorage.getItem('sho2026_lizko_seen') === '1') {
+        chibiBubble.classList.add('hidden');
+      } else {
+        sessionStorage.setItem('sho2026_lizko_seen', '1');
+        scheduleChibiAutoHide(5500);
+      }
+    } catch (e) {
+      scheduleChibiAutoHide(5500);
+    }
+
     chibiBtn.addEventListener('click', () => {
       chibiBtn.classList.remove('chibi-jumping');
       void chibiBtn.offsetWidth;
@@ -3062,14 +3127,20 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       chibiSparkle.classList.remove('hidden');
       setTimeout(() => chibiSparkle.classList.add('hidden'), 600);
 
-      chibiQuoteIdx = (chibiQuoteIdx + 1) % CHIBI_QUOTES.length;
-      const q = CHIBI_QUOTES[chibiQuoteIdx];
-      chibiSpeech.innerHTML = `${q.zh}<span class="en-sub block mt-0.5">${q.en}</span>`;
-      chibiBubble.classList.remove('hidden');
+      if (chibiBubble.classList.contains('hidden')) {
+        chibiQuoteIdx = (chibiQuoteIdx + 1) % CHIBI_QUOTES.length;
+        const q = CHIBI_QUOTES[chibiQuoteIdx];
+        chibiSpeech.innerHTML = `${q.zh}<span class="en-sub block mt-0.5">${q.en}</span>`;
+        chibiBubble.classList.remove('hidden');
+        scheduleChibiAutoHide(6500);
+      } else {
+        chibiBubble.classList.add('hidden');
+      }
       playSynthNote(659.25);
     });
 
     document.getElementById('closeBubbleBtn').addEventListener('click', () => {
+      if (chibiAutoHideTimer) clearTimeout(chibiAutoHideTimer);
       chibiBubble.classList.add('hidden');
     });
 
