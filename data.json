@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T13:33:49.064Z",
+  "updatedAt": "2026-12-11T13:36:32.290Z",
   "wvs": [
     {
       "id": "wvs_261115",
@@ -927,6 +927,96 @@
           "type": "image",
           "url": "images/uploads/1796996023716_weverse_20261211213250_2050938235.jpeg",
           "name": "weverse_20261211213250_2050938235.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "wvs_1796996122976",
+      "date": "2026.06.03",
+      "title": "摄影间隙 🛍️🥼✂️👲🌸📸",
+      "titleEn": "",
+      "fullText": "撮影の合間です。\n🛍️🥼✂️👲🌸📸",
+      "url": "https://weverse.io/",
+      "media": [
+        {
+          "type": "image",
+          "url": "images/uploads/1796996128541_weverse_20261211213458_4045972633.jpeg",
+          "name": "weverse_20261211213458_4045972633.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996132601_weverse_20261211213459_2146806612.jpeg",
+          "name": "weverse_20261211213459_2146806612.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996136226_weverse_20261211213500_817923767.jpeg",
+          "name": "weverse_20261211213500_817923767.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996139659_weverse_20261211213500_3654720864.jpeg",
+          "name": "weverse_20261211213500_3654720864.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996143366_weverse_20261211213501_404546679.jpeg",
+          "name": "weverse_20261211213501_404546679.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996147012_weverse_20261211213501_2082627868.jpeg",
+          "name": "weverse_20261211213501_2082627868.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996151043_weverse_20261211213502_4210035593.jpeg",
+          "name": "weverse_20261211213502_4210035593.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996154565_weverse_20261211213503_2099990813.jpeg",
+          "name": "weverse_20261211213503_2099990813.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996158914_weverse_20261211213503_2655721028.jpeg",
+          "name": "weverse_20261211213503_2655721028.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996164234_weverse_20261211213503_387321761.jpeg",
+          "name": "weverse_20261211213503_387321761.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996167691_weverse_20261211213504_720915275.jpeg",
+          "name": "weverse_20261211213504_720915275.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996170846_weverse_20261211213505_1486371912.jpeg",
+          "name": "weverse_20261211213505_1486371912.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996175215_weverse_20261211213505_1544266394.jpeg",
+          "name": "weverse_20261211213505_1544266394.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996178633_weverse_20261211213506_2212063860.jpeg",
+          "name": "weverse_20261211213506_2212063860.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996182356_weverse_20261211213506_411191690.jpeg",
+          "name": "weverse_20261211213506_411191690.jpeg"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1796996188499_weverse_20261211213507_3453825023.jpeg",
+          "name": "weverse_20261211213507_3453825023.jpeg"
         }
       ]
     }
