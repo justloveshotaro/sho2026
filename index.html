@@ -182,7 +182,7 @@
         #fff2a6 32px
       );
       background-size: 32px 12px;
-      animation: conveyorRailMove 1.4s linear infinite;
+      animation: conveyorRailMove 3.8s linear infinite;
     }
 
     .conveyor-rail-top {
@@ -210,7 +210,7 @@
       width: 10px;
       height: 10px;
       position: relative;
-      animation: conveyorGearSpin 3.6s linear infinite;
+      animation: conveyorGearSpin 9s linear infinite;
     }
 
     .conveyor-roller-spin::before,
@@ -249,7 +249,7 @@
       display: flex;
       gap: 14px;
       width: max-content;
-      animation: marqueeScroll 58s linear infinite;
+      animation: marqueeScroll 160s linear infinite;
     }
 
     .pixel-conveyor:hover .marquee-track,
@@ -557,7 +557,7 @@
 
       <!-- 音乐软件年度报告式动态播放界面 -->
       <div class="wrapped-screen p-4 sm:p-7 mx-auto text-left relative overflow-hidden">
-        <div id="storyProgressRow" class="grid grid-cols-10 gap-1.5 mb-4"></div>
+        <div id="storyProgressRow" class="grid gap-1.5 mb-4" style="grid-template-columns: repeat(10, minmax(0, 1fr));"></div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b-2 border-dashed border-[#f2a7d1]">
           <div class="flex items-center gap-2">
@@ -582,6 +582,10 @@
             <button id="enterWithMusicBtn" type="button" class="pixel-btn bg-gradient-to-r from-[#ff77be] to-[#ff9ee2] text-white px-3.5 py-1.5 text-xs flex items-center gap-1.5">
               <span>🎵</span>
               <span>配乐重播 <span class="en-sub">Replay</span></span>
+            </button>
+            <button id="heroEditReportBtn" type="button" class="admin-only pixel-btn bg-[#fff2a6] text-[#63244b] px-3 py-1.5 text-xs items-center gap-1">
+              <span>✏️</span>
+              <span>编辑报告 <span class="en-sub">Edit</span></span>
             </button>
             <button id="heroOpenReportBtn" type="button" class="pixel-btn bg-gradient-to-r from-[#ffe699] to-[#ffc2e2] text-[#63244b] px-3.5 py-1.5 text-xs flex items-center gap-1.5">
               <span>📖</span>
@@ -618,9 +622,14 @@
           </p>
         </div>
       </div>
-      <button id="bannerOpenReportBtn" type="button" class="pixel-btn bg-gradient-to-r from-[#ff8ed4] to-[#b892ff] text-white px-5 py-2.5 text-sm shrink-0 w-full sm:w-auto">
-        阅读全文 <span class="en-sub block">Read Full Report</span>
-      </button>
+      <div class="flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto">
+        <button id="bannerEditReportBtn" type="button" class="admin-only pixel-btn bg-[#fff2a6] text-[#63244b] px-4 py-2.5 text-xs sm:text-sm w-full sm:w-auto justify-center">
+          ✏️ 编辑报告 <span class="en-sub block">Edit Report</span>
+        </button>
+        <button id="bannerOpenReportBtn" type="button" class="pixel-btn bg-gradient-to-r from-[#ff8ed4] to-[#b892ff] text-white px-5 py-2.5 text-sm w-full sm:w-auto">
+          阅读全文 <span class="en-sub block">Read Full Report</span>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -1014,7 +1023,8 @@
       <div id="fullReportContent" class="p-5 sm:p-7 overflow-y-auto space-y-5 text-sm sm:text-base leading-relaxed text-[#5e2748]"></div>
 
       <div class="border-t-[3px] border-[#b34280] bg-[#fff2f9] px-5 py-3 flex justify-between items-center">
-        <span class="text-xs text-[#8c4a73]">之后可直接替换为 2026 正文 <span class="en-sub">2026 Ready</span></span>
+        <button id="modalEditReportBtn" type="button" class="admin-only pixel-btn bg-[#fff2a6] text-[#63244b] px-3.5 py-1.5 text-xs">✏️ 编辑年度报告 <span class="en-sub">Edit</span></button>
+        <span class="text-xs text-[#8c4a73]">2026 年度报告可随时编辑更新 <span class="en-sub">Editable</span></span>
         <button id="doneReportBtn" type="button" class="pixel-btn bg-gradient-to-r from-[#ff77be] to-[#ff9ee2] text-white px-4 py-1.5 text-xs sm:text-sm">读完啦 <span class="en-sub">Done</span></button>
       </div>
     </div>
@@ -1387,6 +1397,83 @@
           <button type="submit" class="pixel-btn bg-gradient-to-r from-[#ff77be] to-[#ff9ee2] text-white px-4 py-1.5 text-xs">保存词条</button>
         </div>
       </form>
+    </div>
+  </div>
+
+
+  <!-- ==================== 弹窗 12：年度报告编辑弹窗（博主专用） ==================== -->
+  <div id="reportEditorModal" class="hidden fixed inset-0 z-50 bg-[#4a1a38]/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="pixel-box bg-[#fffcff] w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden animate-pop">
+      <div class="bg-gradient-to-r from-[#ffc8eb] via-[#ffe6f6] to-[#fff2a6] border-b-[3px] border-[#b34280] px-5 py-3 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] text-[#9c326d] block">ADMIN · ANNUAL REPORT EDITOR</span>
+          <h3 class="text-sm sm:text-base text-[#63244b]">📖 编辑年度报告 <span class="en-sub">Edit Annual Report</span></h3>
+        </div>
+        <button id="closeReportEditorBtn" type="button" class="pixel-btn bg-white px-2.5 py-0.5 text-xs text-[#9c326d]">✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto grid grid-cols-1 md:grid-cols-12 min-h-0">
+        <!-- 左侧：章节列表 -->
+        <div class="md:col-span-4 border-b-[2px] md:border-b-0 md:border-r-[2px] border-dashed border-[#f2a7d1] bg-[#fff6fc] p-3.5 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-xs text-[#63244b]">章节列表 (<span id="repSlideCount">0</span>页)</span>
+            <button id="repAddSlideBtn" type="button" class="pixel-btn bg-[#c2fae5] text-[#2c6b53] px-2.5 py-1 text-[11px]">＋ 新增一页</button>
+          </div>
+          <div id="repSlideList" class="space-y-1.5 max-h-48 md:max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- 右侧：当前章节编辑表单 -->
+        <form id="reportEditorForm" class="md:col-span-8 p-4 sm:p-5 space-y-3 text-xs sm:text-sm overflow-y-auto">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-dashed border-[#f2a7d1]">
+            <span class="text-xs text-[#9c326d]">正在编辑：第 <span id="repEditingIdxLabel">1</span> 页</span>
+            <div class="flex items-center gap-1.5">
+              <button id="repMoveUpBtn" type="button" class="pixel-btn bg-white text-[#8c4a73] px-2 py-1 text-[11px]" title="上移">↑</button>
+              <button id="repMoveDownBtn" type="button" class="pixel-btn bg-white text-[#8c4a73] px-2 py-1 text-[11px]" title="下移">↓</button>
+              <button id="repDeleteSlideBtn" type="button" class="pixel-btn bg-[#ffe1e8] text-[#b82d5e] px-2.5 py-1 text-[11px]">🗑️ 删除本页</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] text-[#63244b] mb-1">顶部章节标签 <span class="en-sub">Tag</span></label>
+              <input id="repTagInput" type="text" placeholder="01 / 10 · 序章 Prologue" class="w-full px-2.5 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-[#63244b] mb-1">小图标 <span class="en-sub">Icon</span></label>
+              <input id="repIconInput" type="text" placeholder="🦦" class="w-full px-2.5 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs text-center" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] text-[#63244b] mb-1">中文标题 <span class="en-sub">Title (ZH)</span></label>
+              <input id="repTitleInput" type="text" required placeholder="将太郎的2026年度报告" class="w-full px-2.5 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-[#63244b] mb-1">英文标题 <span class="en-sub">Title (EN)</span></label>
+              <input id="repTitleEnInput" type="text" placeholder="SHOTARO's 2026 Annual Report" class="w-full px-2.5 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] text-[#63244b] mb-1">彩色小标签（用逗号或换行分隔，可留空） <span class="en-sub">Highlight Pills</span></label>
+            <input id="repPillsInput" type="text" placeholder="回归 3次, 演唱会 26场, 完美率 100%" class="w-full px-2.5 py-1.5 bg-white border-2 border-[#b34280] rounded-lg text-xs" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] text-[#63244b] mb-1">正文内容（每行一句，格式：<code>中文 | English</code>，英文可不写）</label>
+            <textarea id="repLinesInput" rows="6" placeholder="这一年你辛苦了 | You worked so hard this year&#10;谢谢你一直闪闪发光 | Thank you for shining brightly" class="w-full px-2.5 py-2 bg-white border-2 border-[#b34280] rounded-lg text-xs leading-relaxed"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-dashed border-[#f2a7d1]">
+            <span class="text-[11px] text-[#8c4a73]">改完记得点右上角「☁️ 发布」同步到全网～</span>
+            <div class="flex items-center gap-2">
+              <button id="cancelReportEditorBtn" type="button" class="pixel-btn bg-white px-3.5 py-1.5 text-xs text-[#9c326d]">关闭</button>
+              <button type="submit" class="pixel-btn bg-gradient-to-r from-[#ff77be] to-[#ff9ee2] text-white px-4 py-1.5 text-xs">💾 保存这一页</button>
+            </div>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -1914,6 +2001,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
           url: String(rest.url || '').startsWith('blob:') ? '' : (rest.url || '')
         })).filter(t => t.url || t.type === 'synth');
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          reportSlides: REPORT_SLIDES,
           wvs: cleanMedia(WVS_POSTS),
           bubble: cleanMedia(BUBBLE_ITEMS),
           tiktok: cleanTikTok,
@@ -1936,6 +2024,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
         const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.reportSlides) && parsed.reportSlides.length) { REPORT_SLIDES.length = 0; REPORT_SLIDES.push(...parsed.reportSlides); }
         if (Array.isArray(parsed.wvs)) { WVS_POSTS.length = 0; WVS_POSTS.push(...parsed.wvs); }
         if (Array.isArray(parsed.bubble)) { BUBBLE_ITEMS.length = 0; BUBBLE_ITEMS.push(...parsed.bubble); }
         if (Array.isArray(parsed.tiktok)) { TIKTOK_VIDEOS.length = 0; TIKTOK_VIDEOS.push(...parsed.tiktok); }
@@ -1976,6 +2065,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
     // ==================== 1. 年度报告动画渲染 ====================
     function renderStoryProgress() {
       const row = document.getElementById('storyProgressRow');
+      row.style.gridTemplateColumns = `repeat(${Math.max(1, REPORT_SLIDES.length)}, minmax(0, 1fr))`;
       row.innerHTML = REPORT_SLIDES.map((s, idx) => {
         const pct = idx < currentSlideIdx ? 100 : (idx === currentSlideIdx ? Math.min(100, (storyElapsed / STORY_DURATION) * 100) : 0);
         return `
@@ -3696,6 +3786,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         const cleanTracks = tracks.map(({ fileObj, ...rest }) => rest).filter(t => !String(t.url || '').startsWith('blob:'));
         const payload = {
           updatedAt: new Date().toISOString(),
+          reportSlides: REPORT_SLIDES,
           wvs: cleanMedia(WVS_POSTS),
           bubble: cleanMedia(BUBBLE_ITEMS),
           tiktok: cleanTikTok,
@@ -3733,6 +3824,13 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         const res = await fetch('./data.json?t=' + Date.now());
         if (!res.ok) return;
         const data = await res.json();
+        if (Array.isArray(data.reportSlides) && data.reportSlides.length) {
+          REPORT_SLIDES.length = 0;
+          REPORT_SLIDES.push(...data.reportSlides);
+          if (currentSlideIdx >= REPORT_SLIDES.length) currentSlideIdx = 0;
+          renderStorySlide();
+          renderFullReportModal();
+        }
         if (Array.isArray(data.wvs)) { WVS_POSTS.length = 0; WVS_POSTS.push(...data.wvs); }
         if (Array.isArray(data.bubble)) { BUBBLE_ITEMS.length = 0; BUBBLE_ITEMS.push(...data.bubble); }
         if (Array.isArray(data.tiktok)) { TIKTOK_VIDEOS.length = 0; TIKTOK_VIDEOS.push(...data.tiktok); }
@@ -3763,6 +3861,147 @@ I'll keep working hard to always show new sides of myself and even cooler stages
         // Fallback silently to built-in data if data.json is not yet published
       }
     }
+
+
+    // ==================== 年度报告 博主编辑逻辑 ====================
+    const reportEditorModal = document.getElementById('reportEditorModal');
+    let editingReportIdx = 0;
+
+    function renderReportSlideList() {
+      const listEl = document.getElementById('repSlideList');
+      document.getElementById('repSlideCount').textContent = REPORT_SLIDES.length;
+      listEl.innerHTML = REPORT_SLIDES.map((s, idx) => {
+        const active = idx === editingReportIdx;
+        const num = String(idx + 1).padStart(2, '0');
+        return `
+          <button type="button" data-rep-idx="${idx}" class="w-full text-left px-2.5 py-2 rounded-lg border-2 transition text-xs flex items-center gap-2 ${active ? 'bg-[#ffe3f4] border-[#b34280] text-[#63244b]' : 'bg-white border-[#f2c4df] text-[#8c4a73] hover:bg-[#fff2fa]'}">
+            <span class="shrink-0 font-arcade text-[10px] text-[#c94a8b]">${num}</span>
+            <span class="shrink-0">${s.icon || '📄'}</span>
+            <span class="truncate">${s.title || '未命名章节'}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function fillReportEditorForm(idx) {
+      if (!REPORT_SLIDES.length) return;
+      editingReportIdx = Math.max(0, Math.min(REPORT_SLIDES.length - 1, idx));
+      const slide = REPORT_SLIDES[editingReportIdx];
+      document.getElementById('repEditingIdxLabel').textContent = editingReportIdx + 1;
+      document.getElementById('repTagInput').value = slide.tag || '';
+      document.getElementById('repIconInput').value = slide.icon || '✨';
+      document.getElementById('repTitleInput').value = slide.title || '';
+      document.getElementById('repTitleEnInput').value = slide.titleEn || '';
+      document.getElementById('repPillsInput').value = (slide.pills || []).join(', ');
+      document.getElementById('repLinesInput').value = (slide.lines || [])
+        .map(l => (l.en ? `${l.zh} | ${l.en}` : l.zh))
+        .join('\n');
+      renderReportSlideList();
+    }
+
+    function openReportEditor(idx = currentSlideIdx) {
+      reportModal.classList.add('hidden');
+      fillReportEditorForm(idx);
+      reportEditorModal.classList.remove('hidden');
+    }
+
+    function closeReportEditor() {
+      reportEditorModal.classList.add('hidden');
+    }
+
+    document.getElementById('heroEditReportBtn')?.addEventListener('click', () => openReportEditor(currentSlideIdx));
+    document.getElementById('bannerEditReportBtn')?.addEventListener('click', () => openReportEditor(currentSlideIdx));
+    document.getElementById('modalEditReportBtn')?.addEventListener('click', () => openReportEditor(currentSlideIdx));
+    document.getElementById('closeReportEditorBtn')?.addEventListener('click', closeReportEditor);
+    document.getElementById('cancelReportEditorBtn')?.addEventListener('click', closeReportEditor);
+    reportEditorModal?.addEventListener('click', e => { if (e.target === reportEditorModal) closeReportEditor(); });
+
+    document.getElementById('repSlideList')?.addEventListener('click', e => {
+      const btn = e.target.closest('[data-rep-idx]');
+      if (!btn) return;
+      fillReportEditorForm(Number(btn.getAttribute('data-rep-idx')));
+    });
+
+    document.getElementById('repAddSlideBtn')?.addEventListener('click', () => {
+      const nextNum = String(REPORT_SLIDES.length + 1).padStart(2, '0');
+      REPORT_SLIDES.push({
+        tag: `${nextNum} / ${nextNum} · 新章节 New Chapter`,
+        icon: '✨',
+        title: '新章节标题',
+        titleEn: 'New Chapter Title',
+        pills: [],
+        lines: [{ zh: '在这里输入中文内容', en: 'Enter English translation here' }]
+      });
+      saveArchiveState();
+      renderStorySlide();
+      renderFullReportModal();
+      fillReportEditorForm(REPORT_SLIDES.length - 1);
+      showToast('已新增一页，请填写后保存');
+    });
+
+    document.getElementById('repMoveUpBtn')?.addEventListener('click', () => {
+      if (editingReportIdx <= 0) return;
+      const tmp = REPORT_SLIDES[editingReportIdx - 1];
+      REPORT_SLIDES[editingReportIdx - 1] = REPORT_SLIDES[editingReportIdx];
+      REPORT_SLIDES[editingReportIdx] = tmp;
+      saveArchiveState();
+      fillReportEditorForm(editingReportIdx - 1);
+      goToSlide(editingReportIdx);
+      renderFullReportModal();
+    });
+
+    document.getElementById('repMoveDownBtn')?.addEventListener('click', () => {
+      if (editingReportIdx >= REPORT_SLIDES.length - 1) return;
+      const tmp = REPORT_SLIDES[editingReportIdx + 1];
+      REPORT_SLIDES[editingReportIdx + 1] = REPORT_SLIDES[editingReportIdx];
+      REPORT_SLIDES[editingReportIdx] = tmp;
+      saveArchiveState();
+      fillReportEditorForm(editingReportIdx + 1);
+      goToSlide(editingReportIdx);
+      renderFullReportModal();
+    });
+
+    document.getElementById('repDeleteSlideBtn')?.addEventListener('click', () => {
+      if (REPORT_SLIDES.length <= 1) {
+        showToast('至少需要保留 1 页年度报告哦');
+        return;
+      }
+      REPORT_SLIDES.splice(editingReportIdx, 1);
+      if (currentSlideIdx >= REPORT_SLIDES.length) currentSlideIdx = REPORT_SLIDES.length - 1;
+      saveArchiveState();
+      renderStorySlide();
+      renderFullReportModal();
+      fillReportEditorForm(Math.max(0, editingReportIdx - 1));
+      showToast('已删除该页');
+    });
+
+    document.getElementById('reportEditorForm')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const slide = REPORT_SLIDES[editingReportIdx];
+      if (!slide) return;
+      slide.tag = document.getElementById('repTagInput').value.trim() || `${String(editingReportIdx + 1).padStart(2, '0')} / ${REPORT_SLIDES.length}`;
+      slide.icon = document.getElementById('repIconInput').value.trim() || '✨';
+      slide.title = document.getElementById('repTitleInput').value.trim() || '年度报告';
+      slide.titleEn = document.getElementById('repTitleEnInput').value.trim();
+      slide.pills = document.getElementById('repPillsInput').value
+        .split(/[,，\r\n]+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      slide.lines = document.getElementById('repLinesInput').value
+        .split(/\r?\n/)
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => {
+          const idx = line.indexOf('|');
+          if (idx === -1) return { zh: line, en: '' };
+          return { zh: line.slice(0, idx).trim(), en: line.slice(idx + 1).trim() };
+        });
+      saveArchiveState();
+      goToSlide(editingReportIdx);
+      renderFullReportModal();
+      renderReportSlideList();
+      showToast('✅ 已保存第 ' + (editingReportIdx + 1) + ' 页（记得点「☁️ 发布」同步）');
+    });
 
     // ==================== 问卷结果 博主编辑逻辑 ====================
     const surveyEditorModal = document.getElementById('surveyEditorModal');
