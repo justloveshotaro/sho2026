@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T07:08:43.829Z",
+  "updatedAt": "2026-12-23T07:10:58.504Z",
   "wvs": [
     {
       "id": "wvs_261115",
@@ -492,46 +492,6 @@
           "type": "image",
           "url": "images/uploads/1796823833668_weverse_4-336831799.jpg",
           "name": "weverse_4-336831799.jpg"
-        }
-      ]
-    },
-    {
-      "id": "wvs_1796800276272",
-      "date": "2026.12.09",
-      "title": "また後ほど😉",
-      "titleEn": "",
-      "fullText": "また後ほど😉",
-      "url": "https://weverse.io/",
-      "media": [
-        {
-          "type": "image",
-          "url": "images/uploads/1796800330935_weverse_20261209145651_1369862725.jpeg",
-          "name": "weverse_20261209145651_1369862725.jpeg"
-        },
-        {
-          "type": "image",
-          "url": "images/uploads/1796800339777_weverse_20261209145654_1338411503.jpeg",
-          "name": "weverse_20261209145654_1338411503.jpeg"
-        },
-        {
-          "type": "image",
-          "url": "images/uploads/1796800348114_weverse_20261209145657_3940381475.jpeg",
-          "name": "weverse_20261209145657_3940381475.jpeg"
-        },
-        {
-          "type": "image",
-          "url": "images/uploads/1796800355839_weverse_20261209145659_2505638204.jpeg",
-          "name": "weverse_20261209145659_2505638204.jpeg"
-        },
-        {
-          "type": "image",
-          "url": "images/uploads/1796800361290_weverse_20261209145703_1898207280.jpeg",
-          "name": "weverse_20261209145703_1898207280.jpeg"
-        },
-        {
-          "type": "image",
-          "url": "images/uploads/1796800369296_weverse_20261209145706_3871106956.jpeg",
-          "name": "weverse_20261209145706_3871106956.jpeg"
         }
       ]
     },
