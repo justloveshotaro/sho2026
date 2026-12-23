@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T06:57:59.304Z",
+  "updatedAt": "2026-12-23T06:59:21.131Z",
   "wvs": [
     {
       "id": "wvs_261115",
@@ -3304,6 +3304,15 @@
       "cover": "images/uploads/thumb_1798007156774_h3y4.jpg",
       "localVideoUrl": "videos/uploads/1797150663323_59d8b58c061782b88761b933ec1dafaf.mp4",
       "originalUrl": "videos/uploads/1797150663323_59d8b58c061782b88761b933ec1dafaf.mp4"
+    },
+    {
+      "id": "tt-1798009143308",
+      "date": "2026.12.19",
+      "song": "I hear those sleigh bells ringing！！",
+      "songEn": "TikTok Dance Clip",
+      "cover": "images/uploads/thumb_1798009152022_sa5r.jpg",
+      "localVideoUrl": "videos/uploads/1798009156317_13442482732240874.mp4",
+      "originalUrl": "videos/uploads/1798009156317_13442482732240874.mp4"
     }
   ],
   "wishes": [
