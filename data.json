@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T15:19:09.053Z",
+  "updatedAt": "2026-12-28T15:24:13.473Z",
   "reportSlides": [
     {
       "tag": "01 / 10 · 2026",
@@ -149,11 +149,11 @@
       "pills": [],
       "lines": [
         {
-          "zh": "共发布66条wvs 单人/多人直播26场",
+          "zh": "共发布66条wvs 单人/多人直播27场",
           "en": ""
         },
         {
-          "zh": "累计发送泡泡消息2724条（以1228基准）",
+          "zh": "累计发送泡泡消息2716条（以1228基准）",
           "en": ""
         },
         {
@@ -3613,6 +3613,15 @@
       "cover": "images/uploads/thumb_1798009152022_sa5r.jpg",
       "localVideoUrl": "videos/uploads/1798009156317_13442482732240874.mp4",
       "originalUrl": "videos/uploads/1798009156317_13442482732240874.mp4"
+    },
+    {
+      "id": "tt-1798470602116",
+      "date": "2026.12.25",
+      "song": "dyd 圣诞.ver",
+      "songEn": "TikTok Dance Clip",
+      "cover": "images/uploads/thumb_1798470667912_ox7n.jpg",
+      "localVideoUrl": "videos/uploads/1798470671553___do_your__dance___like______a____pro___RIIZE__SHOTARO__EUNSEOK__ANTON__RISEandREALIZE.webm",
+      "originalUrl": "videos/uploads/1798470671553___do_your__dance___like______a____pro___RIIZE__SHOTARO__EUNSEOK__ANTON__RISEandREALIZE.webm"
     }
   ],
   "wishes": [
