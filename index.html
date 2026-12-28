@@ -1024,7 +1024,7 @@
 
       <div class="border-t-[3px] border-[#b34280] bg-[#fff2f9] px-5 py-3 flex justify-between items-center">
         <button id="modalEditReportBtn" type="button" class="admin-only pixel-btn bg-[#fff2a6] text-[#63244b] px-3.5 py-1.5 text-xs">✏️ 编辑年度报告 <span class="en-sub">Edit</span></button>
-        <span class="text-xs text-[#8c4a73]">2026 年度报告可随时编辑更新 <span class="en-sub">Editable</span></span>
+        <span class="text-xs text-[#8c4a73]">SHO · 2026 年度报告 <span class="en-sub">2026 Report</span></span>
         <button id="doneReportBtn" type="button" class="pixel-btn bg-gradient-to-r from-[#ff77be] to-[#ff9ee2] text-white px-4 py-1.5 text-xs sm:text-sm">读完啦 <span class="en-sub">Done</span></button>
       </div>
     </div>
@@ -1270,11 +1270,11 @@
       </div>
       <form id="adminLoginForm" class="p-4 space-y-3 text-xs sm:text-sm">
         <p id="adminLoginHint" class="text-xs text-[#8c4a73] leading-relaxed">
-          输入你的 GitHub 密钥（或首次设置一个专属密码），即可解锁全站增删改和一键发布按钮。普通粉丝看不到这些按钮。
+          仅限博主本人使用：请输入具备仓库写入权限的 GitHub Token（<code>ghp_...</code> 或 <code>github_pat_...</code>），验证通过后才能解锁编辑与发布功能。普通访客仅可浏览与提交留言。
         </p>
         <div>
           <label class="block text-xs text-[#63244b] mb-1">博主密钥 / 专属密码 <span class="en-sub">Token or Passcode</span></label>
-          <input id="adminSecretInput" type="password" required placeholder="输入 ghp_... 或你的专属密码" class="w-full px-3 py-2 bg-white border-2 border-[#b34280] rounded-lg text-xs" />
+          <input id="adminSecretInput" type="password" required placeholder="输入 ghp_... 或 github_pat_..." class="w-full px-3 py-2 bg-white border-2 border-[#b34280] rounded-lg text-xs" />
         </div>
         <div id="adminLoginErr" class="hidden text-xs text-[#c92a6a]">密码不正确，请重试</div>
         <div class="flex justify-end gap-2">
@@ -3076,6 +3076,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
 
     // 替换小人图片
     document.getElementById('chibiUploadInput').addEventListener('change', (e) => {
+      if (!document.body.classList.contains('admin-unlocked')) { e.target.value = ''; return; }
       const file = (e.target.files || [])[0];
       if (!file) return;
       document.getElementById('defaultChibiImg').classList.add('hidden');
@@ -3089,6 +3090,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
 
     // WVS & Bubble 横向流动图墙直接上传
     document.getElementById('wvsMarqueeUpload').addEventListener('change', (e) => {
+      if (!document.body.classList.contains('admin-unlocked')) { e.target.value = ''; return; }
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
       files.forEach(f => wvsExtraMarqueePhotos.unshift(URL.createObjectURL(f)));
@@ -3097,6 +3099,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
     });
 
     document.getElementById('bubbleMarqueeUpload').addEventListener('change', (e) => {
+      if (!document.body.classList.contains('admin-unlocked')) { e.target.value = ''; return; }
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
       files.forEach(f => bubbleExtraMarqueePhotos.unshift(URL.createObjectURL(f)));
@@ -3261,6 +3264,11 @@ I'll keep working hard to always show new sides of myself and even cooler stages
     });
 
     document.getElementById('likeWordBtn').addEventListener('click', () => {
+      if (!document.body.classList.contains('admin-unlocked')) {
+        playSynthNote(659.25);
+        showToast('当前为只读浏览模式，可在留言区写下对将太郎的祝福～');
+        return;
+      }
       const active = WORD_CLOUD_DATA.find(w => w.id === selectedWordId);
       if (!active) return;
       active.votes += 1;
@@ -3346,6 +3354,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
     const deleteConfirmModal = document.getElementById('deleteConfirmModal');
 
     function openPostEditor(category, id = null) {
+      if (!document.body.classList.contains('admin-unlocked')) return;
       editorContext = { category, id };
       const isNew = !id;
       const typeWrap = document.getElementById('edTypeWrap');
@@ -3677,6 +3686,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
 
     document.getElementById('publishForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!document.body.classList.contains('admin-unlocked')) { showToast('仅限博主本人发布'); return; }
       const owner = document.getElementById('ghOwnerInput').value.trim();
       const repo = document.getElementById('ghRepoInput').value.trim();
       const token = document.getElementById('ghTokenInput').value.trim();
@@ -3900,6 +3910,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
     }
 
     function openReportEditor(idx = currentSlideIdx) {
+      if (!document.body.classList.contains('admin-unlocked')) return;
       reportModal.classList.add('hidden');
       fillReportEditorForm(idx);
       reportEditorModal.classList.remove('hidden');
@@ -4008,6 +4019,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
     let editingSurveyId = null;
 
     function openSurveyEditor(id = null) {
+      if (!document.body.classList.contains('admin-unlocked')) return;
       editingSurveyId = id;
       const item = id ? SURVEY_RESULTS.find(x => x.id === id) : null;
       document.getElementById('surveyEditorTitle').innerHTML = item
@@ -4207,42 +4219,54 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       showToast('🔒 已退出编辑模式，当前为粉丝浏览视角');
     });
 
-    document.getElementById('adminLoginForm').addEventListener('submit', e => {
+    document.getElementById('adminLoginForm').addEventListener('submit', async e => {
       e.preventDefault();
       const val = document.getElementById('adminSecretInput').value.trim();
+      const errEl = document.getElementById('adminLoginErr');
       if (!val) return;
+      errEl.classList.add('hidden');
       try {
-        const savedPass = localStorage.getItem(ADMIN_PASS_KEY);
         const savedGh = JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}');
-        if (val.startsWith('ghp_') || val.startsWith('github_pat_')) {
-          localStorage.setItem(GH_CFG_KEY, JSON.stringify({
-            owner: savedGh.owner || 'justloveshotaro',
-            repo: savedGh.repo || 'sho2026',
-            token: val
-          }));
-          document.getElementById('ghTokenInput').value = val;
-          setAdminUnlocked(true);
-          closeAdminLogin();
-          showToast('🔓 已解锁博主编辑模式！');
+        const owner = savedGh.owner || 'justloveshotaro';
+        const repo = savedGh.repo || 'sho2026';
+
+        // Strict verification: only accept a GitHub Token with push permission to the owner's repo
+        if (!(val.startsWith('ghp_') || val.startsWith('github_pat_'))) {
+          errEl.textContent = '请输入有效的博主 GitHub Token（ghp_... 或 github_pat_...）';
+          errEl.classList.remove('hidden');
+          document.getElementById('adminSecretInput').value = '';
           return;
         }
-        if (!savedPass) {
-          localStorage.setItem(ADMIN_PASS_KEY, val);
-          setAdminUnlocked(true);
-          closeAdminLogin();
-          showToast('🔓 专属密码已设置并解锁编辑模式！');
+
+        const verifyRes = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
+          headers: {
+            'Authorization': `Bearer ${val}`,
+            'Accept': 'application/vnd.github+json'
+          }
+        });
+        if (!verifyRes.ok) {
+          errEl.textContent = '验证失败：Token 无效或无权访问该仓库';
+          errEl.classList.remove('hidden');
+          document.getElementById('adminSecretInput').value = '';
           return;
         }
-        if (val === savedPass || (savedGh.token && val === savedGh.token)) {
-          setAdminUnlocked(true);
-          closeAdminLogin();
-          showToast('🔓 已解锁博主编辑模式！');
-        } else {
-          document.getElementById('adminLoginErr').classList.remove('hidden');
+        const repoInfo = await verifyRes.json();
+        if (!repoInfo.permissions || !repoInfo.permissions.push) {
+          errEl.textContent = '验证失败：该 Token 没有写入权限，无法进入博主模式';
+          errEl.classList.remove('hidden');
+          document.getElementById('adminSecretInput').value = '';
+          return;
         }
-      } catch (err) {
+
+        localStorage.setItem(GH_CFG_KEY, JSON.stringify({ owner, repo, token: val }));
+        const tokInput = document.getElementById('ghTokenInput');
+        if (tokInput) tokInput.value = val;
         setAdminUnlocked(true);
         closeAdminLogin();
+        showToast('🔓 验证通过，已解锁博主编辑模式！');
+      } catch (err) {
+        errEl.textContent = '验证失败：无法连接 GitHub 接口，请稍后重试';
+        errEl.classList.remove('hidden');
       }
       document.getElementById('adminSecretInput').value = '';
     });
