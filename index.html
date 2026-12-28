@@ -809,7 +809,7 @@
         </h2>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <button id="openWishFormBtn" type="button" class="pixel-btn bg-gradient-to-r from-[#ff8ed4] to-[#b388ff] text-white px-4 py-2 text-xs sm:text-sm">
+        <button id="openWishFormBtn" type="button" class="admin-only pixel-btn bg-gradient-to-r from-[#ff8ed4] to-[#b388ff] text-white px-4 py-2 text-xs sm:text-sm">
           ✍️ 写下我的祝福 <span class="en-sub">Write a Wish</span>
         </button>
         <button type="button" data-toggle-manage="wishes" class="admin-only manage-toggle-btn pixel-btn bg-white text-[#9c326d] px-3 py-2 text-xs">✏️ 编辑/删除 <span class="en-sub">Manage</span></button>
@@ -837,13 +837,12 @@
         <div id="wishesGrid" class="bubble-chat-track"></div>
       </div>
 
-      <!-- 底部模拟输入框（点击直接写留言） -->
-      <div id="bubbleBottomInputBar" role="button" tabindex="0" class="bg-white border-t-[3px] border-[#b34280] px-3.5 py-2.5 flex items-center gap-2.5 cursor-pointer hover:bg-[#fff7fc] transition">
+      <!-- 底部装饰栏（留言已关闭提交，仅供浏览） -->
+      <div id="bubbleBottomInputBar" class="bg-white border-t-[3px] border-[#b34280] px-3.5 py-2.5 flex items-center gap-2.5 select-none">
         <div class="flex-1 bg-[#f8f2fb] border-2 border-[#e5c2eb] rounded-full px-3.5 py-1.5 text-xs text-[#9b7490] truncate">
-          点击这里，给将太郎发一条泡泡留言吧... (Click to write a wish)
+          💌 2026 留言收集已定格 · All Wishes Archived
         </div>
-        <span class="text-lg select-none" aria-hidden="true">😊</span>
-        <span class="pixel-btn bg-[#ff8ed4] text-white px-2.5 py-1 text-xs">➤</span>
+        <span class="text-lg select-none" aria-hidden="true">🩷</span>
       </div>
     </div>
 
@@ -2677,7 +2676,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
       });
     }
 
-    document.getElementById('bubbleBottomInputBar').addEventListener('click', () => wishFormModal.classList.remove('hidden'));
+    document.getElementById('bubbleBottomInputBar').addEventListener('click', () => { if (document.body.classList.contains('admin-unlocked')) wishFormModal.classList.remove('hidden'); });
     document.getElementById('bubbleSearchAllBtn').addEventListener('click', () => {
       renderAllWishesModal();
       allWishesModal.classList.remove('hidden');
@@ -3266,7 +3265,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
     document.getElementById('likeWordBtn').addEventListener('click', () => {
       if (!document.body.classList.contains('admin-unlocked')) {
         playSynthNote(659.25);
-        showToast('当前为只读浏览模式，可在留言区写下对将太郎的祝福～');
+        showToast('当前为只读浏览模式，谢谢你来逛 SHO·2026～');
         return;
       }
       const active = WORD_CLOUD_DATA.find(w => w.id === selectedWordId);
@@ -3277,7 +3276,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
     });
 
     // 粉丝祝福表单弹窗
-    document.getElementById('openWishFormBtn').addEventListener('click', () => wishFormModal.classList.remove('hidden'));
+    document.getElementById('openWishFormBtn').addEventListener('click', () => { if (document.body.classList.contains('admin-unlocked')) wishFormModal.classList.remove('hidden'); });
     function closeWishForm() { wishFormModal.classList.add('hidden'); }
     document.getElementById('closeWishFormBtn').addEventListener('click', closeWishForm);
     document.getElementById('cancelWishBtn').addEventListener('click', closeWishForm);
@@ -3285,6 +3284,7 @@ I'll keep working hard to always show new sides of myself and even cooler stages
 
     document.getElementById('wishForm').addEventListener('submit', (e) => {
       e.preventDefault();
+      if (!document.body.classList.contains('admin-unlocked')) return;
       const author = document.getElementById('wishAuthorInput').value.trim();
       const text = document.getElementById('wishTextInput').value.trim();
       if (!author || !text) return;
