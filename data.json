@@ -1,5 +1,237 @@
 {
-  "updatedAt": "2026-12-23T07:10:58.504Z",
+  "updatedAt": "2026-12-28T11:56:32.561Z",
+  "reportSlides": [
+    {
+      "tag": "01 / 10 · 序章 Prologue",
+      "icon": "🦦",
+      "title": "将太郎的2025年度报告",
+      "titleEn": "SHOTARO's 2025 Annual Report",
+      "pills": [
+        "READY TO READ",
+        "365 DAYS"
+      ],
+      "lines": [
+        {
+          "zh": "点击上方 🎵 或下方「配乐重播」",
+          "en": "Tap 🎵 above or Replay with BGM below"
+        }
+      ]
+    },
+    {
+      "tag": "02 / 10 · 热爱舞台 Stage",
+      "icon": "✨",
+      "title": "今年365天",
+      "titleEn": "365 Days This Year",
+      "pills": [
+        "回归 3次",
+        "打歌 15场",
+        "演唱会 26场",
+        "完美率 100%"
+      ],
+      "lines": [
+        {
+          "zh": "你回归3次 打歌舞台15场 演唱会26场 拼盘演出与音乐节不计其数 横跨亚美欧洲",
+          "en": "3 comebacks, 15 music shows, 26 concerts, and countless festivals across Asia, the Americas & Europe."
+        },
+        {
+          "zh": "舞台完美率高达100% 真正做到了纯粹认真热爱舞台",
+          "en": "100% stage perfection—pure, sincere devotion to every single stage."
+        },
+        {
+          "zh": "地图上点亮的小红心都是你努力的证明",
+          "en": "Every red heart lit on the map is proof of your hard work."
+        }
+      ]
+    },
+    {
+      "tag": "03 / 10 · 双向奔赴 Together",
+      "icon": "💌",
+      "title": "这一年 你始终常伴粉丝左右 多平台积极营业",
+      "titleEn": "Always by Our Side Across Every Platform",
+      "pills": [
+        "128 WVS",
+        "27 Lives",
+        "757 Replies",
+        "2875 Bubble",
+        "92 Reels"
+      ],
+      "lines": [
+        {
+          "zh": "你共发布128条wvs 单人/多人直播27场 回复评论757条",
+          "en": "128 Weverse posts, 27 livestreams, and 757 comment replies."
+        },
+        {
+          "zh": "累计发送泡泡消息2875条 拍摄reels共92条",
+          "en": "2,875 Bubble messages and 92 Reels filmed."
+        },
+        {
+          "zh": "似乎只要和酱丝在一起 每一秒都非常幸福",
+          "en": "Every second with fans felt full of pure happiness."
+        }
+      ]
+    },
+    {
+      "tag": "04 / 10 · 高频词 Top Words",
+      "icon": "💘",
+      "title": "这一年 你说过最多的词是",
+      "titleEn": "Your Most Spoken Words This Year",
+      "pills": [
+        "“BRIIZE”",
+        "“我爱你”",
+        "“谢谢”",
+        "“努力”",
+        "“运动”"
+      ],
+      "lines": [
+        {
+          "zh": "“BRIIZE”“我爱你”“谢谢”“努力”“运动”",
+          "en": "\"BRIIZE\", \"I love you\", \"Thank you\", \"Work hard\", \"Workout\""
+        },
+        {
+          "zh": "新的一年也要继续当小爱神哦",
+          "en": "Keep being our little cupid of love in the new year too."
+        }
+      ]
+    },
+    {
+      "tag": "05 / 10 · 走近彼此 Closer",
+      "icon": "🍼",
+      "title": "这一年 你和粉丝亲近了很多",
+      "titleEn": "Growing Even Closer Together",
+      "pills": [
+        "7.14 02:00",
+        "Baby SHO"
+      ],
+      "lines": [
+        {
+          "zh": "分享了许多童年tmi 让大家看到了很多宝宝sho的漂亮照片",
+          "en": "Shared sweet childhood TMIs and adorable Baby SHO photos."
+        },
+        {
+          "zh": "7月14日凌晨2点 小时候含泪抱成一团缩在玄关门口斗气的样子深深刻在了大家心里",
+          "en": "July 14 at 2 AM—your childhood story of pouting in tears at the doorway stayed in all our hearts."
+        },
+        {
+          "zh": "谢谢你向粉丝走了一步又一步 未来请也和粉丝一路同行",
+          "en": "Thank you for taking step after step toward us. Let us walk together ahead."
+        }
+      ]
+    },
+    {
+      "tag": "06 / 10 · 善良与爱 Kindness",
+      "icon": "🌷",
+      "title": "这一年 你仍然大力支持公益事业",
+      "titleEn": "Spreading Kindness & Charity",
+      "pills": [
+        "捐款 3次",
+        "Allkidstra",
+        "UINCEF",
+        "香港受灾"
+      ],
+      "lines": [
+        {
+          "zh": "仅大家已知的捐款3次 Allkidstra UINCEF 香港受灾",
+          "en": "3 known donations including Allkidstra, UNICEF, and Hong Kong relief."
+        },
+        {
+          "zh": "相信你在人们看不到的地方也在努力传播善良与爱",
+          "en": "We believe you spread even more kindness where no one sees."
+        },
+        {
+          "zh": "请对自己说一声辛苦了",
+          "en": "Please tell yourself: you have worked so hard."
+        }
+      ]
+    },
+    {
+      "tag": "07 / 10 · 报备约定 Promise",
+      "icon": "🩹",
+      "title": "这一年 你试图偷偷瞒住伤病无数次",
+      "titleEn": "Our Bubble Check-In Promise",
+      "pills": [
+        "泡泡报备约定",
+        "Stay Healthy"
+      ],
+      "lines": [
+        {
+          "zh": "手背划伤 被虫子咬伤 流感 腰伤 腿伤",
+          "en": "Hand scratches, bug bites, flu, back & leg injuries."
+        },
+        {
+          "zh": "自以为很不错的演技似乎总是敌不过粉丝充满爱的眼睛",
+          "en": "Even your best acting could never hide from loving fans."
+        },
+        {
+          "zh": "我们约定好以后有任何情况都要在泡泡报备 但更希望你不要再受伤再难过",
+          "en": "Promise to always tell us on Bubble—and above all, stay safe and never hurt."
+        }
+      ]
+    },
+    {
+      "tag": "08 / 10 · 闪耀成长 Shine",
+      "icon": "🧁",
+      "title": "这一年",
+      "titleEn": "Solo Highlights",
+      "pills": [
+        "Sana的冰箱采访",
+        "<shotaro的甜品>"
+      ],
+      "lines": [
+        {
+          "zh": "你独自出演了Sana的冰箱采访",
+          "en": "Guested solo on Sana's Fridge Interview."
+        },
+        {
+          "zh": "凭借优秀的表现拥有了属于自己的个人节目<shotaro的甜品> 陪伴大家度过了甜甜的夏秋",
+          "en": "Earned your own show <SHOTARO's Dessert>, bringing us the sweetest summer and autumn."
+        },
+        {
+          "zh": "期待明年的你继续活跃 大展鸿图",
+          "en": "Cannot wait to see you shine even brighter next year!"
+        }
+      ]
+    },
+    {
+      "tag": "09 / 10 · 回望 Looking Back",
+      "icon": "🌙",
+      "title": "2025很好 · 2025也没那么好",
+      "titleEn": "The Highs & The Tough Moments",
+      "pills": [
+        "东京巨蛋 Tokyo Dome",
+        "Always Here"
+      ],
+      "lines": [
+        {
+          "zh": "2025很好：单独演唱会、个人油管节目、越来越多的粉丝和即将梦想成真的东京巨蛋",
+          "en": "The good: solo concerts, your own YouTube show, growing love, and the Tokyo Dome dream coming true."
+        },
+        {
+          "zh": "2025也没那么好：不断的伤病、高强度行程、辜负努力的编排和摄像、和你总是会藏起来的委屈不甘难过",
+          "en": "The tough: injuries, exhausting schedules, unfair camerawork, and the quiet sadness you hid away."
+        }
+      ]
+    },
+    {
+      "tag": "10 / 10 · 明年见 See You",
+      "icon": "💗",
+      "title": "2025辛苦了",
+      "titleEn": "You Did Amazing in 2025",
+      "pills": [
+        "做得好 Well Done",
+        "明年见 See You Next Year"
+      ],
+      "lines": [
+        {
+          "zh": "谢谢你一直奔跑到这里 摸摸自己的头说一句做得好吧",
+          "en": "Thank you for running all the way here—pat your head and say \"I did great.\""
+        },
+        {
+          "zh": "明年见。",
+          "en": "See you next year."
+        }
+      ]
+    }
+  ],
   "wvs": [
     {
       "id": "wvs_261115",
@@ -2594,6 +2826,28 @@
           "type": "video",
           "url": "images/uploads/1796797384182_13441270359554617.mp4",
           "name": "13441270359554617.mp4"
+        }
+      ]
+    },
+    {
+      "id": "bb_1798458969571",
+      "type": "photo",
+      "icon": "📷",
+      "date": "2026.12.14",
+      "title": "辛苦啦🤍",
+      "titleEn": "",
+      "fullText": "",
+      "url": "https://www.bilibili.com/",
+      "media": [
+        {
+          "type": "image",
+          "url": "images/uploads/1798458979026_612719c9185408b938deb3a0d25752d3b9730dbd.JPG",
+          "name": "612719c9185408b938deb3a0d25752d3b9730dbd.JPG"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1798458989471_e0dcd93346f7533d7e5d7ba3de0423c942e9b048.JPG",
+          "name": "e0dcd93346f7533d7e5d7ba3de0423c942e9b048.JPG"
         }
       ]
     }
