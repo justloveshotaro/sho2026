@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T11:56:32.561Z",
+  "updatedAt": "2026-12-28T12:00:41.927Z",
   "reportSlides": [
     {
       "tag": "01 / 10 · 序章 Prologue",
@@ -2276,6 +2276,41 @@
           "name": "weverse_20261211222444_3005690606.mp4"
         }
       ]
+    },
+    {
+      "id": "wvs_1798459193476",
+      "date": "2026.12.25",
+      "title": "Merry Christmas～BRIIZE～🎄☃️🤍",
+      "titleEn": "",
+      "fullText": "메리크리스마스유~브리즈~ 🎄☃️🤍",
+      "url": "https://weverse.io/",
+      "media": [
+        {
+          "type": "image",
+          "url": "images/uploads/1798459202191_weverse_20261228194933_2731876984.JPG",
+          "name": "weverse_20261228194933_2731876984.JPG"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1798459206967_weverse_20261228194933_2858224660.JPG",
+          "name": "weverse_20261228194933_2858224660.JPG"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1798459211416_weverse_20261228194934_4057139604.JPG",
+          "name": "weverse_20261228194934_4057139604.JPG"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1798459225950_weverse_20261228194935_183416007.JPG",
+          "name": "weverse_20261228194935_183416007.JPG"
+        },
+        {
+          "type": "image",
+          "url": "images/uploads/1798459232203_weverse_20261228194935_2862383828.JPG",
+          "name": "weverse_20261228194935_2862383828.JPG"
+        }
+      ]
     }
   ],
   "bubble": [
@@ -2848,6 +2883,23 @@
           "type": "image",
           "url": "images/uploads/1798458989471_e0dcd93346f7533d7e5d7ba3de0423c942e9b048.JPG",
           "name": "e0dcd93346f7533d7e5d7ba3de0423c942e9b048.JPG"
+        }
+      ]
+    },
+    {
+      "id": "bb_1798459140878",
+      "type": "photo",
+      "icon": "📷",
+      "date": "2026.12.27",
+      "title": "2026.12.27",
+      "titleEn": "",
+      "fullText": "",
+      "url": "https://www.bilibili.com/",
+      "media": [
+        {
+          "type": "video",
+          "url": "images/uploads/1798459237526_dcebdd19f085d4e6bbed59b4ad75651cca726f36.MP4",
+          "name": "dcebdd19f085d4e6bbed59b4ad75651cca726f36.MP4"
         }
       ]
     }
