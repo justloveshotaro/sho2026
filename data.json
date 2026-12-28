@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026-12-28T12:00:41.927Z",
+  "updatedAt": "2026-12-28T12:48:45.110Z",
   "reportSlides": [
     {
       "tag": "01 / 10 · 序章 Prologue",
       "icon": "🦦",
-      "title": "将太郎的2025年度报告",
-      "titleEn": "SHOTARO's 2025 Annual Report",
+      "title": "SHOTARO的2026年度报告",
+      "titleEn": "SHOTARO's 2026 Annual Report",
       "pills": [
         "READY TO READ",
         "365 DAYS"
       ],
       "lines": [
         {
-          "zh": "点击上方 🎵 或下方「配乐重播」",
-          "en": "Tap 🎵 above or Replay with BGM below"
+          "zh": "2026",
+          "en": ""
         }
       ]
     },
@@ -24,210 +24,241 @@
       "titleEn": "365 Days This Year",
       "pills": [
         "回归 3次",
-        "打歌 15场",
-        "演唱会 26场",
-        "完美率 100%"
+        "打歌 16场",
+        "舞台完美率 100%"
       ],
       "lines": [
         {
-          "zh": "你回归3次 打歌舞台15场 演唱会26场 拼盘演出与音乐节不计其数 横跨亚美欧洲",
-          "en": "3 comebacks, 15 music shows, 26 concerts, and countless festivals across Asia, the Americas & Europe."
+          "zh": "今年365天",
+          "en": ""
         },
         {
-          "zh": "舞台完美率高达100% 真正做到了纯粹认真热爱舞台",
-          "en": "100% stage perfection—pure, sincere devotion to every single stage."
+          "zh": "你回归3次 打歌舞台16场 拼盘与公演不计其数",
+          "en": ""
         },
         {
-          "zh": "地图上点亮的小红心都是你努力的证明",
-          "en": "Every red heart lit on the map is proof of your hard work."
+          "zh": "舞台完美率100%",
+          "en": ""
+        },
+        {
+          "zh": "请为每个舞台都拼尽全力的自己鼓鼓掌",
+          "en": ""
+        },
+        {
+          "zh": "做得很好",
+          "en": ""
         }
       ]
     },
     {
-      "tag": "03 / 10 · 双向奔赴 Together",
-      "icon": "💌",
-      "title": "这一年 你始终常伴粉丝左右 多平台积极营业",
-      "titleEn": "Always by Our Side Across Every Platform",
-      "pills": [
-        "128 WVS",
-        "27 Lives",
-        "757 Replies",
-        "2875 Bubble",
-        "92 Reels"
-      ],
+      "tag": "03 / 10 ·",
+      "icon": "😷",
+      "title": "这一年 伤病一直缠扰着你",
+      "titleEn": "",
+      "pills": [],
       "lines": [
         {
-          "zh": "你共发布128条wvs 单人/多人直播27场 回复评论757条",
-          "en": "128 Weverse posts, 27 livestreams, and 757 comment replies."
+          "zh": "2025跨年顶着腰伤完成跨年舞台",
+          "en": ""
         },
         {
-          "zh": "累计发送泡泡消息2875条 拍摄reels共92条",
-          "en": "2,875 Bubble messages and 92 Reels filmed."
+          "zh": "TIMA的舞台装置事故导致韧带撕裂",
+          "en": ""
         },
         {
-          "zh": "似乎只要和酱丝在一起 每一秒都非常幸福",
-          "en": "Every second with fans felt full of pure happiness."
+          "zh": "肩颈贴了不知道多少次的膏药",
+          "en": ""
+        },
+        {
+          "zh": "戴着固定石膏、需要持续跑医院治疗",
+          "en": ""
+        },
+        {
+          "zh": "仍没有缺席回归排练的你 真的很帅气",
+          "en": ""
         }
       ]
     },
     {
-      "tag": "04 / 10 · 高频词 Top Words",
-      "icon": "💘",
-      "title": "这一年 你说过最多的词是",
-      "titleEn": "Your Most Spoken Words This Year",
+      "tag": "04 / 10 · 挑战",
+      "icon": "✊",
+      "title": "这一年 你更加挑战自己",
+      "titleEn": "",
       "pills": [
-        "“BRIIZE”",
-        "“我爱你”",
-        "“谢谢”",
-        "“努力”",
-        "“运动”"
+        "东京巨蛋",
+        "MAPS封面",
+        "全力脱力times",
+        "TOYOTA DYTD"
       ],
       "lines": [
         {
-          "zh": "“BRIIZE”“我爱你”“谢谢”“努力”“运动”",
-          "en": "\"BRIIZE\", \"I love you\", \"Thank you\", \"Work hard\", \"Workout\""
+          "zh": "站上了梦想的东京巨蛋",
+          "en": ""
         },
         {
-          "zh": "新的一年也要继续当小爱神哦",
-          "en": "Keep being our little cupid of love in the new year too."
+          "zh": "告诉小时候的自己和所有人 梦想是可以实现的",
+          "en": ""
+        },
+        {
+          "zh": "独自拍摄了MAPS杂志封面",
+          "en": ""
+        },
+        {
+          "zh": "单独出演全力脱力times",
+          "en": ""
+        },
+        {
+          "zh": "和丰田再续前缘 与KYOKA合作拍摄了舞蹈影像",
+          "en": ""
+        },
+        {
+          "zh": "年末特别舞台合作",
+          "en": ""
+        },
+        {
+          "zh": "还有编舞的credits中越来越常出现的SHOTARO",
+          "en": ""
+        },
+        {
+          "zh": "......",
+          "en": ""
         }
       ]
     },
     {
-      "tag": "05 / 10 · 走近彼此 Closer",
-      "icon": "🍼",
-      "title": "这一年 你和粉丝亲近了很多",
-      "titleEn": "Growing Even Closer Together",
-      "pills": [
-        "7.14 02:00",
-        "Baby SHO"
-      ],
+      "tag": "05 / 10 ·",
+      "icon": "✨",
+      "title": "努力",
+      "titleEn": "",
+      "pills": [],
       "lines": [
         {
-          "zh": "分享了许多童年tmi 让大家看到了很多宝宝sho的漂亮照片",
-          "en": "Shared sweet childhood TMIs and adorable Baby SHO photos."
+          "zh": "凌晨5点还亮着的练习室",
+          "en": ""
         },
         {
-          "zh": "7月14日凌晨2点 小时候含泪抱成一团缩在玄关门口斗气的样子深深刻在了大家心里",
-          "en": "July 14 at 2 AM—your childhood story of pouting in tears at the doorway stayed in all our hearts."
+          "zh": "累到倒头就睡的努力付出",
+          "en": ""
         },
         {
-          "zh": "谢谢你向粉丝走了一步又一步 未来请也和粉丝一路同行",
-          "en": "Thank you for taking step after step toward us. Let us walk together ahead."
+          "zh": "会继续带你到达你想要抵达的地方",
+          "en": ""
         }
       ]
     },
     {
-      "tag": "06 / 10 · 善良与爱 Kindness",
-      "icon": "🌷",
-      "title": "这一年 你仍然大力支持公益事业",
-      "titleEn": "Spreading Kindness & Charity",
-      "pills": [
-        "捐款 3次",
-        "Allkidstra",
-        "UINCEF",
-        "香港受灾"
-      ],
+      "tag": "07 / 10 · with BRIIZE",
+      "icon": "🧡",
+      "title": "这一年 你依旧是粉丝傻瓜",
+      "titleEn": "",
+      "pills": [],
       "lines": [
         {
-          "zh": "仅大家已知的捐款3次 Allkidstra UINCEF 香港受灾",
-          "en": "3 known donations including Allkidstra, UNICEF, and Hong Kong relief."
+          "zh": "共发布128条wvs 单人/多人直播27场 回复评论757条",
+          "en": ""
         },
         {
-          "zh": "相信你在人们看不到的地方也在努力传播善良与爱",
-          "en": "We believe you spread even more kindness where no one sees."
+          "zh": "累计发送泡泡消息2875条",
+          "en": ""
         },
         {
-          "zh": "请对自己说一声辛苦了",
-          "en": "Please tell yourself: you have worked so hard."
+          "zh": "读粉丝信、读泡泡已经成为了你休息时的习惯",
+          "en": ""
+        },
+        {
+          "zh": "10月27日凌晨5点的告白 是我们约定把等待变成幸福的契约",
+          "en": ""
+        },
+        {
+          "zh": "不管相隔远近 我们彼此的心意对方都收得到♥",
+          "en": ""
         }
       ]
     },
     {
-      "tag": "07 / 10 · 报备约定 Promise",
-      "icon": "🩹",
-      "title": "这一年 你试图偷偷瞒住伤病无数次",
-      "titleEn": "Our Bubble Check-In Promise",
-      "pills": [
-        "泡泡报备约定",
-        "Stay Healthy"
-      ],
+      "tag": "08 / 10 · 爱",
+      "icon": "❤️",
+      "title": "这一年 你给大家展示出了更柔软的一面",
+      "titleEn": "",
+      "pills": [],
       "lines": [
         {
-          "zh": "手背划伤 被虫子咬伤 流感 腰伤 腿伤",
-          "en": "Hand scratches, bug bites, flu, back & leg injuries."
+          "zh": "为了友情戒指一整天窝在工坊里",
+          "en": ""
         },
         {
-          "zh": "自以为很不错的演技似乎总是敌不过粉丝充满爱的眼睛",
-          "en": "Even your best acting could never hide from loving fans."
+          "zh": "偶遇时让粉丝往安全的路边靠一靠",
+          "en": ""
         },
         {
-          "zh": "我们约定好以后有任何情况都要在泡泡报备 但更希望你不要再受伤再难过",
-          "en": "Promise to always tell us on Bubble—and above all, stay safe and never hurt."
-        }
-      ]
-    },
-    {
-      "tag": "08 / 10 · 闪耀成长 Shine",
-      "icon": "🧁",
-      "title": "这一年",
-      "titleEn": "Solo Highlights",
-      "pills": [
-        "Sana的冰箱采访",
-        "<shotaro的甜品>"
-      ],
-      "lines": [
-        {
-          "zh": "你独自出演了Sana的冰箱采访",
-          "en": "Guested solo on Sana's Fridge Interview."
+          "zh": "经纪人不让签名帅气地“这程度还是可以帮你做的吧～”",
+          "en": ""
         },
         {
-          "zh": "凭借优秀的表现拥有了属于自己的个人节目<shotaro的甜品> 陪伴大家度过了甜甜的夏秋",
-          "en": "Earned your own show <SHOTARO's Dessert>, bringing us the sweetest summer and autumn."
+          "zh": "机场自己被挤得走不动还在大声提醒有小朋友在",
+          "en": ""
         },
         {
-          "zh": "期待明年的你继续活跃 大展鸿图",
-          "en": "Cannot wait to see you shine even brighter next year!"
+          "zh": "得到爱分享爱是你的天赋",
+          "en": ""
         }
       ]
     },
     {
       "tag": "09 / 10 · 回望 Looking Back",
       "icon": "🌙",
-      "title": "2025很好 · 2025也没那么好",
-      "titleEn": "The Highs & The Tough Moments",
-      "pills": [
-        "东京巨蛋 Tokyo Dome",
-        "Always Here"
-      ],
+      "title": "2026年你总是说自己是个贪心鬼",
+      "titleEn": "",
+      "pills": [],
       "lines": [
         {
-          "zh": "2025很好：单独演唱会、个人油管节目、越来越多的粉丝和即将梦想成真的东京巨蛋",
-          "en": "The good: solo concerts, your own YouTube show, growing love, and the Tokyo Dome dream coming true."
+          "zh": "想按照自己的步调做想做的事、展现更多面貌，",
+          "en": ""
         },
         {
-          "zh": "2025也没那么好：不断的伤病、高强度行程、辜负努力的编排和摄像、和你总是会藏起来的委屈不甘难过",
-          "en": "The tough: injuries, exhausting schedules, unfair camerawork, and the quiet sadness you hid away."
+          "zh": "想学更多语言，去更远的地方、见更多的粉丝，",
+          "en": ""
+        },
+        {
+          "zh": "如果上进和努力也算贪心，",
+          "en": ""
+        },
+        {
+          "zh": "那梦想成真一定是贪心的赠品。",
+          "en": ""
         }
       ]
     },
     {
       "tag": "10 / 10 · 明年见 See You",
       "icon": "💗",
-      "title": "2025辛苦了",
-      "titleEn": "You Did Amazing in 2025",
-      "pills": [
-        "做得好 Well Done",
-        "明年见 See You Next Year"
-      ],
+      "title": "你是一个笨拙的傻瓜",
+      "titleEn": "",
+      "pills": [],
       "lines": [
         {
-          "zh": "谢谢你一直奔跑到这里 摸摸自己的头说一句做得好吧",
-          "en": "Thank you for running all the way here—pat your head and say \"I did great.\""
+          "zh": "傻瓜得不知道放弃 不知道停止 总是拼尽全力",
+          "en": ""
         },
         {
-          "zh": "明年见。",
-          "en": "See you next year."
+          "zh": "很高兴今年你愿意多跟粉丝翻翻肚皮",
+          "en": ""
+        },
+        {
+          "zh": "也谢谢你一直努力奔跑到这里",
+          "en": ""
+        },
+        {
+          "zh": "做得很好 辛苦了",
+          "en": ""
+        },
+        {
+          "zh": "2027年顺利 幸运 幸福",
+          "en": ""
+        },
+        {
+          "zh": "保持健康、经常见面吧🤍",
+          "en": ""
         }
       ]
     }
@@ -3558,7 +3589,7 @@
       "date": "2026.12.12",
       "song": "前夜focus",
       "songEn": "TikTok Dance Clip",
-      "cover": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22320%22%20viewBox%3D%220%200%20480%20320%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ffd6ee%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23dff4ff%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cpattern%20id%3D%22dots%22%20width%3D%2216%22%20height%3D%2216%22%20patternUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%224%22%20cy%3D%224%22%20r%3D%221.5%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2Fpattern%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22320%22%20fill%3D%22url(%23dots)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%22440%22%20height%3D%22280%22%20rx%3D%2214%22%20fill%3D%22rgba(255%2C255%2C255%2C0.42)%22%20stroke%3D%22%23b34280%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22145%22%20text-anchor%3D%22middle%22%20font-size%3D%2264%22%3E%F0%9F%95%BA%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22205%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2222%22%20font-weight%3D%22bold%22%20fill%3D%22%2363244b%22%3E%E5%89%8D%E5%A4%9Cfocus%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22240%22%20y%3D%22236%22%20text-anchor%3D%22middle%22%20font-family%3D%22monospace%22%20font-size%3D%2215%22%20fill%3D%22%238c4a73%22%3E2026.12.12%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E",
+      "cover": "images/uploads/thumb_1798462122021_ji0j.jpg",
       "localVideoUrl": "videos/uploads/1797150649287_VID_20261212211028753.mp4",
       "originalUrl": "videos/uploads/1797150649287_VID_20261212211028753.mp4"
     },
